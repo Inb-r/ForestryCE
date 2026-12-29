@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -71,10 +71,10 @@ public class FluidContainerItem extends ItemForestry implements ITintedItem {
 					stack.shrink(1);
 				}
 
-				if (!worldIn.isClientSide) {
+				if (!worldIn.isClientSide()) {
 					FoodData foodStats = player.getFoodData();
 					foodStats.eat(drinkProperties.getHealAmount(), drinkProperties.getSaturationModifier());
-					worldIn.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5F, worldIn.random.nextFloat() * 0.1F + 0.9F);
+					worldIn.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5F, worldIn.getRandom().nextFloat() * 0.1F + 0.9F);
 				}
 
 				player.awardStat(Stats.ITEM_USED.get(this));
@@ -106,12 +106,12 @@ public class FluidContainerItem extends ItemForestry implements ITintedItem {
 	}
 
 	@Override
-	public UseAnim getUseAnimation(ItemStack itemstack) {
+	public ItemUseAnimation getUseAnimation(ItemStack itemstack) {
 		DrinkProperties drinkProperties = getDrinkProperties(itemstack);
 		if (drinkProperties != null) {
-			return UseAnim.DRINK;
+			return ItemUseAnimation.DRINK;
 		} else {
-			return UseAnim.NONE;
+			return ItemUseAnimation.NONE;
 		}
 	}
 

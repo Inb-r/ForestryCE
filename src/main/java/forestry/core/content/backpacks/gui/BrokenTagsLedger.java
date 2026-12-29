@@ -2,7 +2,7 @@ package forestry.core.content.backpacks.gui;
 
 import java.util.List;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -34,7 +34,7 @@ public class BrokenTagsLedger extends Ledger {
 	}
 
 	@Override
-	public void draw(GuiGraphics graphics, int y, int x) {
+	public void draw(GuiGraphicsExtractor graphics, int y, int x) {
 		drawBackground(graphics, y, x);
 		drawSprite(graphics, ForestryError.INVALID.getSprite(), x + 5, y + 4);
 

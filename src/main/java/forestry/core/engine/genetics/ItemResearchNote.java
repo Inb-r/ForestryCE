@@ -60,7 +60,7 @@ public class ItemResearchNote extends ItemForestry {
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
 		ItemStack heldItem = playerIn.getItemInHand(handIn);
-		if (worldIn.isClientSide) {
+		if (worldIn.isClientSide()) {
 			return InteractionResultHolder.pass(heldItem);
 		}
 

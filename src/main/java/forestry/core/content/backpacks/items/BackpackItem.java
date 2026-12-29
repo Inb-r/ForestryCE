@@ -85,7 +85,7 @@ public class BackpackItem extends WithScreenItem implements ITintedItem {
 	public InteractionResult useOn(UseOnContext ctx) {
 		Level level = ctx.getLevel();
 		if (getInventoryHit(level, ctx.getClickedPos(), ctx.getClickedFace()) != null) {
-			return InteractionResult.sidedSuccess(level.isClientSide);
+			return InteractionResult.sidedSuccess(level.isClientSide());
 		}
 		return InteractionResult.PASS;
 	}
@@ -152,7 +152,7 @@ public class BackpackItem extends WithScreenItem implements ITintedItem {
 				return true;
 			}
 
-			if (!world.isClientSide) {
+			if (!world.isClientSide()) {
 				// Create our own backpack inventory
 				BackpackInventory backpackInventory = new BackpackInventory(player, getBackpackSize(), stack);
 

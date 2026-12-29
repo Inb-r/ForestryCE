@@ -4,7 +4,7 @@ import forestry.core.content.machines.tiles.SmelterBlockEntity;
 import forestry.core.platform.config.Constants;
 import forestry.core.platform.gui.TitledForestryScreen;
 import forestry.core.platform.gui.widgets.SocketWidget;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -18,7 +18,7 @@ public class SmelterScreen extends TitledForestryScreen<SmelterMenu> {
 	}
 
 	@Override
-	protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseY, int mouseX) {
+	protected void renderBg(GuiGraphicsExtractor graphics, float partialTicks, int mouseY, int mouseX) {
 		super.renderBg(graphics, partialTicks, mouseY, mouseX);
 
 		// Smelting progress bar

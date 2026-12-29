@@ -13,7 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -59,7 +59,7 @@ public class ForestryBoat extends Boat {
 					}
 
 					causeFallDamage(this.fallDistance, 1f, damageSources().fall());
-					if (!level.isClientSide && !isRemoved()) {
+					if (!level.isClientSide() && !isRemoved()) {
 						this.kill();
 						if (level.getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
 							for (int i = 0; i < 3; ++i) {

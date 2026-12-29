@@ -4,7 +4,7 @@ import forestry.core.platform.config.Constants;
 import forestry.core.platform.gui.TitledForestryScreen;
 import forestry.core.platform.gui.widgets.TankWidget;
 import forestry.core.content.machines.tiles.FermenterBlockEntity;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -19,7 +19,7 @@ public class FermenterScreen extends TitledForestryScreen<FermenterMenu> {
 	}
 
 	@Override
-	protected void renderBg(GuiGraphics graphics, float partialTicks, int mX, int mY) {
+	protected void renderBg(GuiGraphicsExtractor graphics, float partialTicks, int mX, int mY) {
 		super.renderBg(graphics, partialTicks, mX, mY);
 
 		// Fuel remaining

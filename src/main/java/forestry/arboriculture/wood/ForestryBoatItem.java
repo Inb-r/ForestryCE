@@ -64,7 +64,7 @@ public class ForestryBoatItem extends ItemForestry {
 				if (!level.noCollision(boat, boat.getBoundingBox())) {
 					return InteractionResultHolder.fail(stack);
 				} else {
-					if (!level.isClientSide) {
+					if (!level.isClientSide()) {
 						level.addFreshEntity(boat);
 						level.gameEvent(player, GameEvent.ENTITY_PLACE, hit.getLocation());
 						if (!player.getAbilities().instabuild) {
@@ -73,7 +73,7 @@ public class ForestryBoatItem extends ItemForestry {
 					}
 
 					player.awardStat(Stats.ITEM_USED.get(this));
-					return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+					return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
 				}
 			} else {
 				return InteractionResultHolder.pass(stack);

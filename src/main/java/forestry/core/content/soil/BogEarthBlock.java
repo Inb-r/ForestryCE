@@ -39,7 +39,7 @@ public class BogEarthBlock extends Block {
 
 	@Override
 	protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-		if (level.isClientSide || level.random.nextInt(ForestryConfig.SERVER.bogEarthMaturationChance.get()) != 0) {
+		if (level.isClientSide() || level.getRandom().nextInt(ForestryConfig.SERVER.bogEarthMaturationChance.get()) != 0) {
 			return;
 		}
 

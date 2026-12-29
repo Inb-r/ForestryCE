@@ -65,7 +65,7 @@ public abstract class AbstractMultiblockBlock extends ForestryBlock {
 			return InteractionResult.PASS;
 		}
 
-		if (!worldIn.isClientSide) {
+		if (!worldIn.isClientSide()) {
 			part.openGui((ServerPlayer) playerIn, pos);
 		}
 		return InteractionResult.SUCCESS;
@@ -74,13 +74,13 @@ public abstract class AbstractMultiblockBlock extends ForestryBlock {
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level worldIn, BlockPos pos, Player playerIn, InteractionHand hand, BlockHitResult hit) {
 		return useWithoutItem(state, worldIn, pos, playerIn, hit).consumesAction()
-			? ItemInteractionResult.sidedSuccess(worldIn.isClientSide)
+			? ItemInteractionResult.sidedSuccess(worldIn.isClientSide())
 			: ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	@Override
 	public void setPlacedBy(Level world, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
-		if (world.isClientSide) {
+		if (world.isClientSide()) {
 			return;
 		}
 

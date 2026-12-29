@@ -4,7 +4,7 @@ import forestry.core.platform.gui.slots.SlotLocked;
 import forestry.core.platform.inventory.ItemInventory;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -45,9 +45,9 @@ public abstract class ItemInventoryMenu<I extends ItemInventory> extends Forestr
 	}
 
 	@Override
-	public void clicked(int slotId, int button, ClickType clickTypeIn, Player player) {
+	public void clicked(int slotId, int button, ContainerInput clickTypeIn, Player player) {
 		// prevent swapping the item out of offhand while inventory is open
-		if (clickTypeIn == ClickType.SWAP && button == Inventory.SLOT_OFFHAND && this.inventory.isParentItemInventory(player.getOffhandItem())) {
+		if (clickTypeIn == ContainerInput.SWAP && button == Inventory.SLOT_OFFHAND && this.inventory.isParentItemInventory(player.getOffhandItem())) {
 			return;
 		}
 

@@ -71,26 +71,26 @@ public class BigCandleBlock extends Block implements SimpleWaterloggedBlock {
 			&& !state.getValue(WATERLOGGED)) {
 
 			if (stack.is(Items.FLINT_AND_STEEL)) {
-				if (!level.isClientSide) {
+				if (!level.isClientSide()) {
 					level.setBlock(pos, state.setValue(LIT, true), 3);
 					stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
 				}
 				level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS);
-				return ItemInteractionResult.sidedSuccess(level.isClientSide);
+				return ItemInteractionResult.sidedSuccess(level.isClientSide());
 			} else if (stack.is(Items.FIRE_CHARGE)) {
-				if (!level.isClientSide) {
+				if (!level.isClientSide()) {
 					level.setBlock(pos, state.setValue(LIT, true), 3);
 					if (!player.isCreative()) {
 						stack.shrink(1);
 					}
 				}
 				level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS);
-				return ItemInteractionResult.sidedSuccess(level.isClientSide);
+				return ItemInteractionResult.sidedSuccess(level.isClientSide());
 			}
 		} else if (state.getValue(LIT) && stack.isEmpty()) {
 			level.setBlock(pos, state.setValue(LIT, false), 3);
 			level.playSound(null, pos, SoundEvents.CANDLE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
-			return ItemInteractionResult.sidedSuccess(level.isClientSide);
+			return ItemInteractionResult.sidedSuccess(level.isClientSide());
 		}
 
 		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

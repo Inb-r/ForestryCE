@@ -10,7 +10,7 @@ import forestry.api.core.genetics.IIndividual;
 import forestry.api.core.genetics.ILifeStage;
 import forestry.api.core.genetics.capability.IIndividualHandlerItem;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.*;

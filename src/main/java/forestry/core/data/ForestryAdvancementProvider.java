@@ -25,7 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootTable;
 
-import net.neoforged.neoforge.common.data.AdvancementProvider;
+import net.minecraft.data.advancements.AdvancementProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import forestry.api.ForestryConstants;

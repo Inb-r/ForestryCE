@@ -16,7 +16,7 @@ import forestry.core.platform.gui.ForestryScreen;
 import forestry.core.platform.gui.widgets.WidgetManager;
 import forestry.core.platform.inventory.PortableAnalyzerInventory;
 import forestry.core.platform.render.ColourProperties;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -42,7 +42,7 @@ public class PortableAnalyzerScreen extends ForestryScreen<PortableAnalyzerMenu>
 	}
 
 	@Override
-	protected void drawBackground(GuiGraphics graphics) {
+	protected void drawBackground(GuiGraphicsExtractor graphics) {
 		super.drawBackground(graphics);
 
 		if (this.itemInventory.isCreative()) {
@@ -61,7 +61,7 @@ public class PortableAnalyzerScreen extends ForestryScreen<PortableAnalyzerMenu>
 	}
 
 	// not Slot.getNoItemIcon, which only supports atlas sprites
-	private void drawEmptySlotIcon(GuiGraphics graphics, int slotIndex, int u) {
+	private void drawEmptySlotIcon(GuiGraphicsExtractor graphics, int slotIndex, int u) {
 		Slot slot = this.menu.getSlot(ForestryMenu.PLAYER_INV_SLOTS + slotIndex);
 		if (!slot.hasItem()) {
 			graphics.blit(this.textureFile, this.leftPos + slot.x, this.topPos + slot.y, u, 240, 16, 16);
@@ -69,7 +69,7 @@ public class PortableAnalyzerScreen extends ForestryScreen<PortableAnalyzerMenu>
 	}
 
 	@Override
-	protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+	protected void renderBg(GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
 		// clear out widgets from previous frame to avoid overlapping
 		this.widgetManager.clear();
 
@@ -88,7 +88,7 @@ public class PortableAnalyzerScreen extends ForestryScreen<PortableAnalyzerMenu>
 		});
 	}
 
-	private <S extends ISpecies<I>, I extends IIndividual> void drawIndividualInfo(GuiGraphics graphics, int mouseX, int mouseY, int slot, I individual, ILifeStage stage, ItemStack stack) {
+	private <S extends ISpecies<I>, I extends IIndividual> void drawIndividualInfo(GuiGraphicsExtractor graphics, int mouseX, int mouseY, int slot, I individual, ILifeStage stage, ItemStack stack) {
 		ISpeciesType<S, I> type = individual.getType().cast();
 		IAnalyzerPlugin<S, I> plugin = IForestryClientApi.INSTANCE.getGeneticManager().getAnalyzerPlugin(type);
 
@@ -125,7 +125,7 @@ public class PortableAnalyzerScreen extends ForestryScreen<PortableAnalyzerMenu>
 		return -1;
 	}
 
-	public void drawAnalyticsOverview(GuiGraphics graphics) {
+	public void drawAnalyticsOverview(GuiGraphicsExtractor graphics) {
 		this.textLayout.startPage(graphics);
 
 		this.textLayout.newLine();
