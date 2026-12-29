@@ -66,7 +66,7 @@ public final class TagResult {
 		Comparator<Holder<Item>> order = Comparator.<Holder<Item>>comparingInt(holder -> {
 			int index = preferred.indexOf(namespace(holder));
 			return index == -1 ? Integer.MAX_VALUE : index;
-		}).thenComparing(holder -> holder.unwrapKey().orElseThrow().location());
+		}).thenComparing(holder -> holder.unwrapKey().orElseThrow().identifier());
 
 		return StreamSupport.stream(BuiltInRegistries.ITEM.getTagOrEmpty(tag).spliterator(), false)
 			.min(order)
@@ -75,6 +75,6 @@ public final class TagResult {
 	}
 
 	private static String namespace(Holder<Item> holder) {
-		return holder.unwrapKey().orElseThrow().location().getNamespace();
+		return holder.unwrapKey().orElseThrow().identifier().getNamespace();
 	}
 }

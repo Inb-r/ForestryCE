@@ -80,7 +80,7 @@ public class TextLayoutHelper {
 	}
 
 	public void drawCenteredLine(GuiGraphicsExtractor graphics, Component text, int x, int y, int width, int color) {
-		graphics.drawString(this.font, text, this.screen.getGuiLeft() + x + getCenteredOffset(text, width), this.screen.getGuiTop() + y + this.line, color, false);
+		graphics.text(this.font, text, this.screen.getGuiLeft() + x + getCenteredOffset(text, width), this.screen.getGuiTop() + y + this.line, color, false);
 	}
 
 	public void drawLine(GuiGraphicsExtractor graphics, String text, int x, int color) {
@@ -92,11 +92,11 @@ public class TextLayoutHelper {
 	}
 
 	public void drawLine(GuiGraphicsExtractor graphics, String text, int x, int y, int color) {
-		graphics.drawString(this.font, text, this.screen.getGuiLeft() + x, this.screen.getGuiTop() + y + this.line, color, false);
+		graphics.text(this.font, text, this.screen.getGuiLeft() + x, this.screen.getGuiTop() + y + this.line, color, false);
 	}
 
 	public void drawLine(GuiGraphicsExtractor graphics, Component text, int x, int y, int color) {
-		graphics.drawString(this.font, text, this.screen.getGuiLeft() + x, this.screen.getGuiTop() + y + this.line, color, false);
+		graphics.text(this.font, text, this.screen.getGuiLeft() + x, this.screen.getGuiTop() + y + this.line, color, false);
 	}
 
 	public void drawSplitLine(GuiGraphicsExtractor graphics, String text, int x, int maxWidth, int color) {

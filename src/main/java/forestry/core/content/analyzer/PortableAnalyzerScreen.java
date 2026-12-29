@@ -1,5 +1,6 @@
 package forestry.core.content.analyzer;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import forestry.api.client.IForestryClientApi;
 import forestry.api.client.genetics.IAnalyzerGraphics;
 import forestry.api.client.genetics.IAnalyzerPlugin;
@@ -48,10 +49,10 @@ public class PortableAnalyzerScreen extends ForestryScreen<PortableAnalyzerMenu>
 		if (this.itemInventory.isCreative()) {
 			graphics.blit(this.textureFile, this.leftPos + 8, this.topPos + 8, 209, 137, 248, 8, 1, 137, 256, 256);
 		} else if (this.itemInventory.getItem(PortableAnalyzerInventory.SLOT_ENERGY).isEmpty()) {
-			graphics.blit(this.textureFile, this.leftPos + 222, this.topPos + 7, 220, 238, 18, 18);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, this.leftPos + 222, this.topPos + 7, 220, 238, 18, 18, 256, 256);
 		} else {
 			// the honey slot has its icon baked in, so use the frame of the specimen slot
-			graphics.blit(this.textureFile, this.leftPos + 222, this.topPos + 7, 222, 25, 18, 18);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, this.leftPos + 222, this.topPos + 7, 222, 25, 18, 18, 256, 256);
 		}
 
 		drawEmptySlotIcon(graphics, PortableAnalyzerInventory.SLOT_SPECIMEN, 204);
@@ -64,7 +65,7 @@ public class PortableAnalyzerScreen extends ForestryScreen<PortableAnalyzerMenu>
 	private void drawEmptySlotIcon(GuiGraphicsExtractor graphics, int slotIndex, int u) {
 		Slot slot = this.menu.getSlot(ForestryMenu.PLAYER_INV_SLOTS + slotIndex);
 		if (!slot.hasItem()) {
-			graphics.blit(this.textureFile, this.leftPos + slot.x, this.topPos + slot.y, u, 240, 16, 16);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, this.leftPos + slot.x, this.topPos + slot.y, u, 240, 16, 16, 256, 256);
 		}
 	}
 

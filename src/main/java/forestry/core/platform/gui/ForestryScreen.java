@@ -1,5 +1,6 @@
 package forestry.core.platform.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.LinkedListMultimap;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -208,7 +209,7 @@ public abstract class ForestryScreen<C extends AbstractContainerMenu> extends Ab
 	}
 
 	protected void drawBackground(GuiGraphicsExtractor transform) {
-		transform.blit(this.textureFile, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
+		transform.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 	}
 
 	protected void drawWidgets(GuiGraphicsExtractor graphics) {

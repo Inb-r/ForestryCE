@@ -26,7 +26,7 @@ public class CycleTimer {
 	}
 
 	public void onDraw() {
-		if (!Screen.hasShiftDown()) {
+		if (!net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
 			if (this.pausedDuration > 0L) {
 				this.startTime += this.pausedDuration;
 				this.pausedDuration = 0L;

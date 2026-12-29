@@ -1,5 +1,6 @@
 package forestry.core.platform.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import com.google.common.collect.ImmutableList;
 import forestry.api.apiculture.IApiaristTracker;
 import forestry.api.core.genetics.*;
@@ -198,7 +199,7 @@ public class NaturalistInventoryScreen<C extends AbstractContainerMenu & INatura
 			column = 196;
 		}
 
-		graphics.blit(this.textureFile, x, y, column, line, 16, 16);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, x, y, column, line, 16, 16, 256, 256);
 	}
 
 	private static List<List<? extends IMutation<?>>> splitMutations(List<? extends IMutation<?>> mutations, int maxMutationCount) {

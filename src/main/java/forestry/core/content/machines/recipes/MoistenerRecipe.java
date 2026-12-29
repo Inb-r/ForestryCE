@@ -30,7 +30,12 @@ public record MoistenerRecipe(Ingredient ingredient, ItemStack result, int proce
 		return FactoryRecipeTypes.MOISTENER.type();
 	}
 
-	public static class Serializer implements RecipeSerializer<MoistenerRecipe> {
+	public static class Serializer {
+		public static RecipeSerializer<MoistenerRecipe> create() {
+			Serializer serializer = new Serializer();
+			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		}
+
 		private static final MapCodec<MoistenerRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(MoistenerRecipe::ingredient),
 			ItemStack.STRICT_CODEC.fieldOf("result").forGetter(MoistenerRecipe::result),
@@ -43,12 +48,10 @@ public record MoistenerRecipe(Ingredient ingredient, ItemStack result, int proce
 			MoistenerRecipe::new
 		);
 
-		@Override
 		public MapCodec<MoistenerRecipe> codec() {
 			return CODEC;
 		}
 
-		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, MoistenerRecipe> streamCodec() {
 			return STREAM_CODEC;
 		}

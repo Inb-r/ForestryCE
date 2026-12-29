@@ -1,5 +1,6 @@
 package forestry.apiculture.alveary;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import forestry.apiculture.alveary.multiblock.IAlvearyControllerInternal;
 import forestry.apiculture.alveary.multiblock.AbstractAlvearyBlockEntity;
 import forestry.core.platform.config.Constants;
@@ -30,7 +31,7 @@ public class AlvearyScreen extends TitledForestryScreen<AlvearyMenu> {
 		int i = 176 + rated.getLevelScaled(16);
 		int k = 0;
 
-		graphics.blit(this.textureFile, x, y + 46 - height, i, k + 46 - height, 4, height);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, x, y + 46 - height, i, k + 46 - height, 4, height, 256, 256);
 	}
 
 	@Override

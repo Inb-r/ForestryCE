@@ -91,19 +91,19 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
 	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
 		super.loadAdditional(compoundNBT, registries);
 
-        this.burnTime = compoundNBT.getInt("BurnTime");
-        this.totalTime = compoundNBT.getInt("TotalTime");
-        this.productionTime = compoundNBT.getInt("ProductionTime");
+        this.burnTime = compoundNBT.getIntOr("BurnTime", 0);
+        this.totalTime = compoundNBT.getIntOr("TotalTime", 0);
+        this.productionTime = compoundNBT.getIntOr("ProductionTime", 0);
 
         this.tankManager.read(compoundNBT, registries);
 
 		// Load pending product
 		if (compoundNBT.contains("PendingProduct")) {
-			CompoundTag compoundNBTP = compoundNBT.getCompound("PendingProduct");
+			CompoundTag compoundNBTP = compoundNBT.getCompoundOrEmpty("PendingProduct");
             this.pendingProduct = ItemStack.parse(registries, compoundNBTP).orElse(ItemStack.EMPTY);
 		}
 		if (compoundNBT.contains("CurrentProduct")) {
-			CompoundTag compoundNBTP = compoundNBT.getCompound("CurrentProduct");
+			CompoundTag compoundNBTP = compoundNBT.getCompoundOrEmpty("CurrentProduct");
             this.currentProduct = ItemStack.parse(registries, compoundNBTP).orElse(ItemStack.EMPTY);
 		}
 
@@ -207,7 +207,7 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
 					return;
 				}
 
-				MoistenerFuel res = getItem(MoistenerInventory.SLOT_WORKING).getItemHolder().getData(ForestryDataMaps.MOISTENER_FUELS);
+				MoistenerFuel res = getItem(MoistenerInventory.SLOT_WORKING).typeHolder().getData(ForestryDataMaps.MOISTENER_FUELS);
 				if (res != null) {
                     this.burnTime = this.totalTime = res.moistenerValue();
 				}
@@ -309,7 +309,7 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
 				continue;
 			}
 
-			MoistenerFuel res = slotStack.getItemHolder().getData(ForestryDataMaps.MOISTENER_FUELS);
+			MoistenerFuel res = slotStack.typeHolder().getData(ForestryDataMaps.MOISTENER_FUELS);
 			if (res == null) {
 				continue;
 			}
@@ -330,7 +330,7 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
 		if (!getItem(MoistenerInventory.SLOT_WORKING).isEmpty()) {
 			// Get the result of the consumed item in the working slot
 			ItemStack deposit;
-			MoistenerFuel res = getItem(MoistenerInventory.SLOT_WORKING).getItemHolder().getData(ForestryDataMaps.MOISTENER_FUELS);
+			MoistenerFuel res = getItem(MoistenerInventory.SLOT_WORKING).typeHolder().getData(ForestryDataMaps.MOISTENER_FUELS);
 			if (res != null) {
 				deposit = res.product().copy();
 			} else {
@@ -375,7 +375,7 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
 				continue;
 			}
 
-			if (getItem(i).getItemHolder().getData(ForestryDataMaps.MOISTENER_FUELS) == null) {
+			if (getItem(i).typeHolder().getData(ForestryDataMaps.MOISTENER_FUELS) == null) {
 				slotsToShift.add(i);
 			}
 		}
@@ -430,7 +430,7 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
 				max += 64;
 				continue;
 			}
-			if (inventory.getItem(i).getItemHolder().getData(ForestryDataMaps.MOISTENER_FUELS) != null) {
+			if (inventory.getItem(i).typeHolder().getData(ForestryDataMaps.MOISTENER_FUELS) != null) {
 				max += 64;
 				avail += inventory.getItem(i).getCount();
 			}

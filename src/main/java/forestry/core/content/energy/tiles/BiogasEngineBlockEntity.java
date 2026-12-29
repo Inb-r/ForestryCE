@@ -147,7 +147,7 @@ public class BiogasEngineBlockEntity extends EngineBlockEntity implements Worldl
 		}
 		FluidStack fuel = this.burnTank.getFluidAmount() > 0 ? this.burnTank.getFluid() : this.fuelTank.getFluid();
 		if (!fuel.isEmpty()) {
-			BiogasEngineFuel fuel2 = fuel.getFluidHolder().getData(ForestryDataMaps.BIOGAS_FUELS);
+			BiogasEngineFuel fuel2 = fuel.typeHolder().getData(ForestryDataMaps.BIOGAS_FUELS);
 			return fuel2 != null && fuel2.dissipationMultiplier() == 1;
 		}
 		return false;
@@ -178,7 +178,7 @@ public class BiogasEngineBlockEntity extends EngineBlockEntity implements Worldl
 		if (this.burnTank.getFluidAmount() > 0 && this.currentOutput > 0) {
 			FluidStack fuelFluidStack = this.burnTank.getFluid();
 			if (!fuelFluidStack.isEmpty()) {
-				BiogasEngineFuel fuel = fuelFluidStack.getFluidHolder().getData(ForestryDataMaps.BIOGAS_FUELS);
+				BiogasEngineFuel fuel = fuelFluidStack.typeHolder().getData(ForestryDataMaps.BIOGAS_FUELS);
 				if (fuel != null) {
 					loss = loss * (fuel.dissipationMultiplier() + this.heatBonus);
 				}
@@ -205,7 +205,7 @@ public class BiogasEngineBlockEntity extends EngineBlockEntity implements Worldl
 	 */
 	private static int determineFuelValue(@Nullable FluidStack fluidStack) {
 		if (fluidStack != null) {
-			BiogasEngineFuel fuel = fluidStack.getFluidHolder().getData(ForestryDataMaps.BIOGAS_FUELS);
+			BiogasEngineFuel fuel = fluidStack.typeHolder().getData(ForestryDataMaps.BIOGAS_FUELS);
 			if (fuel != null) {
 				return fuel.powerPerCycle();
 			}
@@ -218,7 +218,7 @@ public class BiogasEngineBlockEntity extends EngineBlockEntity implements Worldl
 	 */
 	private static int determineBurnTime(@Nullable FluidStack fluidStack) {
 		if (fluidStack != null) {
-			BiogasEngineFuel fuel = fluidStack.getFluidHolder().getData(ForestryDataMaps.BIOGAS_FUELS);
+			BiogasEngineFuel fuel = fluidStack.typeHolder().getData(ForestryDataMaps.BIOGAS_FUELS);
 			if (fuel != null) {
 				return fuel.burnDuration();
 			}
@@ -252,9 +252,9 @@ public class BiogasEngineBlockEntity extends EngineBlockEntity implements Worldl
 		this.sockets.read(nbt, registries);
 
 		if (nbt.contains("shutdown")) {
-			this.shutdown = nbt.getBoolean("shutdown");
+			this.shutdown = nbt.getBooleanOr("shutdown", false);
 		}
-		this.burnTime = nbt.getFloat("burnTime");
+		this.burnTime = nbt.getFloatOr("burnTime", 0.0F);
 		this.tankManager.read(nbt, registries);
 
 		ItemStack chip = this.sockets.getItem(0);

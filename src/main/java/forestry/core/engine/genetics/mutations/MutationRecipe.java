@@ -72,7 +72,12 @@ public record MutationRecipe(Identifier speciesTypeId, Identifier firstParentId,
 		return Objects.requireNonNull(GeneticsRecipeTypes.forType(this.speciesTypeId), () -> "No mutation recipe type for species type " + this.speciesTypeId).serializer();
 	}
 
-	public static class Serializer implements RecipeSerializer<MutationRecipe> {
+	public static class Serializer {
+		public static RecipeSerializer<MutationRecipe> create() {
+			Serializer serializer = new Serializer();
+			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		}
+
 		private final Identifier speciesTypeId;
 		@Nullable
 		private MapCodec<MutationRecipe> codec;
@@ -83,7 +88,6 @@ public record MutationRecipe(Identifier speciesTypeId, Identifier firstParentId,
 			this.speciesTypeId = speciesTypeId;
 		}
 
-		@Override
 		public MapCodec<MutationRecipe> codec() {
 			MapCodec<MutationRecipe> codec = this.codec;
 			if (codec == null) {
@@ -93,7 +97,6 @@ public record MutationRecipe(Identifier speciesTypeId, Identifier firstParentId,
 			return codec;
 		}
 
-		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, MutationRecipe> streamCodec() {
 			StreamCodec<RegistryFriendlyByteBuf, MutationRecipe> streamCodec = this.streamCodec;
 			if (streamCodec == null) {

@@ -89,7 +89,7 @@ public class ForestryBoat extends Boat {
 	protected void readAdditionalSaveData(CompoundTag nbt) {
 		if (nbt.contains("type", 8)) {
 			try {
-				setWoodType(ForestryWoodType.valueOf(nbt.getString("type")));
+				setWoodType(ForestryWoodType.valueOf(nbt.getStringOr("type", "")));
 			} catch (IllegalArgumentException e) {
 				setWoodType(ForestryWoodType.CAMELTHORN);
 			}

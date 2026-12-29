@@ -1,5 +1,6 @@
 package forestry.core.content.machines.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import com.mojang.blaze3d.vertex.PoseStack;
 import forestry.core.platform.config.Constants;
 import forestry.core.platform.gui.TitledForestryScreen;
@@ -25,7 +26,7 @@ public class BottlerScreen extends TitledForestryScreen<BottlerMenu> {
 
 		int x = (this.width - this.imageWidth) / 2;
 		int y = (this.height - this.imageHeight) / 2;
-		graphics.blit(this.textureFile, x, y, 0, 0, this.imageWidth, this.imageHeight);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, x, y, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
 		//RenderHelper.enableGUIStandardItemLighting(); TODO Gui Light
 		// RenderSystem.disableLighting();
@@ -51,9 +52,9 @@ public class BottlerScreen extends TitledForestryScreen<BottlerMenu> {
 		int progressArrow = bottler.getProgressScaled(22);
 		if (progressArrow > 0) {
 			if (bottler.isFillRecipe) {
-				graphics.blit(this.textureFile, this.leftPos + 108, this.topPos + 35, 177, 74, progressArrow, 16);
+				graphics.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, this.leftPos + 108, this.topPos + 35, 177, 74, progressArrow, 16, 256, 256);
 			} else {
-				graphics.blit(this.textureFile, this.leftPos + 46, this.topPos + 35, 177, 74, progressArrow, 16);
+				graphics.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, this.leftPos + 46, this.topPos + 35, 177, 74, progressArrow, 16, 256, 256);
 			}
 		}
 	}

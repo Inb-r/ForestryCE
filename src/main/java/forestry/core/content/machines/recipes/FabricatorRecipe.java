@@ -40,7 +40,12 @@ public record FabricatorRecipe(Ingredient plan, SizedFluidIngredient fluidIngred
 		return FactoryRecipeTypes.FABRICATOR.type();
 	}
 
-	public static class Serializer implements RecipeSerializer<FabricatorRecipe> {
+	public static class Serializer {
+		public static RecipeSerializer<FabricatorRecipe> create() {
+			Serializer serializer = new Serializer();
+			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		}
+
 		private static final MapCodec<FabricatorRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			ForestryCodecs.optionalIngredient("plan").forGetter(FabricatorRecipe::plan),
 			SizedFluidIngredient.NESTED_CODEC.fieldOf("fluid_ingredient").forGetter(FabricatorRecipe::fluidIngredient),
@@ -53,12 +58,10 @@ public record FabricatorRecipe(Ingredient plan, SizedFluidIngredient fluidIngred
 			FabricatorRecipe::new
 		);
 
-		@Override
 		public MapCodec<FabricatorRecipe> codec() {
 			return CODEC;
 		}
 
-		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, FabricatorRecipe> streamCodec() {
 			return STREAM_CODEC;
 		}

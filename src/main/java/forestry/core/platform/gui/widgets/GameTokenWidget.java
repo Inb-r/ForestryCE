@@ -1,5 +1,6 @@
 package forestry.core.platform.gui.widgets;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import com.mojang.blaze3d.systems.RenderSystem;
 import forestry.api.client.ForestrySprites;
 import forestry.api.client.IForestryClientApi;
@@ -52,7 +53,7 @@ public class GameTokenWidget extends Widget {
 
 		RenderSystem.enableDepthTest();
 		RenderSystem.setShaderColor(colorR, colorG, colorB, 1.0f);
-		graphics.blit(this.manager.gui.textureFile, startX + this.xPos, startY + this.yPos, 228, 0, 22, 22);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.manager.gui.textureFile, startX + this.xPos, startY + this.yPos, 228, 0, 22, 22, 256, 256);
 		RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
 
 		ItemStack tokenStack = this.HIDDEN_TOKEN;

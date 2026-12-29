@@ -61,7 +61,12 @@ public record SmelterRecipe(List<SizedIngredient> ingredients, TagResult result,
 		return true;
 	}
 
-	public static class Serializer implements RecipeSerializer<SmelterRecipe> {
+	public static class Serializer {
+		public static RecipeSerializer<SmelterRecipe> create() {
+			Serializer serializer = new Serializer();
+			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		}
+
 		// ingredient list [1,9] because of 3x3 grid
 		private static final MapCodec<SmelterRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.list(SizedIngredient.NESTED_CODEC, 1, 9).fieldOf("ingredients").forGetter(SmelterRecipe::ingredients),
@@ -75,12 +80,10 @@ public record SmelterRecipe(List<SizedIngredient> ingredients, TagResult result,
 			SmelterRecipe::new
 		);
 
-		@Override
 		public MapCodec<SmelterRecipe> codec() {
 			return CODEC;
 		}
 
-		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, SmelterRecipe> streamCodec() {
 			return STREAM_CODEC;
 		}

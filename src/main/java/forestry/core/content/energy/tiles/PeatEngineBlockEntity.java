@@ -196,12 +196,12 @@ public class PeatEngineBlockEntity extends EngineBlockEntity implements WorldlyC
 	}
 
 	private static int determineFuelValue(ItemStack fuel) {
-		PeatEngineFuel peatFuel = fuel.getItemHolder().getData(ForestryDataMaps.PEAT_FUELS);
+		PeatEngineFuel peatFuel = fuel.typeHolder().getData(ForestryDataMaps.PEAT_FUELS);
 		return peatFuel != null ? peatFuel.powerPerCycle() : 0;
 	}
 
 	private static int determineBurnDuration(ItemStack fuel) {
-		PeatEngineFuel peatFuel = fuel.getItemHolder().getData(ForestryDataMaps.PEAT_FUELS);
+		PeatEngineFuel peatFuel = fuel.typeHolder().getData(ForestryDataMaps.PEAT_FUELS);
 		return peatFuel != null ? peatFuel.burnDuration() : 0;
 	}
 
@@ -239,14 +239,14 @@ public class PeatEngineBlockEntity extends EngineBlockEntity implements WorldlyC
         this.sockets.read(compoundNBT, registries);
 
 		if (compoundNBT.contains("EngineFuelItemStack")) {
-			CompoundTag fuelItemNbt = compoundNBT.getCompound("EngineFuelItemStack");
+			CompoundTag fuelItemNbt = compoundNBT.getCompoundOrEmpty("EngineFuelItemStack");
             this.fuel = ItemStack.parse(registries, fuelItemNbt).orElse(ItemStack.EMPTY);
 		}
 
-        this.burnTime = compoundNBT.getFloat("EngineBurnTime");
-        this.totalBurnTime = compoundNBT.getInt("EngineTotalTime");
+        this.burnTime = compoundNBT.getFloatOr("EngineBurnTime", 0.0F);
+        this.totalBurnTime = compoundNBT.getIntOr("EngineTotalTime", 0);
 		if (compoundNBT.contains("AshProduction")) {
-            this.ashProduction = compoundNBT.getInt("AshProduction");
+            this.ashProduction = compoundNBT.getIntOr("AshProduction", 0);
 		}
 
 		ItemStack chip = this.sockets.getItem(0);

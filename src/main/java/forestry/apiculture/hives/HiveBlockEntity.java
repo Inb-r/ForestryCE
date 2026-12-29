@@ -240,7 +240,7 @@ public class HiveBlockEntity extends BlockEntity implements IHiveTile, IActivata
 	@Override
 	public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
 		super.handleUpdateTag(tag, registries);
-		setActive(tag.getBoolean("active"));
+		setActive(tag.getBooleanOr("active", false));
 		this.beeLogic.read(tag, registries);
 	}
 

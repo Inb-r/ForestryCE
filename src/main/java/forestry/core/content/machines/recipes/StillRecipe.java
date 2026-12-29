@@ -36,7 +36,12 @@ public record StillRecipe(int processingSteps, SizedFluidIngredient fluidIngredi
 		return FactoryRecipeTypes.STILL.type();
 	}
 
-	public static class Serializer implements RecipeSerializer<StillRecipe> {
+	public static class Serializer {
+		public static RecipeSerializer<StillRecipe> create() {
+			Serializer serializer = new Serializer();
+			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		}
+
 		private static final MapCodec<StillRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.INT.fieldOf("processing_steps").forGetter(StillRecipe::processingSteps),
 			SizedFluidIngredient.NESTED_CODEC.fieldOf("fluid_ingredient").forGetter(StillRecipe::fluidIngredient),
@@ -49,12 +54,10 @@ public record StillRecipe(int processingSteps, SizedFluidIngredient fluidIngredi
 			StillRecipe::new
 		);
 
-		@Override
 		public MapCodec<StillRecipe> codec() {
 			return CODEC;
 		}
 
-		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, StillRecipe> streamCodec() {
 			return STREAM_CODEC;
 		}

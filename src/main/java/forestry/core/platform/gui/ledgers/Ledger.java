@@ -1,5 +1,6 @@
 package forestry.core.platform.gui.ledgers;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import com.mojang.blaze3d.systems.RenderSystem;
 import forestry.api.ForestryConstants;
 import forestry.api.client.ForestrySprites;
@@ -214,13 +215,13 @@ public abstract class Ledger {
 		int width = getWidth();
 
 		// left edge
-		graphics.blit(this.texture, x, y + 4, 0, 256 - height + 4, 4, height - 4);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x, y + 4, 0, 256 - height + 4, 4, height - 4, 256, 256);
 		// top edge
-		graphics.blit(this.texture, x + 4, y, 256 - width + 4, 0, width - 4, 4);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x + 4, y, 256 - width + 4, 0, width - 4, 4, 256, 256);
 		// top left corner
-		graphics.blit(this.texture, x, y, 0, 0, 4, 4);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x, y, 0, 0, 4, 4, 256, 256);
 		// body + bottom + right
-		graphics.blit(this.texture, x + 4, y + 4, 256 - width + 4, 256 - height + 4, width - 4, height - 4);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x + 4, y + 4, 256 - width + 4, 256 - height + 4, width - 4, height - 4, 256, 256);
 
 		RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0F);
 	}
@@ -258,7 +259,7 @@ public abstract class Ledger {
 		Minecraft mc = Minecraft.getInstance();
 		List<FormattedCharSequence> strings = mc.font.split(string, width);
 		for (FormattedCharSequence obj : strings) {
-			graphics.drawString(mc.font, obj, x, y, color, shadow);
+			graphics.text(mc.font, obj, x, y, color, shadow);
 			y += mc.font.lineHeight;
 		}
 		return y - originalY;
@@ -266,7 +267,7 @@ public abstract class Ledger {
 
 	protected int drawText(GuiGraphicsExtractor graphics, String string, int x, int y) {
 		Minecraft mc = Minecraft.getInstance();
-		graphics.drawString(mc.font, string, x, y, this.fontColorText, false);
+		graphics.text(mc.font, string, x, y, this.fontColorText, false);
 		return mc.font.lineHeight;
 	}
 }

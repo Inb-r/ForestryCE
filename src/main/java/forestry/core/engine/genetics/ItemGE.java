@@ -155,7 +155,7 @@ public abstract class ItemGE extends ItemForestry implements IIndividualItem {
 		IIndividual individual = getIndividual(stack);
 		if (individual != null) {
 			if (individual.isAnalyzed()) {
-				if (Screen.hasShiftDown()) {
+				if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
 					((ISpecies<IIndividual>) individual.getSpecies()).addTooltip(individual, tooltip);
 				} else {
 					tooltip.add(Component.translatable("for.gui.tooltip.tmi", "< %s >").withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(true)));

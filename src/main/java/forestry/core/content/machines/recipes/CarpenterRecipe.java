@@ -55,7 +55,12 @@ public record CarpenterRecipe(int processingSteps, Optional<SizedFluidIngredient
 		return FactoryRecipeTypes.CARPENTER.type();
 	}
 
-	public static class Serializer implements RecipeSerializer<CarpenterRecipe> {
+	public static class Serializer {
+		public static RecipeSerializer<CarpenterRecipe> create() {
+			Serializer serializer = new Serializer();
+			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		}
+
 		private static final MapCodec<CarpenterRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.INT.fieldOf("processing_steps").forGetter(CarpenterRecipe::processingSteps),
 			SizedFluidIngredient.NESTED_CODEC.optionalFieldOf("fluid_ingredient").forGetter(CarpenterRecipe::fluidIngredient),
@@ -70,12 +75,10 @@ public record CarpenterRecipe(int processingSteps, Optional<SizedFluidIngredient
 			CarpenterRecipe::new
 		);
 
-		@Override
 		public MapCodec<CarpenterRecipe> codec() {
 			return CODEC;
 		}
 
-		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, CarpenterRecipe> streamCodec() {
 			return STREAM_CODEC;
 		}

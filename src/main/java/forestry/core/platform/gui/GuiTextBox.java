@@ -78,7 +78,7 @@ public class GuiTextBox extends EditBox {
 				break;
 			}
 
-			graphics.drawString(this.font, line, startX, lineY, textColour);
+			graphics.text(this.font, line, startX, lineY, textColour);
 			lineY += this.font.lineHeight;
 
 			count++;

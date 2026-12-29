@@ -1,5 +1,6 @@
 package forestry.core.platform.gui.widgets;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -133,7 +134,7 @@ public class TankWidget extends Widget {
 			// RenderSystem.enableAlphaTest();
 			RenderSystem.disableDepthTest();
 			setGLColorFromInt(0xffffff);
-			graphics.blit(this.manager.gui.textureFile, startX + this.xPos, startY + this.yPos, this.overlayTexX, this.overlayTexY, 16, 60);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, this.manager.gui.textureFile, startX + this.xPos, startY + this.yPos, this.overlayTexX, this.overlayTexY, 16, 60, 256, 256);
 			RenderSystem.enableDepthTest();
 			// RenderSystem.disableAlphaTest();
 		}

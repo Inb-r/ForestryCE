@@ -62,7 +62,12 @@ public record SqueezerContainerRecipe(ItemStack emptyContainer, int processingSt
 		return FactoryRecipeTypes.SQUEEZER_CONTAINER.type();
 	}
 
-	public static class Serializer implements RecipeSerializer<SqueezerContainerRecipe> {
+	public static class Serializer {
+		public static RecipeSerializer<SqueezerContainerRecipe> create() {
+			Serializer serializer = new Serializer();
+			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		}
+
 		private static final MapCodec<SqueezerContainerRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			ItemStack.STRICT_CODEC.fieldOf("empty_container").forGetter(SqueezerContainerRecipe::emptyContainer),
 			Codec.INT.fieldOf("processing_steps").forGetter(SqueezerContainerRecipe::processingSteps),
@@ -77,12 +82,10 @@ public record SqueezerContainerRecipe(ItemStack emptyContainer, int processingSt
 			SqueezerContainerRecipe::new
 		);
 
-		@Override
 		public MapCodec<SqueezerContainerRecipe> codec() {
 			return CODEC;
 		}
 
-		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, SqueezerContainerRecipe> streamCodec() {
 			return STREAM_CODEC;
 		}

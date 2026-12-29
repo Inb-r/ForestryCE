@@ -96,7 +96,7 @@ public class FruitPodBlockEntity extends BlockEntity implements IFruitBearer, IS
 	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
 		super.loadAdditional(nbt, registries);
 
-		String fruitNbt = nbt.getString(NBT_FRUIT);
+		String fruitNbt = nbt.getStringOr(NBT_FRUIT, "");
 		if (!fruitNbt.isEmpty()) {
 			this.fruitId = Identifier.parse(fruitNbt);
 			// Nullable lookup so an unregistered/stale id gracefully falls back to cocoa instead of crashing on load.
@@ -107,8 +107,8 @@ public class FruitPodBlockEntity extends BlockEntity implements IFruitBearer, IS
 			this.fruit = SpeciesUtil.TREE_TYPE.get().getFruit(ForestryFruits.COCOA);
 		}
 
-		this.maturity = nbt.getShort(NBT_MATURITY);
-		this.yield = nbt.getFloat(NBT_YIELD);
+		this.maturity = nbt.getShortOr(NBT_MATURITY, (short) 0);
+		this.yield = nbt.getFloatOr(NBT_YIELD, 0.0F);
 	}
 
 	/* UPDATING */

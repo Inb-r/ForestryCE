@@ -53,7 +53,7 @@ public abstract class NBTUtilForestry {
 		}
 
 		UUID id = nbt.hasUUID(GAME_PROFILE_ID) ? nbt.getUUID(GAME_PROFILE_ID) : null;
-		String name = nbt.contains(GAME_PROFILE_NAME) ? nbt.getString(GAME_PROFILE_NAME) : null;
+		String name = nbt.contains(GAME_PROFILE_NAME) ? nbt.getStringOr(GAME_PROFILE_NAME, "") : null;
 		if (id == null && (name == null || name.isEmpty())) {
 			return null;
 		}
@@ -63,11 +63,11 @@ public abstract class NBTUtilForestry {
 	}
 
 	public static CompoundTag writeGameProfile(CompoundTag nbt, GameProfile profile) {
-		if (profile.getId() != null) {
-			nbt.putUUID(GAME_PROFILE_ID, profile.getId());
+		if (profile.id() != null) {
+			nbt.putUUID(GAME_PROFILE_ID, profile.id());
 		}
-		if (profile.getName() != null) {
-			nbt.putString(GAME_PROFILE_NAME, profile.getName());
+		if (profile.name() != null) {
+			nbt.putString(GAME_PROFILE_NAME, profile.name());
 		}
 		return nbt;
 	}

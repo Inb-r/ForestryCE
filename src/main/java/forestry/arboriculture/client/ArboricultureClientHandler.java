@@ -45,10 +45,8 @@ public class ArboricultureClientHandler implements IClientModuleHandler {
 		event.enqueueWork(() -> {
 			// fruit overlays require CUTOUT_MIPPED, even in Fast graphics
 			ArboricultureBlocks.LEAVES_DEFAULT.getList().forEach(block -> ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutoutMipped()));
-			ItemBlockRenderTypes.setRenderLayer(ArboricultureBlocks.LEAVES.block(), RenderType.cutoutMipped());
 			ArboricultureBlocks.LEAVES_DEFAULT_FRUIT.getList().forEach(block -> ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutoutMipped()));
 			ArboricultureBlocks.LEAVES_DECORATIVE.getList().forEach(block -> ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutoutMipped()));
-			ItemBlockRenderTypes.setRenderLayer(ArboricultureBlocks.SAPLING_GE.block(), RenderType.cutout());
 			ArboricultureBlocks.DOORS.getList().forEach(block -> ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutout()));
 
 			ArboricultureBlocks.PODS.getList().forEach(block -> ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutoutMipped()));

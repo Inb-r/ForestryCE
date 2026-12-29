@@ -170,7 +170,7 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 	 */
 	private static int determineFuelValue(@Nullable FluidStack fluidStack) {
 		if (fluidStack != null) {
-			BiogasEngineFuel fuel = fluidStack.getFluidHolder().getData(ForestryDataMaps.COMBUSTION_FUELS);
+			BiogasEngineFuel fuel = fluidStack.typeHolder().getData(ForestryDataMaps.COMBUSTION_FUELS);
 			if (fuel != null) {
 				return fuel.powerPerCycle();
 			}
@@ -183,7 +183,7 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 	 */
 	private static int determineBurnTime(@Nullable FluidStack fluidStack) {
 		if (fluidStack != null) {
-			BiogasEngineFuel fuel = fluidStack.getFluidHolder().getData(ForestryDataMaps.COMBUSTION_FUELS);
+			BiogasEngineFuel fuel = fluidStack.typeHolder().getData(ForestryDataMaps.COMBUSTION_FUELS);
 			if (fuel != null) {
 				return fuel.burnDuration();
 			}
@@ -193,7 +193,7 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 
 	private static int getHeatAbsorbedPerBucket(@Nullable FluidStack fluidStack) {
 		if (fluidStack != null) {
-			BiogasEngineFuel fuel = fluidStack.getFluidHolder().getData(ForestryDataMaps.COMBUSTION_COOLANTS);
+			BiogasEngineFuel fuel = fluidStack.typeHolder().getData(ForestryDataMaps.COMBUSTION_COOLANTS);
 			if (fuel != null) {
 				return fuel.burnDuration();
 			}
@@ -203,7 +203,7 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 
 	private static int getFuelEfficiencyBonus(@Nullable FluidStack fluidStack) {
 		if (fluidStack != null) {
-			BiogasEngineFuel fuel = fluidStack.getFluidHolder().getData(ForestryDataMaps.COMBUSTION_COOLANTS);
+			BiogasEngineFuel fuel = fluidStack.typeHolder().getData(ForestryDataMaps.COMBUSTION_COOLANTS);
 			if (fuel != null) {
 				return fuel.dissipationMultiplier();
 			}
@@ -227,7 +227,7 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
 		super.loadAdditional(nbt, registries);
 		this.tankManager.read(nbt, registries);
-		this.burnTime = nbt.getFloat("burnTime");
+		this.burnTime = nbt.getFloatOr("burnTime", 0.0F);
 		this.sockets.read(nbt, registries);
 
 		ItemStack chip = this.sockets.getItem(0);

@@ -32,7 +32,12 @@ public record HygroregulatorRecipe(SizedFluidIngredient fluidIngredient, int ret
 		return ApicultureRecipeTypes.HYGROREGULATOR.type();
 	}
 
-	public static class Serializer implements RecipeSerializer<HygroregulatorRecipe> {
+	public static class Serializer {
+		public static RecipeSerializer<HygroregulatorRecipe> create() {
+			Serializer serializer = new Serializer();
+			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		}
+
 		private static final MapCodec<HygroregulatorRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			SizedFluidIngredient.NESTED_CODEC.fieldOf("input_fluid").forGetter(HygroregulatorRecipe::fluidIngredient),
 			Codec.INT.fieldOf("retain_time").forGetter(HygroregulatorRecipe::retainTime),
@@ -47,12 +52,10 @@ public record HygroregulatorRecipe(SizedFluidIngredient fluidIngredient, int ret
 			HygroregulatorRecipe::new
 		);
 
-		@Override
 		public MapCodec<HygroregulatorRecipe> codec() {
 			return CODEC;
 		}
 
-		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, HygroregulatorRecipe> streamCodec() {
 			return STREAM_CODEC;
 		}

@@ -61,9 +61,9 @@ public class BeeAnalyzerPlugin implements IAnalyzerPlugin<IBeeSpecies, IBee> {
 				ArrayList<TextOptions> lineOptions = Lists.newArrayList(null, new TextOptions().setColor(ForestryColors.LIGHT_GRAY));
 				TextOptions gray = new TextOptions().setColor(ForestryColors.GRAY);
 
-				if (Screen.hasShiftDown()) {
+				if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
 					ClientLevel level = Minecraft.getInstance().level;
-					level.registryAccess().registryOrThrow(Registries.BLOCK).getTag(type.acceptableFlowers()).ifPresent(list -> {
+					level.registryAccess().lookupOrThrow(Registries.BLOCK).getTag(type.acceptableFlowers()).ifPresent(list -> {
 						addScrollingLines(lines, lineOptions, list.size(), i -> list.get(i).value().getName());
 					});
 				} else {

@@ -69,17 +69,17 @@ public class FilterLogic implements IFilterLogic {
 	@Override
 	public void read(CompoundTag data, HolderLookup.Provider registries) {
 		for (int i = 0; i < this.filterRules.length; i++) {
-			this.filterRules[i] = IForestryApi.INSTANCE.getFilterManager().getRuleOrDefault(data.getString("TypeFilter" + i));
+			this.filterRules[i] = IForestryApi.INSTANCE.getFilterManager().getRuleOrDefault(data.getStringOr("TypeFilter" + i, ""));
 		}
 
 		for (int i = 0; i < 6; i++) {
 			for (int j = 0; j < 3; j++) {
 				AlleleFilter filter = new AlleleFilter();
 				if (data.contains("GenomeFilterS" + i + "-" + j + "-" + 0)) {
-					filter.activeSpecies = SpeciesUtil.getAnySpecies(Identifier.parse(data.getString("GenomeFilterS" + i + "-" + j + "-" + 0)));
+					filter.activeSpecies = SpeciesUtil.getAnySpecies(Identifier.parse(data.getStringOr("GenomeFilterS" + i + "-" + j + "-" + 0, "")));
 				}
 				if (data.contains("GenomeFilterS" + i + "-" + j + "-" + 1)) {
-					filter.inactiveSpecies = SpeciesUtil.getAnySpecies(Identifier.parse(data.getString("GenomeFilterS" + i + "-" + j + "-" + 1)));
+					filter.inactiveSpecies = SpeciesUtil.getAnySpecies(Identifier.parse(data.getStringOr("GenomeFilterS" + i + "-" + j + "-" + 1, "")));
 				}
 				this.genomeFilter[i][j] = filter;
 			}

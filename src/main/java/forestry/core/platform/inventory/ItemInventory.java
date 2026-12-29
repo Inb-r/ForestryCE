@@ -68,11 +68,11 @@ public abstract class ItemInventory implements Container, IFilterSlotDelegate {
 		if (nbt == null) {
 			return;
 		}
-		CompoundTag nbtSlots = nbt.getCompound(KEY_SLOTS);
+		CompoundTag nbtSlots = nbt.getCompoundOrEmpty(KEY_SLOTS);
 		for (int i = 0; i < this.inventoryStacks.size(); i++) {
 			String slotKey = getSlotNBTKey(i);
 			if (nbtSlots.contains(slotKey)) {
-				CompoundTag itemNbt = nbtSlots.getCompound(slotKey);
+				CompoundTag itemNbt = nbtSlots.getCompoundOrEmpty(slotKey);
 				ItemStack itemStack = InventoryUtil.deserializeItemStack(itemNbt, this.player.registryAccess());
 				this.inventoryStacks.set(i, itemStack);
 			} else {
@@ -96,7 +96,7 @@ public abstract class ItemInventory implements Container, IFilterSlotDelegate {
 			return 0;
 		}
 
-		CompoundTag slotNbt = nbt.getCompound(KEY_SLOTS);
+		CompoundTag slotNbt = nbt.getCompoundOrEmpty(KEY_SLOTS);
 		return slotNbt.size();
 	}
 
@@ -170,8 +170,8 @@ public abstract class ItemInventory implements Container, IFilterSlotDelegate {
 			return false;
 		}
 
-		int baseUID = baseTagCompound.getInt(KEY_UID);
-		int comparisonUID = comparisonTagCompound.getInt(KEY_UID);
+		int baseUID = baseTagCompound.getIntOr(KEY_UID, 0);
+		int comparisonUID = comparisonTagCompound.getIntOr(KEY_UID, 0);
 		return baseUID == comparisonUID;
 	}
 
@@ -271,7 +271,7 @@ public abstract class ItemInventory implements Container, IFilterSlotDelegate {
 			slotNbt = new CompoundTag();
 			nbt.put(KEY_SLOTS, slotNbt);
 		} else {
-			slotNbt = nbt.getCompound(KEY_SLOTS);
+			slotNbt = nbt.getCompoundOrEmpty(KEY_SLOTS);
 		}
 
 		String slotKey = getSlotNBTKey(index);

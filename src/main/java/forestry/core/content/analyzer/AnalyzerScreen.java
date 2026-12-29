@@ -1,5 +1,6 @@
 package forestry.core.content.analyzer;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import forestry.core.platform.config.Constants;
 import forestry.core.platform.gui.widgets.TankWidget;
 import forestry.core.platform.render.EnumTankLevel;
@@ -29,7 +30,7 @@ public class AnalyzerScreen extends TitledForestryScreen<AnalyzerMenu> {
 		int i = 176 + rated.getLevelScaled(16);
 		int k = 60;
 
-		graphics.blit(this.textureFile, x, y + 46 - height, i, k + 46 - height, 4, height);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, x, y + 46 - height, i, k + 46 - height, 4, height, 256, 256);
 	}
 
 	@Override

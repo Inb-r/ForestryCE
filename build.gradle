@@ -47,6 +47,7 @@ sourceSets.main {
 		srcDir generateModMetadata
 	}
 	// Skip integrations and datagen until the core compiles
+	java.exclude 'forestry/core/data/**'
 	var optional = ~/(?m)^import (static )?(mezz\.jei|vazkii|dev\.latvian|top\.theillusivec4|net\.createmod|thedarkcolour)\./
 	java.exclude { !it.directory && optional.matcher(it.file.text).find() }
 }

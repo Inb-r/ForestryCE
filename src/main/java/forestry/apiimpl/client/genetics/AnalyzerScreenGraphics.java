@@ -1,5 +1,6 @@
 package forestry.apiimpl.client.genetics;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import forestry.api.client.ForestrySprites;
 import forestry.api.client.IForestryClientApi;
 import forestry.api.client.InteractableTextOptions;
@@ -290,7 +291,7 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 			text = withStyle(text, options.applyStyle(Style.EMPTY));
 		}
 
-		this.graphics.drawString(this.font, text, minX, minY, color, dropShadow);
+		this.graphics.text(this.font, text, minX, minY, color, dropShadow);
 	}
 
 	@Override
@@ -389,8 +390,8 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 			drawIcon(34, 0, mutation.getResult().cast(), iconGetter);
 		} else {
 			// draw question marks
-			this.graphics.blit(this.texture, this.currentX, this.currentY, 80, 240, 16, 16);
-			this.graphics.blit(this.texture, this.currentX + 33, this.currentY, 80, 240, 16, 16);
+			this.graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, this.currentX, this.currentY, 80, 240, 16, 16, 256, 256);
+			this.graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, this.currentX + 33, this.currentY, 80, 240, 16, 16, 256, 256);
 		}
 
 		// draw arrow
@@ -402,7 +403,7 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 			case LOWEST -> 5;
 			default -> 0;
 		};
-		this.graphics.blit(this.texture, this.currentX + 18, this.currentY + 4, textureU, 247, 15, 9);
+		this.graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, this.currentX + 18, this.currentY + 4, textureU, 247, 15, 9, 256, 256);
 		if (researched) {
 			addVerticalSpacing(5);
 			drawText(Component.literal("+"), 27, new InteractableTextOptions().setColor(ForestryColors.BLACK));

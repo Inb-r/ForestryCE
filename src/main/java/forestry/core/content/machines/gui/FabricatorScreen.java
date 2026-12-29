@@ -1,5 +1,6 @@
 package forestry.core.content.machines.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
 import forestry.core.platform.config.Constants;
 import forestry.core.platform.gui.TitledForestryScreen;
 import forestry.core.platform.gui.widgets.ReservoirWidget;
@@ -28,12 +29,12 @@ public class FabricatorScreen extends TitledForestryScreen<FabricatorMenu> {
 
 		int heatScaled = this.tile.getHeatScaled(52);
 		if (heatScaled > 0) {
-			graphics.blit(this.textureFile, this.leftPos + 55, this.topPos + 17 + 52 - heatScaled, 192, 52 - heatScaled, 4, heatScaled);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, this.leftPos + 55, this.topPos + 17 + 52 - heatScaled, 192, 52 - heatScaled, 4, heatScaled, 256, 256);
 		}
 
 		int meltingPointScaled = this.tile.getMeltingPointScaled(52);
 		if (meltingPointScaled > 0) {
-			graphics.blit(this.textureFile, this.leftPos + 52, this.topPos + 15 + 52 - meltingPointScaled, 196, 0, 10, 5);
+			graphics.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, this.leftPos + 52, this.topPos + 15 + 52 - meltingPointScaled, 196, 0, 10, 5, 256, 256);
 		}
 	}
 

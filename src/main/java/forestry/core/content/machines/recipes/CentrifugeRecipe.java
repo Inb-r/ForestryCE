@@ -55,7 +55,12 @@ public record CentrifugeRecipe(int processingSteps, Ingredient ingredient,
 		return FactoryRecipeTypes.CENTRIFUGE.type();
 	}
 
-	public static class Serializer implements RecipeSerializer<CentrifugeRecipe> {
+	public static class Serializer {
+		public static RecipeSerializer<CentrifugeRecipe> create() {
+			Serializer serializer = new Serializer();
+			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		}
+
 		private static final MapCodec<CentrifugeRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.INT.fieldOf("processing_steps").forGetter(CentrifugeRecipe::processingSteps),
 			Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(CentrifugeRecipe::ingredient),
@@ -68,12 +73,10 @@ public record CentrifugeRecipe(int processingSteps, Ingredient ingredient,
 			CentrifugeRecipe::new
 		);
 
-		@Override
 		public MapCodec<CentrifugeRecipe> codec() {
 			return CODEC;
 		}
 
-		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, CentrifugeRecipe> streamCodec() {
 			return STREAM_CODEC;
 		}

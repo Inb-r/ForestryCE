@@ -35,7 +35,12 @@ public record SqueezerRecipe(int processingSteps, List<Ingredient> ingredients, 
 		return FactoryRecipeTypes.SQUEEZER.type();
 	}
 
-	public static class Serializer implements RecipeSerializer<SqueezerRecipe> {
+	public static class Serializer {
+		public static RecipeSerializer<SqueezerRecipe> create() {
+			Serializer serializer = new Serializer();
+			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		}
+
 		// ingredient list [1,9] because of 3x3 grid
 		private static final MapCodec<SqueezerRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.INT.fieldOf("processing_steps").forGetter(SqueezerRecipe::processingSteps),
@@ -53,12 +58,10 @@ public record SqueezerRecipe(int processingSteps, List<Ingredient> ingredients, 
 			SqueezerRecipe::new
 		);
 
-		@Override
 		public MapCodec<SqueezerRecipe> codec() {
 			return CODEC;
 		}
 
-		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, SqueezerRecipe> streamCodec() {
 			return STREAM_CODEC;
 		}

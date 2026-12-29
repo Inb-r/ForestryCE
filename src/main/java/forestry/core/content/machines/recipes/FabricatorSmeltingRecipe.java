@@ -32,7 +32,12 @@ public record FabricatorSmeltingRecipe(Ingredient ingredient, FluidStack resultF
 		return FactoryRecipeTypes.FABRICATOR_SMELTING.type();
 	}
 
-	public static class Serializer implements RecipeSerializer<FabricatorSmeltingRecipe> {
+	public static class Serializer {
+		public static RecipeSerializer<FabricatorSmeltingRecipe> create() {
+			Serializer serializer = new Serializer();
+			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		}
+
 		private static final MapCodec<FabricatorSmeltingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(FabricatorSmeltingRecipe::ingredient),
 			FluidStack.CODEC.fieldOf("result_fluid").forGetter(FabricatorSmeltingRecipe::resultFluid),
@@ -45,12 +50,10 @@ public record FabricatorSmeltingRecipe(Ingredient ingredient, FluidStack resultF
 			FabricatorSmeltingRecipe::new
 		);
 
-		@Override
 		public MapCodec<FabricatorSmeltingRecipe> codec() {
 			return CODEC;
 		}
 
-		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, FabricatorSmeltingRecipe> streamCodec() {
 			return STREAM_CODEC;
 		}

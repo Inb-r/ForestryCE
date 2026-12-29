@@ -41,7 +41,12 @@ public record FermenterRecipe(Ingredient ingredient, int fermentationValue, floa
 		return FactoryRecipeTypes.FERMENTER.type();
 	}
 
-	public static class Serializer implements RecipeSerializer<FermenterRecipe> {
+	public static class Serializer {
+		public static RecipeSerializer<FermenterRecipe> create() {
+			Serializer serializer = new Serializer();
+			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		}
+
 		private static final MapCodec<FermenterRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(FermenterRecipe::ingredient),
 			Codec.INT.fieldOf("fermentation_value").forGetter(FermenterRecipe::fermentationValue),
@@ -58,12 +63,10 @@ public record FermenterRecipe(Ingredient ingredient, int fermentationValue, floa
 			FermenterRecipe::new
 		);
 
-		@Override
 		public MapCodec<FermenterRecipe> codec() {
 			return CODEC;
 		}
 
-		@Override
 		public StreamCodec<RegistryFriendlyByteBuf, FermenterRecipe> streamCodec() {
 			return STREAM_CODEC;
 		}
