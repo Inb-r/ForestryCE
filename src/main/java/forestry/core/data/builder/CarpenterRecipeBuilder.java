@@ -3,11 +3,11 @@ package forestry.core.data.builder;
 import forestry.core.content.machines.recipes.CarpenterRecipe;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.critereon.ImpossibleTrigger;
+import net.minecraft.advancements.criterion.ImpossibleTrigger;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -42,19 +42,19 @@ public class CarpenterRecipeBuilder {
 
 	public CarpenterRecipeBuilder recipe(ShapedRecipeBuilder recipe) {
 		RecipeCapture capture = new RecipeCapture();
-		recipe.unlockedBy("impossible", IMPOSSIBLE).save(capture, ResourceLocation.withDefaultNamespace("forestry_carpenter_shaped"));
-		this.recipe = capture.recipe(ResourceLocation.withDefaultNamespace("forestry_carpenter_shaped"), CraftingRecipe.class);
+		recipe.unlockedBy("impossible", IMPOSSIBLE).save(capture, Identifier.withDefaultNamespace("forestry_carpenter_shaped"));
+		this.recipe = capture.recipe(Identifier.withDefaultNamespace("forestry_carpenter_shaped"), CraftingRecipe.class);
 		return this;
 	}
 
 	public CarpenterRecipeBuilder recipe(ShapelessRecipeBuilder recipe) {
 		RecipeCapture capture = new RecipeCapture();
-		recipe.unlockedBy("impossible", IMPOSSIBLE).save(capture, ResourceLocation.withDefaultNamespace("forestry_carpenter_shapeless"));
-		this.recipe = capture.recipe(ResourceLocation.withDefaultNamespace("forestry_carpenter_shapeless"), CraftingRecipe.class);
+		recipe.unlockedBy("impossible", IMPOSSIBLE).save(capture, Identifier.withDefaultNamespace("forestry_carpenter_shapeless"));
+		this.recipe = capture.recipe(Identifier.withDefaultNamespace("forestry_carpenter_shapeless"), CraftingRecipe.class);
 		return this;
 	}
 
-	public void build(RecipeOutput output, ResourceLocation id) {
+	public void build(RecipeOutput output, Identifier id) {
 		output.accept(id, new CarpenterRecipe(this.packagingTime, Optional.ofNullable(this.liquid).map(SizedFluidIngredient::of), this.box, this.recipe), null);
 	}
 }

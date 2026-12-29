@@ -9,7 +9,7 @@ import java.util.List;
 import forestry.api.client.apiculture.IBeeClientManager;
 import forestry.api.core.genetics.ILifeStage;
 import net.minecraft.resources.FileToIdConverter;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -22,30 +22,30 @@ public class BeeClientManager implements IBeeClientManager {
 	public static final FileToIdConverter CUSTOM_MODEL_LISTER = FileToIdConverter.json("models/item/bees");
 
 	// life stage -> default model location
-	private final IdentityHashMap<ILifeStage, ResourceLocation> defaultModels;
+	private final IdentityHashMap<ILifeStage, Identifier> defaultModels;
 	// life stage -> (species id -> custom model location)
-	private final IdentityHashMap<ILifeStage, Map<ResourceLocation, ResourceLocation>> customModels;
+	private final IdentityHashMap<ILifeStage, Map<Identifier, Identifier>> customModels;
 	// life stage -> (species id -> resource pack model location)
-	private final IdentityHashMap<ILifeStage, Map<ResourceLocation, ResourceLocation>> packCustomModels = new IdentityHashMap<>();
+	private final IdentityHashMap<ILifeStage, Map<Identifier, Identifier>> packCustomModels = new IdentityHashMap<>();
 
-	public BeeClientManager(IdentityHashMap<ILifeStage, ResourceLocation> defaultModels, IdentityHashMap<ILifeStage, Map<ResourceLocation, ResourceLocation>> customModels) {
+	public BeeClientManager(IdentityHashMap<ILifeStage, Identifier> defaultModels, IdentityHashMap<ILifeStage, Map<Identifier, Identifier>> customModels) {
 		this.defaultModels = defaultModels;
 		this.customModels = customModels;
 	}
 
 	// ids are relative to models/item/bees (ex. forestry:forest/drone)
-	public void setPackCustomModels(Collection<ResourceLocation> modelIds) {
+	public void setPackCustomModels(Collection<Identifier> modelIds) {
 		this.packCustomModels.clear();
 
 		for (ILifeStage stage : this.defaultModels.keySet()) {
 			String stageSuffix = "/" + stage.getSerializedName();
-			Map<ResourceLocation, ResourceLocation> models = new HashMap<>();
+			Map<Identifier, Identifier> models = new HashMap<>();
 
-			for (ResourceLocation id : modelIds) {
+			for (Identifier id : modelIds) {
 				String path = id.getPath();
 
 				if (path.endsWith(stageSuffix)) {
-					ResourceLocation speciesId = id.withPath(path.substring(0, path.length() - stageSuffix.length()));
+					Identifier speciesId = id.withPath(path.substring(0, path.length() - stageSuffix.length()));
 					models.put(speciesId, id.withPrefix("item/bees/"));
 				}
 			}
@@ -55,15 +55,15 @@ public class BeeClientManager implements IBeeClientManager {
 	}
 
 	@Override
-	public ResourceLocation getModelLocation(ILifeStage stage, ResourceLocation speciesId) {
-		ResourceLocation packCustomModel = this.packCustomModels.getOrDefault(stage, Map.of()).get(speciesId);
+	public Identifier getModelLocation(ILifeStage stage, Identifier speciesId) {
+		Identifier packCustomModel = this.packCustomModels.getOrDefault(stage, Map.of()).get(speciesId);
 
 		if (packCustomModel != null) {
 			return packCustomModel;
 		}
 
-		Map<ResourceLocation, ResourceLocation> customs = this.customModels.get(stage);
-		ResourceLocation custom = customs == null ? null : customs.get(speciesId);
+		Map<Identifier, Identifier> customs = this.customModels.get(stage);
+		Identifier custom = customs == null ? null : customs.get(speciesId);
 
 		if (custom != null) {
 			return custom;
@@ -73,20 +73,20 @@ public class BeeClientManager implements IBeeClientManager {
 	}
 
 	@Override
-	public ResourceLocation getDefaultModelLocation(ILifeStage stage) {
+	public Identifier getDefaultModelLocation(ILifeStage stage) {
 		return Objects.requireNonNull(this.defaultModels.get(stage), "No default bee model registered for life stage " + stage.getSerializedName());
 	}
 
 	@Override
-	public Collection<ResourceLocation> getAllModelLocations(ILifeStage stage) {
-		LinkedHashSet<ResourceLocation> locations = new LinkedHashSet<>();
-		ResourceLocation defaultModel = this.defaultModels.get(stage);
+	public Collection<Identifier> getAllModelLocations(ILifeStage stage) {
+		LinkedHashSet<Identifier> locations = new LinkedHashSet<>();
+		Identifier defaultModel = this.defaultModels.get(stage);
 
 		if (defaultModel != null) {
 			locations.add(defaultModel);
 		}
 
-		Map<ResourceLocation, ResourceLocation> customs = this.customModels.get(stage);
+		Map<Identifier, Identifier> customs = this.customModels.get(stage);
 
 		if (customs != null) {
 			locations.addAll(customs.values());

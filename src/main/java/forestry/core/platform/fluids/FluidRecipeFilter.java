@@ -6,7 +6,7 @@ import forestry.api.core.machines.IFermenterRecipe;
 import forestry.api.core.machines.IStillRecipe;
 import forestry.core.content.machines.features.FactoryRecipeTypes;
 import forestry.core.platform.util.RecipeUtils;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.Set;
@@ -20,7 +20,7 @@ public class FluidRecipeFilter extends ReloadableFluidFilter {
 	public static final FluidRecipeFilter STILL_INPUT = new FluidRecipeFilter(manager -> RecipeUtils.getTargetFluidsFromIngredients(manager, FactoryRecipeTypes.STILL.type(), IStillRecipe::fluidIngredient));
 	public static final FluidRecipeFilter STILL_OUTPUT = new FluidRecipeFilter(manager -> RecipeUtils.getTargetFluidsFromStacks(manager, FactoryRecipeTypes.STILL.type(), IStillRecipe::resultFluid));
 
-	public FluidRecipeFilter(Function<RecipeManager, Set<ResourceLocation>> filters) {
+	public FluidRecipeFilter(Function<RecipeManager, Set<Identifier>> filters) {
 		super(() -> filters.apply(RecipeUtils.getRecipeManager()));
 	}
 }

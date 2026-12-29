@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.FileToIdConverter;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.tags.TagEntry;
@@ -26,9 +26,9 @@ import java.util.List;
 import java.util.Map;
 
 // entry is empty unless the reason is MISSING_ENTRY, pack is empty if the reason is UNDEFINED
-public record BrokenTag(ResourceLocation tag, Reason reason, String entry, String pack) {
+public record BrokenTag(Identifier tag, Reason reason, String entry, String pack) {
 	public static final StreamCodec<RegistryFriendlyByteBuf, BrokenTag> STREAM_CODEC = StreamCodec.composite(
-		ResourceLocation.STREAM_CODEC, BrokenTag::tag,
+		Identifier.STREAM_CODEC, BrokenTag::tag,
 		NeoForgeStreamCodecs.enumCodec(Reason.class), BrokenTag::reason,
 		ByteBufCodecs.STRING_UTF8, BrokenTag::entry,
 		ByteBufCodecs.STRING_UTF8, BrokenTag::pack,
@@ -51,7 +51,7 @@ public record BrokenTag(ResourceLocation tag, Reason reason, String entry, Strin
 	@SafeVarargs
 	public static List<BrokenTag> getBrokenTags(ResourceManager manager, TagKey<Item>... tagsToCheck) {
 		List<BrokenTag> brokenTags = new ArrayList<>();
-		Map<ResourceLocation, TagStatus> statuses = new HashMap<>();
+		Map<Identifier, TagStatus> statuses = new HashMap<>();
 
 		for (TagKey<Item> tag : tagsToCheck) {
 			if (getTagStatus(manager, tag.location(), statuses, brokenTags) == TagStatus.UNDEFINED) {
@@ -62,7 +62,7 @@ public record BrokenTag(ResourceLocation tag, Reason reason, String entry, Strin
 		return brokenTags;
 	}
 
-	private static TagStatus getTagStatus(ResourceManager manager, ResourceLocation tag, Map<ResourceLocation, TagStatus> statuses, List<BrokenTag> broken) {
+	private static TagStatus getTagStatus(ResourceManager manager, Identifier tag, Map<Identifier, TagStatus> statuses, List<BrokenTag> broken) {
 		// skip already checked tags
 		TagStatus existing = statuses.get(tag);
 		if (existing != null) {

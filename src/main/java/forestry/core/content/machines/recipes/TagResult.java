@@ -9,7 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.Item;
@@ -28,7 +28,7 @@ public final class TagResult {
 	).apply(instance, TagResult::new));
 	// sends the server's choice so the client can never pick a different item
 	public static final StreamCodec<RegistryFriendlyByteBuf, TagResult> STREAM_CODEC = StreamCodec.composite(
-		ResourceLocation.STREAM_CODEC.map(location -> TagKey.create(Registries.ITEM, location), TagKey::location), TagResult::tag,
+		Identifier.STREAM_CODEC.map(location -> TagKey.create(Registries.ITEM, location), TagKey::location), TagResult::tag,
 		ByteBufCodecs.VAR_INT, TagResult::count,
 		ItemStack.OPTIONAL_STREAM_CODEC, TagResult::resolve,
 		(tag, count, stack) -> new TagResult(tag, count, () -> stack)

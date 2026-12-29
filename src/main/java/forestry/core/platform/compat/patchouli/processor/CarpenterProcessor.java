@@ -6,7 +6,7 @@ import forestry.core.platform.util.ModUtil;
 import forestry.core.platform.util.RecipeUtils;
 import forestry.core.content.machines.features.FactoryRecipeTypes;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -50,7 +50,7 @@ public class CarpenterProcessor implements IComponentProcessor {
 
 	@Nullable
 	private static ICarpenterRecipe getRecipeById(Level level, String name) {
-		ResourceLocation id = ResourceLocation.tryParse(name);
+		Identifier id = Identifier.tryParse(name);
 		if (id == null) {
 			return null;
 		}

@@ -30,7 +30,7 @@ public interface IBackpackDefinition {
 	 * <p>
 	 * For Backpack Implementers: you can create a new filter with
 	 * {@link IBackpackInterface#createBackpackFilter(net.minecraft.tags.TagKey, net.minecraft.tags.TagKey)} or
-	 * {@link IBackpackInterface#createNaturalistBackpackFilter(net.minecraft.resources.ResourceLocation)}
+	 * {@link IBackpackInterface#createNaturalistBackpackFilter(net.minecraft.resources.Identifier)}
 	 * or implement your own.
 	 *
 	 * @return the backpack's item filter.

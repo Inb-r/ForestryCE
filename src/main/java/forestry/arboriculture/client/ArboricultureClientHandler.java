@@ -11,7 +11,7 @@ import forestry.arboriculture.features.ArboricultureEntities;
 import forestry.arboriculture.features.ArboricultureTiles;
 import forestry.arboriculture.models.*;
 import forestry.core.platform.models.ClientManager;
-import net.minecraft.client.model.BoatModel;
+import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.model.ChestBoatModel;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;

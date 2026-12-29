@@ -23,7 +23,7 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -85,7 +85,7 @@ public class ApicultureClientHandler implements IClientModuleHandler {
 	private static void registerCustomBeeModels(ModelEvent.RegisterAdditional event) {
 		BeeClientManager manager = (BeeClientManager) IForestryClientApi.INSTANCE.getBeeManager();
 
-		List<ResourceLocation> customModels = BeeClientManager.CUSTOM_MODEL_LISTER.listMatchingResources(Minecraft.getInstance().getResourceManager())
+		List<Identifier> customModels = BeeClientManager.CUSTOM_MODEL_LISTER.listMatchingResources(Minecraft.getInstance().getResourceManager())
 			.keySet()
 			.stream()
 			.map(BeeClientManager.CUSTOM_MODEL_LISTER::fileToId)
@@ -95,7 +95,7 @@ public class ApicultureClientHandler implements IClientModuleHandler {
 
 		// CoreClientHandler may have registered the bee models before the pack models were found
 		for (BeeLifeStage stage : BeeLifeStage.values()) {
-			for (ResourceLocation location : manager.getAllModelLocations(stage)) {
+			for (Identifier location : manager.getAllModelLocations(stage)) {
 				event.register(ModelResourceLocation.standalone(location));
 			}
 		}

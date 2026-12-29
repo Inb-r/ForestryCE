@@ -17,11 +17,11 @@ import forestry.core.platform.loot.OrganismFunction;
 import forestry.core.platform.util.SpeciesUtil;
 import forestry.core.platform.registration.FeatureBlock;
 import forestry.core.platform.registration.FeatureBlockGroup;
-import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -55,9 +55,9 @@ import java.util.function.Function;
 public class ForestryBlockLootTables extends BlockLootSubProvider {
 	private final LinkedHashSet<Block> added = new LinkedHashSet<>();
 	// blocks from content jars, which get their loot from that jar's own provider
-	private final Set<ResourceLocation> contentOwned;
+	private final Set<Identifier> contentOwned;
 
-	protected ForestryBlockLootTables(HolderLookup.Provider registries, Set<ResourceLocation> contentOwned) {
+	protected ForestryBlockLootTables(HolderLookup.Provider registries, Set<Identifier> contentOwned) {
 		super(Set.of(), FeatureFlags.DEFAULT_FLAGS, registries);
 		this.contentOwned = contentOwned;
 	}
