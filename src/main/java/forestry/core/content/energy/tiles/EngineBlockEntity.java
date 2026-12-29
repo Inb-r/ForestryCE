@@ -230,8 +230,8 @@ public abstract class EngineBlockEntity extends BaseBlockEntity implements IActi
 
 	/* SAVING & LOADING */
 	@Override
-	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	public void readTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.readTag(nbt, registries);
 		this.energyStorage.read(nbt, registries);
 
 		this.heat = nbt.getIntOr("EngineHeat", 0);
@@ -242,8 +242,8 @@ public abstract class EngineBlockEntity extends BaseBlockEntity implements IActi
 
 
 	@Override
-	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	public void writeTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.writeTag(nbt, registries);
 		this.energyStorage.write(nbt, registries);
 
 		nbt.putInt("EngineHeat", this.heat);

@@ -106,15 +106,15 @@ public class SmelterBlockEntity extends PoweredBlockEntity implements WorldlyCon
 
 	/* LOADING & SAVING */
 	@Override
-	public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.saveAdditional(compound, registries);
+	public void writeTag(CompoundTag compound, HolderLookup.Provider registries) {
+		super.writeTag(compound, registries);
 
 		this.sockets.write(compound, registries);
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.loadAdditional(compound, registries);
+	public void readTag(CompoundTag compound, HolderLookup.Provider registries) {
+		super.readTag(compound, registries);
 
 		this.sockets.read(compound, registries);
 

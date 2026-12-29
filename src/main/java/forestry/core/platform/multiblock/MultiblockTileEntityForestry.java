@@ -135,8 +135,8 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic> e
 	/* ===== Persistence (spec 6.1 holder-gated, 6.4 stash) ===== */
 
 	@Override
-	public void loadAdditional(CompoundTag data, HolderLookup.Provider registries) {
-		super.loadAdditional(data, registries);
+	public void readTag(CompoundTag data, HolderLookup.Provider registries) {
+		super.readTag(data, registries);
 
 		if (data.contains("owner")) {
 			CompoundTag ownerNbt = data.getCompoundOrEmpty("owner");
@@ -161,8 +161,8 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic> e
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag data, HolderLookup.Provider registries) {
-		super.saveAdditional(data, registries);
+	public void writeTag(CompoundTag data, HolderLookup.Provider registries) {
+		super.writeTag(data, registries);
 
 		if (this.owner != null) {
 			CompoundTag nbt = new CompoundTag();

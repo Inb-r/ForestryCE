@@ -1,5 +1,7 @@
 package forestry.core.content.machines.recipes;
 
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -24,7 +26,6 @@ import java.util.Optional;
 
 public record CarpenterRecipe(int processingSteps, Optional<SizedFluidIngredient> fluidIngredient, Ingredient box,
 							  CraftingRecipe recipe) implements ICarpenterRecipe {
-	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return this.recipe.getResultItem(lookupProvider);
 	}
@@ -46,12 +47,12 @@ public record CarpenterRecipe(int processingSteps, Optional<SizedFluidIngredient
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
 		return FactoryRecipeTypes.CARPENTER.serializer();
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<? extends Recipe<RecipeInput>> getType() {
 		return FactoryRecipeTypes.CARPENTER.type();
 	}
 
@@ -63,7 +64,7 @@ public record CarpenterRecipe(int processingSteps, Optional<SizedFluidIngredient
 
 		private static final MapCodec<CarpenterRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.INT.fieldOf("processing_steps").forGetter(CarpenterRecipe::processingSteps),
-			SizedFluidIngredient.NESTED_CODEC.optionalFieldOf("fluid_ingredient").forGetter(CarpenterRecipe::fluidIngredient),
+			SizedFluidIngredient.CODEC.optionalFieldOf("fluid_ingredient").forGetter(CarpenterRecipe::fluidIngredient),
 			ForestryCodecs.optionalIngredient("box").forGetter(CarpenterRecipe::box),
 			ForestryCodecs.CRAFTING_RECIPE_CODEC.fieldOf("recipe").forGetter(CarpenterRecipe::recipe)
 		).apply(instance, CarpenterRecipe::new));

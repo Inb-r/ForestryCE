@@ -1,5 +1,7 @@
 package forestry.core.content.machines.recipes;
 
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -21,18 +23,17 @@ public record StillRecipe(int processingSteps, SizedFluidIngredient fluidIngredi
 		return this.fluidIngredient.test(input);
 	}
 
-	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return ItemStack.EMPTY;
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
 		return FactoryRecipeTypes.STILL.serializer();
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<? extends Recipe<RecipeInput>> getType() {
 		return FactoryRecipeTypes.STILL.type();
 	}
 
@@ -44,7 +45,7 @@ public record StillRecipe(int processingSteps, SizedFluidIngredient fluidIngredi
 
 		private static final MapCodec<StillRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.INT.fieldOf("processing_steps").forGetter(StillRecipe::processingSteps),
-			SizedFluidIngredient.NESTED_CODEC.fieldOf("fluid_ingredient").forGetter(StillRecipe::fluidIngredient),
+			SizedFluidIngredient.CODEC.fieldOf("fluid_ingredient").forGetter(StillRecipe::fluidIngredient),
 			FluidStack.CODEC.fieldOf("result_fluid").forGetter(StillRecipe::resultFluid)
 		).apply(instance, StillRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, StillRecipe> STREAM_CODEC = StreamCodec.composite(

@@ -150,14 +150,14 @@ public abstract class PoweredBlockEntity extends BaseBlockEntity implements IRen
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	public void writeTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.writeTag(nbt, registries);
 		this.energyStorage.write(nbt, registries);
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	public void readTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.readTag(nbt, registries);
 		this.energyStorage.read(nbt, registries);
 	}
 

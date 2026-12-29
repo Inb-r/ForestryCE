@@ -67,8 +67,8 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
 
 	/* LOADING & SAVING */
 	@Override
-	public void saveAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.saveAdditional(compoundNBT, registries);
+	public void writeTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.writeTag(compoundNBT, registries);
 
 		compoundNBT.putInt("BurnTime", this.burnTime);
 		compoundNBT.putInt("TotalTime", this.totalTime);
@@ -88,8 +88,8 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.loadAdditional(compoundNBT, registries);
+	public void readTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.readTag(compoundNBT, registries);
 
         this.burnTime = compoundNBT.getIntOr("BurnTime", 0);
         this.totalTime = compoundNBT.getIntOr("TotalTime", 0);

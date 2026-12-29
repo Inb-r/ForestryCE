@@ -1,5 +1,9 @@
 package forestry.api.core.multiblock;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.core.RegistryAccess;
 import javax.annotation.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -110,17 +114,17 @@ public abstract class MultiblockTileEntityBase<T extends IMultiblockLogic> exten
 
 	@Override
 	@OnlyIn(Dist.CLIENT)
-	public final void onDataPacket(Connection network, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
-		super.onDataPacket(network, packet, registries);
-		CompoundTag nbtData = packet.getTag();
+	@Override
+	public final void onDataPacket(Connection net, ValueInput input) {
+		CompoundTag tag = input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+		CompoundTag nbtData = tag;
 		if (nbtData != null) {
 			this.decodeDescriptionPacket(nbtData);
 		}
 	}
 
-	@Override
-	public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-		super.handleUpdateTag(tag, registries);
+	public void readUpdate(CompoundTag tag, HolderLookup.Provider registries) {
+		readTag(tag, registries);
 		this.decodeDescriptionPacket(tag);
 	}
 
@@ -135,5 +139,30 @@ public abstract class MultiblockTileEntityBase<T extends IMultiblockLogic> exten
 	/** Reads tile/payload data from the description packet. */
 	protected void decodeDescriptionPacket(CompoundTag packetData) {
 
+	}
+
+	public void readTag(CompoundTag tag, HolderLookup.Provider registries) {
+	}
+
+	public void writeTag(CompoundTag tag, HolderLookup.Provider registries) {
+	}
+
+	@Override
+	protected final void loadAdditional(ValueInput input) {
+		super.loadAdditional(input);
+		readTag(input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new), input.lookup());
+	}
+
+	@Override
+	protected final void saveAdditional(ValueOutput output) {
+		super.saveAdditional(output);
+		CompoundTag tag = new CompoundTag();
+		writeTag(tag, this.level == null ? RegistryAccess.EMPTY : this.level.registryAccess());
+		output.store(MapCodec.assumeMapUnsafe(CompoundTag.CODEC), tag);
+	}
+
+	@Override
+	public void handleUpdateTag(ValueInput input) {
+		readUpdate(input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new), input.lookup());
 	}
 }

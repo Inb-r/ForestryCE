@@ -39,15 +39,15 @@ public class EscritoireBlockEntity extends BaseBlockEntity implements WorldlyCon
 
 	/* SAVING & LOADING */
 	@Override
-	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.loadAdditional(compoundNBT, registries);
+	public void readTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.readTag(compoundNBT, registries);
         this.game.read(compoundNBT, registries);
 	}
 
 
 	@Override
-	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	public void writeTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.writeTag(nbt, registries);
         this.game.write(nbt, registries);
 	}
 

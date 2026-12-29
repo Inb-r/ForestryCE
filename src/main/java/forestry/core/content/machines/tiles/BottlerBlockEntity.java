@@ -69,14 +69,14 @@ public class BottlerBlockEntity extends PoweredBlockEntity implements WorldlyCon
 	/* SAVING & LOADING */
 
 	@Override
-	public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.saveAdditional(compound, registries);
+	public void writeTag(CompoundTag compound, HolderLookup.Provider registries) {
+		super.writeTag(compound, registries);
         this.tankManager.write(compound, registries);
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.loadAdditional(compound, registries);
+	public void readTag(CompoundTag compound, HolderLookup.Provider registries) {
+		super.readTag(compound, registries);
         this.tankManager.read(compound, registries);
 		checkEmptyRecipe();
 		checkFillRecipe();

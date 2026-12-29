@@ -233,8 +233,8 @@ public class PeatEngineBlockEntity extends EngineBlockEntity implements WorldlyC
 
 	// / LOADING AND SAVING
 	@Override
-	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.loadAdditional(compoundNBT, registries);
+	public void readTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.readTag(compoundNBT, registries);
 
         this.sockets.read(compoundNBT, registries);
 
@@ -260,8 +260,8 @@ public class PeatEngineBlockEntity extends EngineBlockEntity implements WorldlyC
 
 
 	@Override
-	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	public void writeTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.writeTag(nbt, registries);
 
         this.sockets.write(nbt, registries);
 

@@ -1,17 +1,15 @@
 package forestry.apiculture.particles;
 
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 
-public class SnowParticle extends TextureSheetParticle {
+public class SnowParticle extends SingleQuadParticle {
 	public static final TextureAtlasSprite[] SPRITES = new TextureAtlasSprite[3];
 
 	public SnowParticle(ClientLevel level, double x, double y, double z) {
-		super(level, x, y, z, 0, 0, 0);
+		super(level, x, y, z, 0, 0, 0, SPRITES[level.getRandom().nextInt(SPRITES.length)]);
 
-		setSprite(SPRITES[this.random.nextInt(SPRITES.length)]);
 		this.quadSize *= 0.5F;
 		this.lifetime = (int) (40 / (this.random.nextDouble() * 0.8D + 0.2D));
 
@@ -21,7 +19,7 @@ public class SnowParticle extends TextureSheetParticle {
 	}
 
 	@Override
-	public ParticleRenderType getRenderType() {
-		return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+	protected Layer getLayer() {
+		return Layer.TRANSLUCENT;
 	}
 }

@@ -1,5 +1,7 @@
 package forestry.core.engine.genetics.mutations;
 
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.Recipe;
 import com.google.gson.JsonParseException;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -57,18 +59,17 @@ public record MutationRecipe(Identifier speciesTypeId, Identifier firstParentId,
 		return new Mutation<>(type, first, second, result, resolved, this.chance, this.conditions);
 	}
 
-	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return ItemStack.EMPTY;
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<? extends Recipe<RecipeInput>> getType() {
 		return Objects.requireNonNull(GeneticsRecipeTypes.forType(this.speciesTypeId), () -> "No mutation recipe type for species type " + this.speciesTypeId).type();
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
 		return Objects.requireNonNull(GeneticsRecipeTypes.forType(this.speciesTypeId), () -> "No mutation recipe type for species type " + this.speciesTypeId).serializer();
 	}
 

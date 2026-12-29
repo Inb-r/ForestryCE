@@ -76,16 +76,16 @@ public class CarpenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 	/* LOADING & SAVING */
 
 	@Override
-	public void saveAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.saveAdditional(compoundNBT, registries);
+	public void writeTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.writeTag(compoundNBT, registries);
 
 		this.tankManager.write(compoundNBT, registries);
 		this.craftingInventory.write(compoundNBT, registries);
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.loadAdditional(compoundNBT, registries);
+	public void readTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.readTag(compoundNBT, registries);
 		this.tankManager.read(compoundNBT, registries);
 		this.craftingInventory.read(compoundNBT, registries);
 	}

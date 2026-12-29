@@ -65,16 +65,16 @@ public class ClockworkEngineBlockEntity extends EngineBlockEntity {
 
 	/* LOADING & SAVING */
 	@Override
-	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	public void readTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.readTag(nbt, registries);
 
         this.tension = nbt.getFloatOr("tension", 0.0F);
 	}
 
 
 	@Override
-	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	public void writeTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.writeTag(nbt, registries);
 
 		nbt.putFloat("tension", this.tension);
 	}

@@ -1,5 +1,7 @@
 package forestry.apiculture.recipes;
 
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -17,18 +19,17 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 // recipes used by Alveary Hygroregulator
 public record HygroregulatorRecipe(SizedFluidIngredient fluidIngredient, int retainTime, byte humiditySteps,
 								   byte temperatureSteps) implements IHygroregulatorRecipe {
-	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return ItemStack.EMPTY;
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
 		return ApicultureRecipeTypes.HYGROREGULATOR.serializer();
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<? extends Recipe<RecipeInput>> getType() {
 		return ApicultureRecipeTypes.HYGROREGULATOR.type();
 	}
 
@@ -39,7 +40,7 @@ public record HygroregulatorRecipe(SizedFluidIngredient fluidIngredient, int ret
 		}
 
 		private static final MapCodec<HygroregulatorRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-			SizedFluidIngredient.NESTED_CODEC.fieldOf("input_fluid").forGetter(HygroregulatorRecipe::fluidIngredient),
+			SizedFluidIngredient.CODEC.fieldOf("input_fluid").forGetter(HygroregulatorRecipe::fluidIngredient),
 			Codec.INT.fieldOf("retain_time").forGetter(HygroregulatorRecipe::retainTime),
 			Codec.BYTE.fieldOf("humidity_steps").forGetter(HygroregulatorRecipe::humiditySteps),
 			Codec.BYTE.fieldOf("temperature_steps").forGetter(HygroregulatorRecipe::temperatureSteps)

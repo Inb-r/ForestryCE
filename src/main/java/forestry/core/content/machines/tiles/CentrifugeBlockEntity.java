@@ -56,8 +56,8 @@ public class CentrifugeBlockEntity extends PoweredBlockEntity implements ISocket
 	/* LOADING & SAVING */
 
 	@Override
-	public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.saveAdditional(compound, registries);
+	public void writeTag(CompoundTag compound, HolderLookup.Provider registries) {
+		super.writeTag(compound, registries);
 
 		this.sockets.write(compound, registries);
 
@@ -66,8 +66,8 @@ public class CentrifugeBlockEntity extends PoweredBlockEntity implements ISocket
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.loadAdditional(compound, registries);
+	public void readTag(CompoundTag compound, HolderLookup.Provider registries) {
+		super.readTag(compound, registries);
 
 		ListTag nbttaglist = compound.getListOrEmpty("PendingProducts");
 		for (int i = 0; i < nbttaglist.size(); i++) {

@@ -1,5 +1,7 @@
 package forestry.core.content.machines.recipes;
 
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -23,18 +25,17 @@ public record SmelterRecipe(List<SizedIngredient> ingredients, TagResult result,
 		return this.result.resolve();
 	}
 
-	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return resolveResult();
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
 		return FactoryRecipeTypes.SMELTER.serializer();
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<? extends Recipe<RecipeInput>> getType() {
 		return FactoryRecipeTypes.SMELTER.type();
 	}
 

@@ -1,5 +1,7 @@
 package forestry.core.content.machines.recipes;
 
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -47,18 +49,17 @@ public record SqueezerContainerRecipe(ItemStack emptyContainer, int processingSt
 		return NO_FLUID_OUTPUT;
 	}
 
-	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return this.remnants;
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
 		return FactoryRecipeTypes.SQUEEZER_CONTAINER.serializer();
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<? extends Recipe<RecipeInput>> getType() {
 		return FactoryRecipeTypes.SQUEEZER_CONTAINER.type();
 	}
 
@@ -69,9 +70,9 @@ public record SqueezerContainerRecipe(ItemStack emptyContainer, int processingSt
 		}
 
 		private static final MapCodec<SqueezerContainerRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-			ItemStack.STRICT_CODEC.fieldOf("empty_container").forGetter(SqueezerContainerRecipe::emptyContainer),
+			ItemStack.CODEC.fieldOf("empty_container").forGetter(SqueezerContainerRecipe::emptyContainer),
 			Codec.INT.fieldOf("processing_steps").forGetter(SqueezerContainerRecipe::processingSteps),
-			ItemStack.STRICT_CODEC.fieldOf("remnants").forGetter(SqueezerContainerRecipe::remnants),
+			ItemStack.CODEC.fieldOf("remnants").forGetter(SqueezerContainerRecipe::remnants),
 			Codec.FLOAT.fieldOf("remnants_chance").forGetter(SqueezerContainerRecipe::remnantsChance)
 		).apply(instance, SqueezerContainerRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, SqueezerContainerRecipe> STREAM_CODEC = StreamCodec.composite(

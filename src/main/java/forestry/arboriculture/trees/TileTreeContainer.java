@@ -1,5 +1,9 @@
 package forestry.arboriculture.trees;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.core.RegistryAccess;
 import forestry.api.arboriculture.ITreeSpecies;
 import forestry.api.arboriculture.genetics.ITree;
 import forestry.api.arboriculture.genetics.ITreeSpeciesType;
@@ -35,9 +39,7 @@ public abstract class TileTreeContainer extends BlockEntity implements IStreamab
 	}
 
 	/* SAVING & LOADING */
-	@Override
-	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	public void writeTag(CompoundTag nbt, HolderLookup.Provider registries) {
 
 		if (this.containedTree != null) {
 			Tag serialized = SpeciesUtil.serializeIndividual(this.containedTree);
@@ -47,9 +49,7 @@ public abstract class TileTreeContainer extends BlockEntity implements IStreamab
 		}
 	}
 
-	@Override
-	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	public void readTag(CompoundTag nbt, HolderLookup.Provider registries) {
 
 		Tag treeNbt = nbt.get("ContainedTree");
 
@@ -114,10 +114,10 @@ public abstract class TileTreeContainer extends BlockEntity implements IStreamab
 	}
 
 	@Override
-	public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, HolderLookup.Provider registries) {
-		super.onDataPacket(net, pkt, registries);
-		CompoundTag nbt = pkt.getTag();
-		handleUpdateTag(nbt, registries);
+	public void onDataPacket(Connection net, ValueInput input) {
+		CompoundTag tag = input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+		CompoundTag nbt = tag;
+		readUpdate(nbt, input.lookup());
 	}
 
 	@Override
@@ -126,9 +126,27 @@ public abstract class TileTreeContainer extends BlockEntity implements IStreamab
 		return NBTUtilForestry.writeStreamableToNbt(this, tag, registries);
 	}
 
-	@Override
-	public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-		super.handleUpdateTag(tag, registries);
+	public void readUpdate(CompoundTag tag, HolderLookup.Provider registries) {
+		readTag(tag, registries);
 		NBTUtilForestry.readStreamableFromNbt(this, tag, registries);
+	}
+
+	@Override
+	protected final void loadAdditional(ValueInput input) {
+		super.loadAdditional(input);
+		readTag(input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new), input.lookup());
+	}
+
+	@Override
+	protected final void saveAdditional(ValueOutput output) {
+		super.saveAdditional(output);
+		CompoundTag tag = new CompoundTag();
+		writeTag(tag, this.level == null ? RegistryAccess.EMPTY : this.level.registryAccess());
+		output.store(MapCodec.assumeMapUnsafe(CompoundTag.CODEC), tag);
+	}
+
+	@Override
+	public void handleUpdateTag(ValueInput input) {
+		readUpdate(input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new), input.lookup());
 	}
 }

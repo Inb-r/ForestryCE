@@ -41,16 +41,16 @@ public class SaplingBlockEntity extends TileTreeContainer implements IOwnedTile 
 
 	/* SAVING & LOADING */
 	@Override
-	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	public void readTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.readTag(nbt, registries);
 
         this.timesTicked = nbt.getIntOr("TT", 0);
 		this.ownerHandler.read(nbt, registries);
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	public void writeTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.writeTag(nbt, registries);
 
 		nbt.putInt("TT", this.timesTicked);
 		this.ownerHandler.write(nbt, registries);

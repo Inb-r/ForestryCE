@@ -30,7 +30,7 @@ public class ForestryCodecs {
 		Recipe.STREAM_CODEC.map(recipe -> (CraftingRecipe) recipe, recipe -> recipe);
 
 	// not ItemStack.OPTIONAL_CODEC, which skips the strict validation of nonempty stacks
-	private static final Codec<ItemStack> STRICT_OR_EMPTY_ITEM_STACK = ExtraCodecs.optionalEmptyMap(ItemStack.STRICT_CODEC).xmap(
+	private static final Codec<ItemStack> STRICT_OR_EMPTY_ITEM_STACK = ExtraCodecs.optionalEmptyMap(ItemStack.CODEC).xmap(
 		optional -> optional.orElse(ItemStack.EMPTY),
 		stack -> stack.isEmpty() ? Optional.empty() : Optional.of(stack)
 	);

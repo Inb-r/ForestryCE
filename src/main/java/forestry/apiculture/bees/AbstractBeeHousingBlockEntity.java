@@ -61,15 +61,15 @@ public abstract class AbstractBeeHousingBlockEntity extends BaseBlockEntity impl
 
 	/* LOADING & SAVING */
 	@Override
-	public void saveAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.saveAdditional(compoundNBT, registries);
+	public void writeTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.writeTag(compoundNBT, registries);
         this.beeLogic.write(compoundNBT, registries);
         this.ownerHandler.write(compoundNBT, registries);
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.loadAdditional(compoundNBT, registries);
+	public void readTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.readTag(compoundNBT, registries);
         this.beeLogic.read(compoundNBT, registries);
         this.ownerHandler.read(compoundNBT, registries);
 	}
@@ -84,8 +84,8 @@ public abstract class AbstractBeeHousingBlockEntity extends BaseBlockEntity impl
 
 	@Override
 	@OnlyIn(Dist.CLIENT)
-	public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-		super.handleUpdateTag(tag, registries);
+	public void readUpdate(CompoundTag tag, HolderLookup.Provider registries) {
+		super.readUpdate(tag, registries);
         this.beeLogic.read(tag, registries);
         this.ownerHandler.read(tag, registries);
 	}

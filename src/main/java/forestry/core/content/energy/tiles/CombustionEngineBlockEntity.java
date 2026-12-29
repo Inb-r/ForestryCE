@@ -216,16 +216,16 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	public void writeTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.writeTag(nbt, registries);
 		this.tankManager.write(nbt, registries);
 		nbt.putFloat("burnTime", this.burnTime);
 		this.sockets.write(nbt, registries);
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	public void readTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.readTag(nbt, registries);
 		this.tankManager.read(nbt, registries);
 		this.burnTime = nbt.getFloatOr("burnTime", 0.0F);
 		this.sockets.read(nbt, registries);

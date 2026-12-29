@@ -1,5 +1,9 @@
 package forestry.core.platform.tile;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.network.Connection;
+import net.minecraft.world.level.storage.ValueInput;
 import forestry.api.core.IFilterSlotDelegate;
 import com.google.common.base.Preconditions;
 import forestry.api.core.IErrorLogic;
@@ -82,20 +86,16 @@ public abstract class ForestryBlockEntity extends BlockEntity implements IStream
 	}
 
 	// / SAVING & LOADING
-	@Override
-	public void loadAdditional(CompoundTag data, HolderLookup.Provider registries) {
-		super.loadAdditional(data, registries);
+	public void readTag(CompoundTag data, HolderLookup.Provider registries) {
         this.inventory.read(data, registries);
 	}
 
 	@Deprecated(forRemoval = true)
 	public void load(CompoundTag data) {
-		loadAdditional(data, getRegistries());
+		readTag(data, getRegistries());
 	}
 
-	@Override
-	public void saveAdditional(CompoundTag data, HolderLookup.Provider registries) {
-		super.saveAdditional(data, registries);
+	public void writeTag(CompoundTag data, HolderLookup.Provider registries) {
         this.inventory.write(data, registries);
 	}
 
@@ -111,9 +111,8 @@ public abstract class ForestryBlockEntity extends BlockEntity implements IStream
 		return NBTUtilForestry.writeStreamableToNbt(this, tag, registries);
 	}
 
-	@Override
-	public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-		super.handleUpdateTag(tag, registries);
+	public void readUpdate(CompoundTag tag, HolderLookup.Provider registries) {
+		readTag(tag, registries);
 		NBTUtilForestry.readStreamableFromNbt(this, tag, registries);
 	}
 
@@ -266,5 +265,24 @@ public abstract class ForestryBlockEntity extends BlockEntity implements IStream
 	@Override
 	public Component getDisplayName() {
 		return getTitle();
+	}
+
+	@Override
+	protected final void loadAdditional(ValueInput input) {
+		super.loadAdditional(input);
+		readTag(input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new), input.lookup());
+	}
+
+	@Override
+	protected final void saveAdditional(ValueOutput output) {
+		super.saveAdditional(output);
+		CompoundTag tag = new CompoundTag();
+		writeTag(tag, this.level == null ? RegistryAccess.EMPTY : this.level.registryAccess());
+		output.store(MapCodec.assumeMapUnsafe(CompoundTag.CODEC), tag);
+	}
+
+	@Override
+	public void handleUpdateTag(ValueInput input) {
+		readUpdate(input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new), input.lookup());
 	}
 }

@@ -347,10 +347,10 @@ public class SolarEngineBlockEntity extends EngineBlockEntity {
 		return new SolarEngineMenu(containerId, playerInventory, this);
 	}
 
-	// Deviation from 1.20.1: 1.21.1 block entities save through saveAdditional(CompoundTag, HolderLookup.Provider)
+	// Deviation from 1.20.1: 1.21.1 block entities save through writeTag(CompoundTag, HolderLookup.Provider)
 	@Override
-	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	public void writeTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.writeTag(nbt, registries);
 		nbt.putInt("active", this.activePanels);
 
 		// save array as longs
@@ -362,10 +362,10 @@ public class SolarEngineBlockEntity extends EngineBlockEntity {
 		nbt.putLongArray("array", positions);
 	}
 
-	// Deviation from 1.20.1: load(CompoundTag) became loadAdditional(CompoundTag, HolderLookup.Provider)
+	// Deviation from 1.20.1: load(CompoundTag) became readTag(CompoundTag, HolderLookup.Provider)
 	@Override
-	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	public void readTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.readTag(nbt, registries);
 		this.activePanels = nbt.getIntOr("active", 0);
 		this.array.clear();
 		for (long pos : nbt.getLongArray("array")) {

@@ -1,5 +1,7 @@
 package forestry.core.content.machines.recipes;
 
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -20,18 +22,17 @@ import java.util.List;
 
 public record SqueezerRecipe(int processingSteps, List<Ingredient> ingredients, IFluidProduct fluidProduct,
 							 ItemStack remnants, float remnantsChance) implements ISqueezerRecipe {
-	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return ItemStack.EMPTY;
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
 		return FactoryRecipeTypes.SQUEEZER.serializer();
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<? extends Recipe<RecipeInput>> getType() {
 		return FactoryRecipeTypes.SQUEEZER.type();
 	}
 
@@ -44,7 +45,7 @@ public record SqueezerRecipe(int processingSteps, List<Ingredient> ingredients, 
 		// ingredient list [1,9] because of 3x3 grid
 		private static final MapCodec<SqueezerRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.INT.fieldOf("processing_steps").forGetter(SqueezerRecipe::processingSteps),
-			Codec.list(Ingredient.CODEC_NONEMPTY, 1, 9).fieldOf("ingredients").forGetter(SqueezerRecipe::ingredients),
+			Codec.list(Ingredient.CODEC, 1, 9).fieldOf("ingredients").forGetter(SqueezerRecipe::ingredients),
 			IFluidProduct.CODEC.fieldOf("fluid_product").forGetter(SqueezerRecipe::fluidProduct),
 			ForestryCodecs.optionalItemStack("remnants").forGetter(SqueezerRecipe::remnants),
 			Codec.FLOAT.fieldOf("remnants_chance").forGetter(SqueezerRecipe::remnantsChance)

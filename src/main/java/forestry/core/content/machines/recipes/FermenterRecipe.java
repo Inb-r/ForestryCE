@@ -1,5 +1,7 @@
 package forestry.core.content.machines.recipes;
 
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -26,18 +28,17 @@ public record FermenterRecipe(Ingredient ingredient, int fermentationValue, floa
 		return this.ingredient.test(inputItem) && this.fluidIngredient.test(inputFluid);
 	}
 
-	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return ItemStack.EMPTY;
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
 		return FactoryRecipeTypes.FERMENTER.serializer();
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<? extends Recipe<RecipeInput>> getType() {
 		return FactoryRecipeTypes.FERMENTER.type();
 	}
 
@@ -48,11 +49,11 @@ public record FermenterRecipe(Ingredient ingredient, int fermentationValue, floa
 		}
 
 		private static final MapCodec<FermenterRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-			Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(FermenterRecipe::ingredient),
+			Ingredient.CODEC.fieldOf("ingredient").forGetter(FermenterRecipe::ingredient),
 			Codec.INT.fieldOf("fermentation_value").forGetter(FermenterRecipe::fermentationValue),
 			Codec.FLOAT.fieldOf("result_amount_multiplier").forGetter(FermenterRecipe::resultAmountMultiplier),
 			BuiltInRegistries.FLUID.byNameCodec().fieldOf("result_fluid").forGetter(FermenterRecipe::resultFluid),
-			SizedFluidIngredient.NESTED_CODEC.fieldOf("fluid_ingredient").forGetter(FermenterRecipe::fluidIngredient)
+			SizedFluidIngredient.CODEC.fieldOf("fluid_ingredient").forGetter(FermenterRecipe::fluidIngredient)
 		).apply(instance, FermenterRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, FermenterRecipe> STREAM_CODEC = StreamCodec.composite(
 			Ingredient.CONTENTS_STREAM_CODEC, FermenterRecipe::ingredient,

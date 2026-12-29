@@ -56,8 +56,8 @@ public class StillBlockEntity extends PoweredBlockEntity implements WorldlyConta
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.saveAdditional(compoundNBT, registries);
+	public void writeTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.writeTag(compoundNBT, registries);
         this.tankManager.write(compoundNBT, registries);
 
 		if (!this.bufferedLiquid.isEmpty()) {
@@ -66,8 +66,8 @@ public class StillBlockEntity extends PoweredBlockEntity implements WorldlyConta
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.loadAdditional(compoundNBT, registries);
+	public void readTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.readTag(compoundNBT, registries);
         this.tankManager.read(compoundNBT, registries);
 
 		if (compoundNBT.contains("Buffer")) {

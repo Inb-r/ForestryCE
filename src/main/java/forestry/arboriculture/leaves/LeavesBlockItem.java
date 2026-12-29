@@ -31,7 +31,7 @@ public class LeavesBlockItem extends ForestryBlockItem<AbstractLeavesBlock> impl
 		}
 
 		LeavesBlockEntity tileLeaves = new LeavesBlockEntity(BlockPos.ZERO, getBlock().defaultBlockState());
-		tileLeaves.loadAdditional(tag, net.minecraft.core.RegistryAccess.EMPTY);
+		tileLeaves.readTag(tag, net.minecraft.core.RegistryAccess.EMPTY);
 
 		ITree tree = tileLeaves.getTree();
 		if (tree == null) {
@@ -53,7 +53,7 @@ public class LeavesBlockItem extends ForestryBlockItem<AbstractLeavesBlock> impl
 		}
 
 		LeavesBlockEntity tileLeaves = new LeavesBlockEntity(BlockPos.ZERO, getBlock().defaultBlockState());
-		tileLeaves.loadAdditional(tag, net.minecraft.core.RegistryAccess.EMPTY);
+		tileLeaves.readTag(tag, net.minecraft.core.RegistryAccess.EMPTY);
 
 		if (renderPass == AbstractLeavesBlock.FRUIT_COLOR_INDEX) {
 			return tileLeaves.getFruitColour();

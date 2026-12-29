@@ -1,5 +1,7 @@
 package forestry.core.content.machines.recipes;
 
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import forestry.api.core.ForestryCodecs;
@@ -25,18 +27,17 @@ public record FabricatorRecipe(Ingredient plan, SizedFluidIngredient fluidIngred
 		return this.fluidIngredient.test(liquid) && this.plan.test(stack) && this.recipe.matches(FakeCraftingInventory.of(inventory), level);
 	}
 
-	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return this.recipe.getResultItem(lookupProvider);
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
 		return FactoryRecipeTypes.FABRICATOR.serializer();
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<? extends Recipe<RecipeInput>> getType() {
 		return FactoryRecipeTypes.FABRICATOR.type();
 	}
 
@@ -48,7 +49,7 @@ public record FabricatorRecipe(Ingredient plan, SizedFluidIngredient fluidIngred
 
 		private static final MapCodec<FabricatorRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			ForestryCodecs.optionalIngredient("plan").forGetter(FabricatorRecipe::plan),
-			SizedFluidIngredient.NESTED_CODEC.fieldOf("fluid_ingredient").forGetter(FabricatorRecipe::fluidIngredient),
+			SizedFluidIngredient.CODEC.fieldOf("fluid_ingredient").forGetter(FabricatorRecipe::fluidIngredient),
 			ForestryCodecs.CRAFTING_RECIPE_CODEC.fieldOf("recipe").forGetter(FabricatorRecipe::recipe)
 		).apply(instance, FabricatorRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, FabricatorRecipe> STREAM_CODEC = StreamCodec.composite(

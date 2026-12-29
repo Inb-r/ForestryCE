@@ -212,7 +212,7 @@ public final class MultiblockDebugCommand {
 				MultiblockTileEntityForestry<?> be = TileUtil.getTile(level, m, MultiblockTileEntityForestry.class);
 				if (be != null) {
 					CompoundTag tag = new CompoundTag();
-					be.saveAdditional(tag, level.registryAccess());
+					be.writeTag(tag, level.registryAccess());
 					captured.put(m, tag);
 				}
 			}
@@ -246,7 +246,7 @@ public final class MultiblockDebugCommand {
 				MultiblockTileEntityForestry<?> be = TileUtil.getTile(level, m, MultiblockTileEntityForestry.class);
 				CompoundTag tag = captured.get(m);
 				if (be != null && tag != null) {
-					be.loadAdditional(tag, level.registryAccess());
+					be.readTag(tag, level.registryAccess());
 					be.onLoad();
 				}
 			}
@@ -494,7 +494,7 @@ public final class MultiblockDebugCommand {
 			MultiblockTileEntityForestry<?> be = TileUtil.getTile(level, m, MultiblockTileEntityForestry.class);
 			if (be != null) {
 				CompoundTag tag = new CompoundTag();
-				be.saveAdditional(tag, level.registryAccess());
+				be.writeTag(tag, level.registryAccess());
 				if (tag.contains(MultiblockTileEntityForestry.PAYLOAD_KEY)) {
 					carriers++;
 				}

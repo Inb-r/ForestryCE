@@ -49,16 +49,16 @@ public class WorktableBlockEntity extends BaseBlockEntity implements ICrafterWor
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	public void writeTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.writeTag(nbt, registries);
 
 		this.craftingDisplay.write(nbt, registries);
 		this.memory.write(nbt, registries);
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	public void readTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.readTag(nbt, registries);
 
 		this.craftingDisplay.read(nbt, registries);
 		this.memory = new RecipeMemory(nbt, registries);

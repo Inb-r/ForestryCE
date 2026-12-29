@@ -234,8 +234,8 @@ public class BurnBarrelBlockEntity extends BaseBlockEntity implements IStreamabl
 
 	/* LOADING & SAVING */
 	@Override
-	public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.saveAdditional(compound, registries);
+	public void writeTag(CompoundTag compound, HolderLookup.Provider registries) {
+		super.writeTag(compound, registries);
 
 		compound.putInt("BurnTime", this.burnTime);
 		compound.putInt("MaxBurnTime", this.currentMaxBurnTime);
@@ -243,8 +243,8 @@ public class BurnBarrelBlockEntity extends BaseBlockEntity implements IStreamabl
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-		super.loadAdditional(compound, registries);
+	public void readTag(CompoundTag compound, HolderLookup.Provider registries) {
+		super.readTag(compound, registries);
 
 		this.burnTime = compound.getIntOr("BurnTime", 0);
 		this.currentMaxBurnTime = compound.getIntOr("MaxBurnTime", 0);

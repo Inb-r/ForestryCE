@@ -48,15 +48,15 @@ public class GeneticFilterBlockEntity extends ForestryBlockEntity implements ISt
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag data, HolderLookup.Provider registries) {
-		super.saveAdditional(data, registries);
+	public void writeTag(CompoundTag data, HolderLookup.Provider registries) {
+		super.writeTag(data, registries);
 
 		data.put("Logic", this.logic.write(new CompoundTag(), registries));
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag data, HolderLookup.Provider registries) {
-		super.loadAdditional(data, registries);
+	public void readTag(CompoundTag data, HolderLookup.Provider registries) {
+		super.readTag(data, registries);
 
         this.logic.read(data.getCompoundOrEmpty("Logic"), registries);
 	}

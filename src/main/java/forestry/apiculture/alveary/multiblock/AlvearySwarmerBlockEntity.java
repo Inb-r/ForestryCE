@@ -135,8 +135,8 @@ public class AlvearySwarmerBlockEntity extends AbstractAlvearyBlockEntity implem
 
 	/* SAVING & LOADING */
 	@Override
-	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.loadAdditional(compoundNBT, registries);
+	public void readTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.readTag(compoundNBT, registries);
 
 		ListTag nbttaglist = compoundNBT.getListOrEmpty("PendingSpawns");
 		for (int i = 0; i < nbttaglist.size(); i++) {
@@ -146,8 +146,8 @@ public class AlvearySwarmerBlockEntity extends AbstractAlvearyBlockEntity implem
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.saveAdditional(compoundNBT, registries);
+	public void writeTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.writeTag(compoundNBT, registries);
 
 		ItemStack[] offspring = this.pendingSpawns.toArray(new ItemStack[0]);
         compoundNBT.put("PendingSpawns", TileUtil.saveItemsToList(registries, offspring));

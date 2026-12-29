@@ -72,7 +72,7 @@ public class LeavesModel extends ModelBlockCached<ForestryLeavesBlock, LeavesMod
 		LeavesBlockEntity leaves = new LeavesBlockEntity(BlockPos.ZERO, ArboricultureBlocks.LEAVES.defaultState());
 		CompoundTag tag = NBTUtilForestry.getItemStackTag(stack);
 		if (tag != null) {
-			leaves.loadAdditional(tag, net.minecraft.core.RegistryAccess.EMPTY);
+			leaves.readTag(tag, net.minecraft.core.RegistryAccess.EMPTY);
 		} else {
 			leaves.setTree(SpeciesUtil.TREE_TYPE.get().getDefaultSpecies().createIndividual());
 		}

@@ -64,8 +64,8 @@ public class RainmakerBlockEntity extends MillBlockEntity {
 	}
 
 	@Override
-	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.loadAdditional(compoundNBT, registries);
+	public void readTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.readTag(compoundNBT, registries);
 
         this.charge = compoundNBT.getIntOr("Charge", 0);
         this.progress = compoundNBT.getFloatOr("Progress", 0.0F);
@@ -76,8 +76,8 @@ public class RainmakerBlockEntity extends MillBlockEntity {
 
 
 	@Override
-	public void saveAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.saveAdditional(compoundNBT, registries);
+	public void writeTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.writeTag(compoundNBT, registries);
 
 		compoundNBT.putInt("Charge", this.charge);
 		compoundNBT.putFloat("Progress", this.progress);

@@ -51,15 +51,15 @@ public abstract class AlvearyClimatizerBlockEntity extends AbstractAlvearyBlockE
 
 	/* LOADING & SAVING */
 	@Override
-	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.loadAdditional(compoundNBT, registries);
+	public void readTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.readTag(compoundNBT, registries);
         this.energyStorage.read(compoundNBT, registries);
         this.workingTime = compoundNBT.getIntOr("Heating", 0);
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.saveAdditional(compoundNBT, registries);
+	public void writeTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
+		super.writeTag(compoundNBT, registries);
         this.energyStorage.write(compoundNBT, registries);
 		compoundNBT.putInt("Heating", this.workingTime);
 	}

@@ -1,5 +1,8 @@
 package forestry.apiculture.hives;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.google.common.base.Predicate;
 import com.mojang.authlib.GameProfile;
 import forestry.api.IForestryApi;
@@ -144,17 +147,13 @@ public class HiveBlockEntity extends BlockEntity implements IHiveTile, IActivata
 		}
 	}
 
-	@Override
-	public void loadAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.loadAdditional(compoundNBT, registries);
+	public void readTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
         this.contained.read(compoundNBT, registries);
         this.beeLogic.read(compoundNBT, registries);
 	}
 
 
-	@Override
-	public void saveAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.saveAdditional(compoundNBT, registries);
+	public void writeTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
         this.contained.write(compoundNBT, registries);
         this.beeLogic.write(compoundNBT, registries);
 	}
@@ -237,18 +236,17 @@ public class HiveBlockEntity extends BlockEntity implements IHiveTile, IActivata
 	}
 
 	// todo wtf are these two methods (loading from NBT several times per packet)
-	@Override
-	public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-		super.handleUpdateTag(tag, registries);
+	public void readUpdate(CompoundTag tag, HolderLookup.Provider registries) {
+		readTag(tag, registries);
 		setActive(tag.getBooleanOr("active", false));
 		this.beeLogic.read(tag, registries);
 	}
 
 	@Override
-	public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, HolderLookup.Provider registries) {
-		super.onDataPacket(net, pkt, registries);
-		CompoundTag nbt = pkt.getTag();
-		handleUpdateTag(nbt, registries);
+	public void onDataPacket(Connection net, ValueInput input) {
+		CompoundTag tag = input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+		CompoundTag nbt = tag;
+		readUpdate(nbt, input.lookup());
 	}
 
 	@Override
@@ -337,5 +335,24 @@ public class HiveBlockEntity extends BlockEntity implements IHiveTile, IActivata
 			}
 			return false;
 		}
+	}
+
+	@Override
+	protected final void loadAdditional(ValueInput input) {
+		super.loadAdditional(input);
+		readTag(input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new), input.lookup());
+	}
+
+	@Override
+	protected final void saveAdditional(ValueOutput output) {
+		super.saveAdditional(output);
+		CompoundTag tag = new CompoundTag();
+		writeTag(tag, this.level == null ? RegistryAccess.EMPTY : this.level.registryAccess());
+		output.store(MapCodec.assumeMapUnsafe(CompoundTag.CODEC), tag);
+	}
+
+	@Override
+	public void handleUpdateTag(ValueInput input) {
+		readUpdate(input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new), input.lookup());
 	}
 }

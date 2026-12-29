@@ -1,5 +1,7 @@
 package forestry.core.content.machines.recipes;
 
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -40,18 +42,17 @@ public record CentrifugeRecipe(int processingSteps, Ingredient ingredient,
 		return products;
 	}
 
-	@Override
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return ItemStack.EMPTY;
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public RecipeSerializer<? extends Recipe<RecipeInput>> getSerializer() {
 		return FactoryRecipeTypes.CENTRIFUGE.serializer();
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public RecipeType<? extends Recipe<RecipeInput>> getType() {
 		return FactoryRecipeTypes.CENTRIFUGE.type();
 	}
 
@@ -63,7 +64,7 @@ public record CentrifugeRecipe(int processingSteps, Ingredient ingredient,
 
 		private static final MapCodec<CentrifugeRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.INT.fieldOf("processing_steps").forGetter(CentrifugeRecipe::processingSteps),
-			Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(CentrifugeRecipe::ingredient),
+			Ingredient.CODEC.fieldOf("ingredient").forGetter(CentrifugeRecipe::ingredient),
 			IProduct.LIST_CODEC.fieldOf("products").forGetter(CentrifugeRecipe::products)
 		).apply(instance, CentrifugeRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, CentrifugeRecipe> STREAM_CODEC = StreamCodec.composite(

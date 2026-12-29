@@ -1,5 +1,9 @@
 package forestry.arboriculture.fruit;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.core.RegistryAccess;
 import forestry.api.arboriculture.genetics.IFruit;
 import forestry.api.core.IProduct;
 import forestry.api.core.genetics.IFruitBearer;
@@ -82,9 +86,7 @@ public class FruitPodBlockEntity extends BlockEntity implements IFruitBearer, IS
 		}
 	}
 
-	@Override
-	public void saveAdditional(CompoundTag compoundNBT, HolderLookup.Provider registries) {
-		super.saveAdditional(compoundNBT, registries);
+	public void writeTag(CompoundTag compoundNBT, HolderLookup.Provider registries) {
 		if (this.fruit != null) {
 			compoundNBT.putString(NBT_FRUIT, this.fruitId.toString());
 		}
@@ -92,9 +94,7 @@ public class FruitPodBlockEntity extends BlockEntity implements IFruitBearer, IS
 		compoundNBT.putFloat(NBT_YIELD, this.yield);
 	}
 
-	@Override
-	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	public void readTag(CompoundTag nbt, HolderLookup.Provider registries) {
 
 		String fruitNbt = nbt.getStringOr(NBT_FRUIT, "");
 		if (!fruitNbt.isEmpty()) {
@@ -161,17 +161,16 @@ public class FruitPodBlockEntity extends BlockEntity implements IFruitBearer, IS
 		return NBTUtilForestry.writeStreamableToNbt(this, tag, registries);
 	}
 
-	@Override
-	public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-		super.handleUpdateTag(tag, registries);
+	public void readUpdate(CompoundTag tag, HolderLookup.Provider registries) {
+		readTag(tag, registries);
 		NBTUtilForestry.readStreamableFromNbt(this, tag, registries);
 	}
 
 	@Override
-	public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, HolderLookup.Provider registries) {
-		super.onDataPacket(net, pkt, registries);
-		CompoundTag nbt = pkt.getTag();
-		handleUpdateTag(nbt, registries);
+	public void onDataPacket(Connection net, ValueInput input) {
+		CompoundTag tag = input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+		CompoundTag nbt = tag;
+		readUpdate(nbt, input.lookup());
 	}
 
 	/* IFRUITBEARER */
@@ -211,5 +210,24 @@ public class FruitPodBlockEntity extends BlockEntity implements IFruitBearer, IS
 			BlockState state = getBlockState().setValue(CocoaBlock.AGE, age);
             this.level.setBlockAndUpdate(getBlockPos(), state);
 		}
+	}
+
+	@Override
+	protected final void loadAdditional(ValueInput input) {
+		super.loadAdditional(input);
+		readTag(input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new), input.lookup());
+	}
+
+	@Override
+	protected final void saveAdditional(ValueOutput output) {
+		super.saveAdditional(output);
+		CompoundTag tag = new CompoundTag();
+		writeTag(tag, this.level == null ? RegistryAccess.EMPTY : this.level.registryAccess());
+		output.store(MapCodec.assumeMapUnsafe(CompoundTag.CODEC), tag);
+	}
+
+	@Override
+	public void handleUpdateTag(ValueInput input) {
+		readUpdate(input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new), input.lookup());
 	}
 }

@@ -92,8 +92,8 @@ public class LeavesBlockEntity extends TileTreeContainer implements IFruitBearer
 
 	/* SAVING & LOADING */
 	@Override
-	public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.loadAdditional(nbt, registries);
+	public void readTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.readTag(nbt, registries);
 
 		this.ripeningTime = nbt.getIntOr(NBT_RIPENING, 0);
 		this.damage = nbt.getIntOr(NBT_DAMAGE, 0);
@@ -125,8 +125,8 @@ public class LeavesBlockEntity extends TileTreeContainer implements IFruitBearer
 	}
 
 	@Override
-	public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registries) {
-		super.saveAdditional(nbt, registries);
+	public void writeTag(CompoundTag nbt, HolderLookup.Provider registries) {
+		super.writeTag(nbt, registries);
 
 		nbt.putInt(NBT_RIPENING, this.ripeningTime);
 		nbt.putInt(NBT_DAMAGE, this.damage);
