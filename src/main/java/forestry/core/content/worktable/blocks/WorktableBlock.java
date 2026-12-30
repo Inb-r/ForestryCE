@@ -10,13 +10,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.List;
 
-public class WorktableBlock extends BaseBlock<WorktableBlockType> {
+public class WorktableBlock extends BaseBlock<WorktableBlockType> implements forestry.core.platform.block.ITooltipBlock {
 	public WorktableBlock(BlockBehaviour.Properties properties, WorktableBlockType blockType) {
 		super(properties.sound(SoundType.WOOD), blockType);
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+	public void addTooltip(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		if (!stack.getComponents().isEmpty()) {
 			tooltip.add(Component.translatable("block.forestry.worktable_tooltip"));
 		}

@@ -37,7 +37,7 @@ public interface HasRemnants {
 		}
 
 		@Override
-		public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<Item> onBroken) {
+		public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @javax.annotation.Nullable T entity, Consumer<Item> onBroken) {
 			if (stack.getDamageValue() + amount >= stack.getMaxDamage()) {
 				if (entity instanceof Player player) {
 					// make sure it's really broken
@@ -58,7 +58,7 @@ public interface HasRemnants {
 		}
 
 		@Override
-		public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<Item> onBroken) {
+		public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @javax.annotation.Nullable T entity, Consumer<Item> onBroken) {
 			if (stack.getDamageValue() + amount >= stack.getMaxDamage()) {
 				if (entity instanceof Player player) {
 					// make sure it's really broken
@@ -79,7 +79,7 @@ public interface HasRemnants {
 		}
 
 		@Override
-		public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<Item> onBroken) {
+		public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @javax.annotation.Nullable T entity, Consumer<Item> onBroken) {
 			if (stack.getDamageValue() + amount >= stack.getMaxDamage()) {
 				if (entity instanceof Player player) {
 					// make sure it's really broken
@@ -100,7 +100,7 @@ public interface HasRemnants {
 		}
 
 		@Override
-		public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<Item> onBroken) {
+		public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @javax.annotation.Nullable T entity, Consumer<Item> onBroken) {
 			if (stack.getDamageValue() + amount >= stack.getMaxDamage()) {
 				if (entity instanceof Player player) {
 					// make sure it's really broken
@@ -121,7 +121,7 @@ public interface HasRemnants {
 		}
 
 		@Override
-		public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T entity, Consumer<Item> onBroken) {
+		public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @javax.annotation.Nullable T entity, Consumer<Item> onBroken) {
 			if (stack.getDamageValue() + amount >= stack.getMaxDamage()) {
 				if (entity instanceof Player player) {
 					// make sure it's really broken

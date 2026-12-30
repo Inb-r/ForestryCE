@@ -1,5 +1,9 @@
 package forestry.core.content.analyzer;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+import java.util.ArrayList;
 import forestry.core.features.CoreDataComponents;
 import forestry.core.features.CoreItems;
 import forestry.core.platform.inventory.PortableAnalyzerInventory;
@@ -19,8 +23,14 @@ public class PortableAnalyzerItem extends WithScreenItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag advanced) {
-		super.appendHoverText(stack, context, tooltip, advanced);
+	public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag advanced) {
+		List<Component> lines = new ArrayList<>();
+		addTooltip(stack, context, lines, advanced);
+		lines.forEach(builder);
+	}
+
+	public void addTooltip(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag advanced) {
+		super.addTooltip(stack, context, tooltip, advanced);
 		if (!stack.is(CoreItems.CREATIVE_PORTABLE_ANALYZER.item())) {
 			int charges = stack.getOrDefault(CoreDataComponents.ALYZER_CHARGES, 0);
 			tooltip.add(Component.translatable(stack.getDescriptionId() + ".charges", charges).withStyle(ChatFormatting.GOLD));

@@ -1,5 +1,7 @@
 package forestry.arboriculture.sapling;
 
+import javax.annotation.Nullable;
+import net.minecraft.world.level.redstone.Orientation;
 import forestry.api.arboriculture.genetics.ITree;
 import forestry.api.arboriculture.genetics.TreeLifeStage;
 import forestry.arboriculture.trees.TileTreeContainer;
@@ -71,7 +73,7 @@ public class SaplingBlock extends Block implements BonemealableBlock, EntityBloc
 	}
 
 	@Override
-	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block blockIn, BlockPos fromPos, boolean isMoving) {
+	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block blockIn, @Nullable Orientation orientation, boolean isMoving) {
 		if (!level.isClientSide() && !canBlockStay(level, pos)) {
 			level.destroyBlock(pos, true);
 		}
@@ -87,7 +89,7 @@ public class SaplingBlock extends Block implements BonemealableBlock, EntityBloc
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
 		SaplingBlockEntity sapling = TileUtil.getTile(level, pos, SaplingBlockEntity.class);
 		if (sapling == null || sapling.getTree() == null) {
 			return ItemStack.EMPTY;

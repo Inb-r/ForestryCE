@@ -1,5 +1,8 @@
 package forestry.arboriculture.trees;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+import java.util.ArrayList;
 import forestry.api.ForestryTags;
 import forestry.api.arboriculture.IToolGrafter;
 import forestry.core.platform.item.ItemForestry;
@@ -24,8 +27,14 @@ public class GrafterItem extends ItemForestry implements IToolGrafter {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag advanced) {
-		super.appendHoverText(stack, context, tooltip, advanced);
+	public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag advanced) {
+		List<Component> lines = new ArrayList<>();
+		addTooltip(stack, context, lines, advanced);
+		lines.forEach(builder);
+	}
+
+	public void addTooltip(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag advanced) {
+		super.addTooltip(stack, context, tooltip, advanced);
 		if (!stack.isDamaged()) {
 			tooltip.add(Component.translatable("item.forestry.uses", stack.getMaxDamage()).withStyle(ChatFormatting.GRAY));
 		}

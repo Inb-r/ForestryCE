@@ -1,5 +1,8 @@
 package forestry.core.content.sorting.blocks;
 
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import forestry.core.platform.block.ForestryBlock;
 import forestry.core.platform.tile.IForestryTicker;
 import forestry.core.platform.tile.TileUtil;
@@ -9,7 +12,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -61,7 +63,8 @@ public class GeneticFilterBlock extends ForestryBlock implements EntityBlock {
 			.setValue(DOWN, false));
 	}
 
-	public BlockState updateShape(BlockState state, Direction direction, BlockState changedState, LevelAccessor world, BlockPos pos, BlockPos changedPos) {
+	@Override
+	protected BlockState updateShape(BlockState state, LevelReader world, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos changedPos, BlockState changedState, RandomSource random) {
 		GeneticFilterBlockEntity geneticFilter = TileUtil.getTile(world, pos, GeneticFilterBlockEntity.class);
 		if (geneticFilter == null) {
 			return defaultBlockState();
@@ -90,10 +93,10 @@ public class GeneticFilterBlock extends ForestryBlock implements EntityBlock {
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level worldIn, BlockPos pos, Player playerIn, InteractionHand hand, BlockHitResult rayTraceResult) {
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level worldIn, BlockPos pos, Player playerIn, InteractionHand hand, BlockHitResult rayTraceResult) {
 		return useWithoutItem(state, worldIn, pos, playerIn, rayTraceResult).consumesAction()
-			? ItemInteractionResult.sidedSuccess(worldIn.isClientSide())
-			: ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			? InteractionResult.SUCCESS
+			: InteractionResult.TRY_WITH_EMPTY_HAND;
 	}
 
 	@Override

@@ -1,5 +1,8 @@
 package forestry.core.content.decorative;
 
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import forestry.api.ForestryTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,7 +16,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -59,7 +61,7 @@ public class JumboCandleBlock extends Block {
 	}
 
 	@Override
-	protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+	protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
 		BlockState newState;
 
 		// Reads the tag rather than the block, so candles of different colours stack
@@ -124,12 +126,12 @@ public class JumboCandleBlock extends Block {
 	}
 
 	/**
-	 * Deviation from 1.20.1: Block#use became useItemOn, which returns an ItemInteractionResult and runs
+	 * Deviation from 1.20.1: Block#use became useItemOn, which returns an InteractionResult and runs
 	 * for an empty hand too. Both branches stay here rather than moving the empty-handed one to
 	 * useWithoutItem, which would also fire while the player holds an unrelated item.
 	 */
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (!state.getValue(LIT)
 			&& state.getValue(SHAPE) != CandleShape.BOTTOM
 			&& state.getValue(SHAPE) != CandleShape.MIDDLE
@@ -142,7 +144,7 @@ public class JumboCandleBlock extends Block {
 					stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
 				}
 				level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS);
-				return ItemInteractionResult.sidedSuccess(level.isClientSide());
+				return InteractionResult.SUCCESS;
 			} else if (stack.is(Items.FIRE_CHARGE)) {
 				if (!level.isClientSide()) {
 					level.setBlock(pos, state.setValue(LIT, true), 3);
@@ -151,15 +153,15 @@ public class JumboCandleBlock extends Block {
 					}
 				}
 				level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS);
-				return ItemInteractionResult.sidedSuccess(level.isClientSide());
+				return InteractionResult.SUCCESS;
 			}
 		} else if (state.getValue(LIT) && stack.isEmpty()) {
 			level.setBlock(pos, state.setValue(LIT, false), 3);
 			level.playSound(null, pos, SoundEvents.CANDLE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
-			return ItemInteractionResult.sidedSuccess(level.isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}
 
 	@Override

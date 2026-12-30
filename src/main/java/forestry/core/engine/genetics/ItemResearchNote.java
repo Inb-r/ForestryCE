@@ -1,5 +1,8 @@
 package forestry.core.engine.genetics;
 
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
 import com.mojang.authlib.GameProfile;
 import forestry.api.IForestryApi;
 import forestry.api.core.genetics.*;
@@ -13,7 +16,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -51,17 +53,23 @@ public class ItemResearchNote extends ItemForestry {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, List<Component> list, TooltipFlag flag) {
-		super.appendHoverText(itemstack, context, list, flag);
+	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
+		List<Component> lines = new ArrayList<>();
+		addTooltip(itemstack, context, lines, flag);
+		lines.forEach(builder);
+	}
+
+	public void addTooltip(ItemStack itemstack, Item.TooltipContext context, List<Component> list, TooltipFlag flag) {
+		super.addTooltip(itemstack, context, list, flag);
 		ResearchNote note = new ResearchNote(NBTUtilForestry.getItemStackTag(itemstack));
 		note.addTooltip(list);
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
+	public InteractionResult use(Level worldIn, Player playerIn, InteractionHand handIn) {
 		ItemStack heldItem = playerIn.getItemInHand(handIn);
 		if (worldIn.isClientSide()) {
-			return InteractionResultHolder.pass(heldItem);
+			return InteractionResult.PASS;
 		}
 
 		ResearchNote note = new ResearchNote(NBTUtilForestry.getItemStackTag(heldItem));
@@ -69,7 +77,7 @@ public class ItemResearchNote extends ItemForestry {
 			heldItem.shrink(1);
 		}
 
-		return InteractionResultHolder.success(heldItem);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Nullable

@@ -1,5 +1,6 @@
 package forestry.apiculture.alveary;
 
+import net.minecraft.world.level.redstone.Orientation;
 import forestry.api.core.IBlockSubtype;
 import forestry.apiculture.features.ApicultureTiles;
 import forestry.apiculture.alveary.multiblock.AbstractAlvearyBlockEntity;
@@ -32,7 +33,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class AlvearyBlock extends AbstractMultiblockBlock implements EntityBlock {
+public class AlvearyBlock extends AbstractMultiblockBlock implements EntityBlock, forestry.core.platform.block.ITooltipBlock {
 	public static final EnumProperty<State> STATE = EnumProperty.create("state", State.class);
 	private static final EnumProperty<AlvearyPlainType> PLAIN_TYPE = EnumProperty.create("type", AlvearyPlainType.class);
 
@@ -142,7 +143,7 @@ public class AlvearyBlock extends AbstractMultiblockBlock implements EntityBlock
 	}
 
 	@Override
-	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block blockIn, BlockPos fromPos, boolean movedByPiston) {
+	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block blockIn, @Nullable Orientation orientation, boolean movedByPiston) {
 		// The non-Forestry alveary cells (slab cap / entrance air ring) are caught here. Re-run the
 		// event-driven validation for this block (spec §5.3) instead of the deleted controller.reassemble().
 		TileUtil.actOnTile(level, pos, AbstractAlvearyBlockEntity.class, tileAlveary ->
@@ -150,7 +151,7 @@ public class AlvearyBlock extends AbstractMultiblockBlock implements EntityBlock
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, Item.TooltipContext level, List<Component> tooltip, TooltipFlag flag) {
+	public void addTooltip(ItemStack stack, Item.TooltipContext level, List<Component> tooltip, TooltipFlag flag) {
 		if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
 			tooltip.add(Component.translatable("block.forestry.alveary_tooltip"));
 		} else {

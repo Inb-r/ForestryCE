@@ -1,5 +1,8 @@
 package forestry.core.platform.item;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+import java.util.ArrayList;
 import forestry.core.platform.util.ItemTooltipUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -26,8 +29,16 @@ public class ForestryBlockItem<B extends Block> extends BlockItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag advanced) {
-		super.appendHoverText(stack, context, tooltip, advanced);
+	public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag advanced) {
+		List<Component> lines = new ArrayList<>();
+		addTooltip(stack, context, lines, advanced);
+		lines.forEach(builder);
+	}
+
+	public void addTooltip(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag advanced) {
 		ItemTooltipUtil.addInformation(stack, tooltip);
+		if (getBlock() instanceof forestry.core.platform.block.ITooltipBlock block) {
+			block.addTooltip(stack, context, tooltip, advanced);
+		}
 	}
 }

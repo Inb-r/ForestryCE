@@ -1,5 +1,7 @@
 package forestry.core.content.resources;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
 import forestry.api.IForestryApi;
 import forestry.api.core.circuits.ICircuit;
 import forestry.api.core.circuits.ICircuitLayout;
@@ -23,8 +25,14 @@ public class ItemElectronTube extends ItemForestry {
 
 	// todo show the combined speed, efficiency and fortune multipliers
 	@Override
-	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, List<Component> list, TooltipFlag flag) {
-		super.appendHoverText(itemstack, context, list, flag);
+	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
+		List<Component> lines = new ArrayList<>();
+		addTooltip(itemstack, context, lines, flag);
+		lines.forEach(builder);
+	}
+
+	public void addTooltip(ItemStack itemstack, Item.TooltipContext context, List<Component> list, TooltipFlag flag) {
+		super.addTooltip(itemstack, context, list, flag);
 		ArrayList<Pair<ICircuitLayout, ICircuit>> circuits = getCircuits(itemstack);
 		if (!circuits.isEmpty()) {
 			for (var entry : circuits) {

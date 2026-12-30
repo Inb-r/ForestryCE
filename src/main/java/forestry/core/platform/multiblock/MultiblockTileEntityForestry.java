@@ -1,5 +1,6 @@
 package forestry.core.platform.multiblock;
 
+import net.minecraft.world.entity.ContainerUser;
 import com.mojang.authlib.GameProfile;
 import forestry.api.core.ILocationProvider;
 import forestry.api.core.ISpectacleBlock;
@@ -740,12 +741,12 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic> e
 	}
 
 	@Override
-	public final void startOpen(Player player) {
+	public final void startOpen(ContainerUser player) {
 		getInternalInventory().startOpen(player);
 	}
 
 	@Override
-	public final void stopOpen(Player player) {
+	public final void stopOpen(ContainerUser player) {
 		getInternalInventory().stopOpen(player);
 	}
 

@@ -1,5 +1,7 @@
 package forestry.core.engine.genetics;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.ArrayList;
 import forestry.Forestry;
 import forestry.api.core.genetics.IGenome;
 import forestry.api.core.genetics.IIndividual;
@@ -170,7 +172,13 @@ public abstract class ItemGE extends ItemForestry implements IIndividualItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
+		List<Component> lines = new ArrayList<>();
+		addTooltip(stack, context, lines, flag);
+		lines.forEach(builder);
+	}
+
+	public void addTooltip(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		appendGeneticsTooltip(stack, tooltip);
 	}
 

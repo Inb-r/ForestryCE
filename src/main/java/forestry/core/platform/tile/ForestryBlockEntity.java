@@ -1,5 +1,8 @@
 package forestry.core.platform.tile;
 
+import forestry.core.platform.util.InventoryUtil;
+import forestry.core.engine.circuits.ISocketable;
+import net.minecraft.world.entity.ContainerUser;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.Connection;
@@ -206,12 +209,12 @@ public abstract class ForestryBlockEntity extends BlockEntity implements IStream
 	}
 
 	@Override
-	public final void startOpen(Player player) {
+	public final void startOpen(ContainerUser player) {
 		getInternalInventory().startOpen(player);
 	}
 
 	@Override
-	public final void stopOpen(Player player) {
+	public final void stopOpen(ContainerUser player) {
 		getInternalInventory().stopOpen(player);
 	}
 
@@ -284,5 +287,17 @@ public abstract class ForestryBlockEntity extends BlockEntity implements IStream
 	@Override
 	public void handleUpdateTag(ValueInput input) {
 		readUpdate(input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new), input.lookup());
+	}
+
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		// the default implementation drops the contents of containers
+		super.preRemoveSideEffects(pos, state);
+		if (this.level instanceof ServerLevel serverLevel) {
+			onDropContents(serverLevel);
+			if (this instanceof ISocketable socketable) {
+				InventoryUtil.dropSockets(socketable, serverLevel, pos);
+			}
+		}
 	}
 }

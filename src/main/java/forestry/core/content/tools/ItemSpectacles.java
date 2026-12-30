@@ -1,5 +1,9 @@
 package forestry.core.content.tools;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+import java.util.ArrayList;
 import forestry.api.ForestryConstants;
 import forestry.api.core.ISpectacleVision;
 import forestry.core.platform.capabilities.SpectacleVision;
@@ -27,7 +31,13 @@ public class ItemSpectacles extends ArmorItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag advanced) {
+	public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag advanced) {
+		List<Component> lines = new ArrayList<>();
+		addTooltip(stack, context, lines, advanced);
+		lines.forEach(builder);
+	}
+
+	public void addTooltip(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag advanced) {
 		ItemTooltipUtil.addInformation(stack, tooltip);
 	}
 }

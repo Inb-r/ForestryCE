@@ -36,7 +36,7 @@ public class FruitPodBlock extends CocoaBlock implements EntityBlock {
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
 		FruitPodBlockEntity tile = TileUtil.getTile(level, pos, FruitPodBlockEntity.class);
 		if (tile == null) {
 			return ItemStack.EMPTY;

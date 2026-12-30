@@ -1,5 +1,6 @@
 package forestry.core.platform.inventory;
 
+import net.minecraft.world.entity.ContainerUser;
 import com.google.common.base.Preconditions;
 import forestry.core.features.CoreDataComponents;
 import forestry.api.core.IFilterSlotDelegate;
@@ -315,11 +316,11 @@ public abstract class ItemInventory implements Container, IFilterSlotDelegate {
 	}
 
 	@Override
-	public void startOpen(Player player) {
+	public void startOpen(ContainerUser player) {
 	}
 
 	@Override
-	public void stopOpen(Player player) {
+	public void stopOpen(ContainerUser player) {
 	}
 
 	@Override

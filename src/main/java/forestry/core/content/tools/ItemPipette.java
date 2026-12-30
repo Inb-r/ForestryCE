@@ -1,5 +1,8 @@
 package forestry.core.content.tools;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+import java.util.ArrayList;
 import forestry.api.core.IToolPipette;
 import forestry.core.features.CoreDataComponents;
 import forestry.core.platform.fluids.PipetteContents;
@@ -28,8 +31,14 @@ public class ItemPipette extends ItemForestry implements IToolPipette, ITintedIt
 	}
 
 	@Override
-	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, List<Component> list, TooltipFlag flag) {
-		super.appendHoverText(itemstack, context, list, flag);
+	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
+		List<Component> lines = new ArrayList<>();
+		addTooltip(itemstack, context, lines, flag);
+		lines.forEach(builder);
+	}
+
+	public void addTooltip(ItemStack itemstack, Item.TooltipContext context, List<Component> list, TooltipFlag flag) {
+		super.addTooltip(itemstack, context, list, flag);
 
 		PipetteContents contained = PipetteContents.create(itemstack);
 		if (contained != null) {

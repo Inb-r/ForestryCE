@@ -1,5 +1,7 @@
 package forestry.arboriculture.leaves;
 
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import forestry.arboriculture.worldgen.AbstractArboricultureFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,15 +46,15 @@ public class ExtendedLeavesBlock extends LeavesBlock {
 	}
 
 	@Override
-	public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
-		BlockState newState = super.updateShape(state, facing, facingState, level, currentPos, facingPos);
+	protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos currentPos, Direction facing, BlockPos facingPos, BlockState facingState, RandomSource random) {
+		BlockState newState = super.updateShape(state, level, ticks, currentPos, facing, facingPos, facingState, random);
 
 		boolean oldSupported = newState.getValue(SUPPORTED);
 		boolean newSupported = hasSupport(newState, level, currentPos);
 
 		if (oldSupported != newSupported) {
 			newState.setValue(SUPPORTED, newSupported);
-			level.scheduleTick(currentPos, this, 1);
+			ticks.scheduleTick(currentPos, this, 1);
 		}
 
 		return newState;

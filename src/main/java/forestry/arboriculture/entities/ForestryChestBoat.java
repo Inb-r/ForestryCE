@@ -1,5 +1,6 @@
 package forestry.arboriculture.entities;
 
+import net.minecraft.world.entity.ContainerUser;
 import forestry.arboriculture.features.ArboricultureEntities;
 import forestry.arboriculture.features.ArboricultureItems;
 import net.minecraft.core.NonNullList;
@@ -203,7 +204,7 @@ public class ForestryChestBoat extends ForestryBoat implements HasCustomInventor
 	}
 	// </editor-fold>
 
-	public void stopOpen(Player player) {
-		level().gameEvent(GameEvent.CONTAINER_CLOSE, position(), GameEvent.Context.of(player));
+	public void stopOpen(ContainerUser player) {
+		level().gameEvent(GameEvent.CONTAINER_CLOSE, position(), GameEvent.Context.of(player.getLivingEntity()));
 	}
 }

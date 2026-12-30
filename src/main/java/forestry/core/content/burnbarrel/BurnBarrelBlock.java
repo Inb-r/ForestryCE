@@ -13,7 +13,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -92,21 +91,21 @@ public class BurnBarrelBlock extends ForestryBlock implements EntityBlock {
 				barrel.openGui((ServerPlayer) player, InteractionHand.MAIN_HAND, pos);
 			}
 		}
-		return InteractionResult.sidedSuccess(level.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	// Deviation from 1.20.1: Block#use split into useItemOn and useWithoutItem. The barrel lights from a held flint
 	// and steel or fire charge, so this path forwards the hand the player actually used and consumes the click,
 	// which also stops flint and steel from placing a fire against the barrel
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (!level.isClientSide()) {
 			BurnBarrelBlockEntity barrel = TileUtil.getTile(level, pos, BurnBarrelBlockEntity.class);
 			if (barrel != null) {
 				barrel.openGui((ServerPlayer) player, hand, pos);
 			}
 		}
-		return ItemInteractionResult.sidedSuccess(level.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	@Nullable
@@ -121,18 +120,6 @@ public class BurnBarrelBlock extends ForestryBlock implements EntityBlock {
 		return (BlockEntityTicker<T>) ticker;
 	}
 
-	@Override
-	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-		if (!state.is(newState.getBlock())) {
-			BurnBarrelBlockEntity barrel = TileUtil.getTile(level, pos, BurnBarrelBlockEntity.class);
-			if (barrel != null) {
-				Containers.dropContents(level, pos, barrel.getInternalInventory());
-			}
-			level.removeBlockEntity(pos);
-		}
-
-		super.onRemove(state, level, pos, newState, movedByPiston);
-	}
 
 	// Deviation from 1.20.1: this overrode a vanilla BlockBehaviour method. 1.21.1 moved it to NeoForge's
 	// IBlockExtension, where returning null means "use the value from the block properties"

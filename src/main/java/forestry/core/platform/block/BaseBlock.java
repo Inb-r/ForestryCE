@@ -13,7 +13,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -115,13 +114,13 @@ public class BaseBlock<P extends IBlockType> extends ForestryBlock implements En
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level worldIn, BlockPos pos, Player playerIn, InteractionHand hand, BlockHitResult hit) {
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level worldIn, BlockPos pos, Player playerIn, InteractionHand hand, BlockHitResult hit) {
 		if (!playerIn.isShiftKeyDown() && FluidUtil.interactWithFluidHandler(playerIn, hand, worldIn, pos, hit.getDirection())) {
-			return ItemInteractionResult.sidedSuccess(worldIn.isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		return useWithoutItem(state, worldIn, pos, playerIn, hit).consumesAction()
-			? ItemInteractionResult.sidedSuccess(worldIn.isClientSide())
-			: ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			? InteractionResult.SUCCESS
+			: InteractionResult.TRY_WITH_EMPTY_HAND;
 	}
 
 	@Nullable
@@ -130,24 +129,6 @@ public class BaseBlock<P extends IBlockType> extends ForestryBlock implements En
 		return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
 	}
 
-	@Override
-	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-		if (!state.is(newState.getBlock())) {
-			BlockEntity tile = TileUtil.getTile(level, pos);
-			if (tile instanceof Container inventory) {
-				Containers.dropContents(level, pos, inventory);
-			}
-			if (tile instanceof ForestryBlockEntity forestry) {
-				forestry.onDropContents((ServerLevel) level);
-			}
-			if (tile instanceof ISocketable socketable) {
-				InventoryUtil.dropSockets(socketable, level, pos);
-			}
-		}
-
-		// Remove tile entity after emptying out its contents
-		super.onRemove(state, level, pos, newState, isMoving);
-	}
 
 	@Override
 	public BlockState rotate(BlockState state, Rotation rot) {

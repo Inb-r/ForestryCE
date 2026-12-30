@@ -1,5 +1,8 @@
 package forestry.apiculture.bees;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.function.Consumer;
+import java.util.ArrayList;
 import forestry.api.apiculture.genetics.BeeLifeStage;
 import forestry.api.apiculture.genetics.IBee;
 import forestry.api.apiculture.genetics.IBeeSpecies;
@@ -33,7 +36,13 @@ public class ForestryBeeItem extends ItemGE implements ITintedItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> list, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
+		List<Component> lines = new ArrayList<>();
+		addTooltip(stack, context, lines, flag);
+		lines.forEach(builder);
+	}
+
+	public void addTooltip(ItemStack stack, Item.TooltipContext context, List<Component> list, TooltipFlag flag) {
 		if (!hasIndividual(stack)) {
 			return;
 		}
@@ -48,7 +57,7 @@ public class ForestryBeeItem extends ItemGE implements ITintedItem {
 			});
 		}
 
-		super.appendHoverText(stack, context, list, flag);
+		super.addTooltip(stack, context, list, flag);
 	}
 
 	@Override
