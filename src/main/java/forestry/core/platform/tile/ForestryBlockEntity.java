@@ -1,5 +1,8 @@
 package forestry.core.platform.tile;
 
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import forestry.core.platform.transfer.LegacyHandlers;
 import forestry.core.platform.util.InventoryUtil;
 import forestry.core.engine.circuits.ISocketable;
 import net.minecraft.world.entity.ContainerUser;
@@ -258,11 +261,8 @@ public abstract class ForestryBlockEntity extends BlockEntity implements IStream
 	}
 
 	@Nullable
-	public IItemHandler getItemHandler(@Nullable Direction facing) {
-		if (facing != null) {
-			return new SidedInvWrapper(getInternalInventory(), facing);
-		}
-		return new InvWrapper(getInternalInventory());
+	public ResourceHandler<ItemResource> getItemHandler(@Nullable Direction facing) {
+		return LegacyHandlers.items(getInternalInventory(), facing);
 	}
 
 	@Override

@@ -1,5 +1,8 @@
 package forestry.apiculture.alveary.multiblock;
 
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import forestry.core.platform.transfer.LegacyHandlers;
 import forestry.api.apiculture.*;
 import forestry.api.core.climate.IClimateProvider;
 import forestry.api.core.HumidityType;
@@ -86,12 +89,8 @@ public abstract class AbstractAlvearyBlockEntity extends MultiblockTileEntityFor
 	}
 
 	@Nullable
-	public IItemHandler getItemHandler(@Nullable Direction facing) {
-		if (facing != null) {
-			// todo why is sided inventory used here? the side is ignored, see InventoryAdapter
-			return new SidedInvWrapper(getInternalInventory(), facing);
-		}
-		return new InvWrapper(getInternalInventory());
+	public ResourceHandler<ItemResource> getItemHandler(@Nullable Direction facing) {
+		return LegacyHandlers.items(getInternalInventory(), facing);
 	}
 
 	/* IHousing */

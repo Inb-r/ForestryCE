@@ -1,5 +1,7 @@
 package forestry.core.platform.tile;
 
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -80,9 +82,9 @@ public abstract class TileUtil {
 
 		Level level = tile.getLevel();
 		if (level != null) {
-			IItemHandler itemCap = level.getCapability(Capabilities.ItemHandler.BLOCK, tile.getBlockPos(), side);
+			ResourceHandler<ItemResource> itemCap = level.getCapability(Capabilities.Item.BLOCK, tile.getBlockPos(), side);
 			if (itemCap != null) {
-				return itemCap;
+				return IItemHandler.of(itemCap);
 			}
 		}
 

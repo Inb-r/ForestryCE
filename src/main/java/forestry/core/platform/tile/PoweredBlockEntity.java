@@ -1,5 +1,7 @@
 package forestry.core.platform.tile;
 
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import forestry.core.platform.transfer.LegacyHandlers;
 import forestry.api.core.ForestryError;
 import forestry.api.core.IErrorLogic;
 import forestry.core.engine.circuits.IMachineUpgradable;
@@ -208,7 +210,7 @@ public abstract class PoweredBlockEntity extends BaseBlockEntity implements IRen
 	}
 
 	@Nullable
-	public IEnergyStorage getEnergyHandler(@Nullable Direction facing) {
-		return this.remove ? null : this.energyStorage;
+	public EnergyHandler getEnergyHandler(@Nullable Direction facing) {
+		return this.remove ? null : LegacyHandlers.energy(this.energyStorage);
 	}
 }

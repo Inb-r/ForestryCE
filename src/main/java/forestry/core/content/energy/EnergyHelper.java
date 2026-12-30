@@ -1,5 +1,6 @@
 package forestry.core.content.energy;
 
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import forestry.core.platform.config.Preference;
 import forestry.core.content.energy.tiles.EngineBlockEntity;
 import net.minecraft.core.Direction;
@@ -61,7 +62,8 @@ public class EnergyHelper {
 			return 0;
 		}
 
-		IEnergyStorage storage = tile.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, tile.getBlockPos(), side);
+		EnergyHandler handler = tile.getLevel().getCapability(Capabilities.Energy.BLOCK, tile.getBlockPos(), side);
+		IEnergyStorage storage = handler == null ? null : IEnergyStorage.of(handler);
 		return storage != null ? storage.receiveEnergy(extractable, simulate) : 0;
 	}
 
@@ -81,7 +83,8 @@ public class EnergyHelper {
 			return false;
 		}
 
-		IEnergyStorage energyStorage = tile.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, tile.getBlockPos(), side);
+		EnergyHandler handler = tile.getLevel().getCapability(Capabilities.Energy.BLOCK, tile.getBlockPos(), side);
+		IEnergyStorage energyStorage = handler == null ? null : IEnergyStorage.of(handler);
 		return energyStorage != null && energyStorage.canReceive();
 	}
 

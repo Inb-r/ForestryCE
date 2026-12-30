@@ -41,7 +41,7 @@ public class ModuleSorting extends BlankForestryModule {
 	}
 
 	public static void registerCapabilities(RegisterCapabilitiesEvent consumer) {
-		consumer.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SortingBlockEntities.GENETIC_FILTER.tileType(), (tile, side) -> tile.getItemHandler(side));
+		consumer.registerBlockEntity(Capabilities.Item.BLOCK, SortingBlockEntities.GENETIC_FILTER.tileType(), (tile, side) -> tile.getItemHandler(side));
 		consumer.registerBlockEntity(ForestryCapabilities.FILTER_LOGIC, SortingBlockEntities.GENETIC_FILTER.tileType(), (tile, side) -> tile.getLogic());
 	}
 

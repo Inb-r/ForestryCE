@@ -1,5 +1,7 @@
 package forestry.core.content.energy.tiles;
 
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import forestry.core.platform.transfer.LegacyHandlers;
 import forestry.api.core.ForestryError;
 import forestry.api.core.IErrorLogic;
 import forestry.core.content.energy.EnergyHelper;
@@ -291,10 +293,10 @@ public abstract class EngineBlockEntity extends BaseBlockEntity implements IActi
 	}
 
 	@Nullable
-	public IEnergyStorage getEnergyHandler(@Nullable Direction side) {
+	public EnergyHandler getEnergyHandler(@Nullable Direction side) {
 		if (this.remove || side != getBlockState().getValue(EngineBlock.VERTICAL_FACING)) {
 			return null;
 		}
-		return this.energyStorage;
+		return LegacyHandlers.energy(this.energyStorage);
 	}
 }

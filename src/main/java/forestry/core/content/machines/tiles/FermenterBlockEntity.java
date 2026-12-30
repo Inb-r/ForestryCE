@@ -1,5 +1,8 @@
 package forestry.core.content.machines.tiles;
 
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import forestry.core.platform.transfer.LegacyHandlers;
 import forestry.api.ForestryDataMaps;
 import forestry.api.core.ForestryError;
 import forestry.api.core.IErrorLogic;
@@ -319,7 +322,7 @@ public class FermenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 		return new FermenterMenu(windowId, inv, this);
 	}
 
-	public IFluidHandler getFluidHandler(@Nullable Direction facing) {
-		return this.tankManager;
+	public ResourceHandler<FluidResource> getFluidHandler(@Nullable Direction facing) {
+		return LegacyHandlers.fluids(this.tankManager.getTankList());
 	}
 }

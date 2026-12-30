@@ -1,5 +1,7 @@
 package forestry.apiculture.alveary.multiblock;
 
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import forestry.core.platform.transfer.LegacyHandlers;
 import forestry.api.core.climate.IClimateControlled;
 import forestry.api.core.multiblock.IAlvearyComponent;
 import forestry.apiculture.alveary.AlvearyBlock;
@@ -89,7 +91,7 @@ public abstract class AlvearyClimatizerBlockEntity extends AbstractAlvearyBlockE
 	}
 
 	@Nullable
-	public IEnergyStorage getEnergyHandler(@Nullable Direction facing) {
-		return this.remove ? null : this.energyStorage;
+	public EnergyHandler getEnergyHandler(@Nullable Direction facing) {
+		return this.remove ? null : LegacyHandlers.energy(this.energyStorage);
 	}
 }

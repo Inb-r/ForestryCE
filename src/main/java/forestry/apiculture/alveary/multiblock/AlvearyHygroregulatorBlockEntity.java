@@ -1,5 +1,9 @@
 package forestry.apiculture.alveary.multiblock;
 
+import java.util.List;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import forestry.core.platform.transfer.LegacyHandlers;
 import forestry.api.core.climate.IClimateControlled;
 import forestry.api.core.multiblock.IAlvearyComponent;
 import forestry.apiculture.alveary.AlvearyBlock;
@@ -129,8 +133,8 @@ public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity
 	}
 
 	@Nullable
-	public IFluidHandler getFluidHandler(@Nullable Direction facing) {
-		return this.tankManager;
+	public ResourceHandler<FluidResource> getFluidHandler(@Nullable Direction facing) {
+		return LegacyHandlers.fluids(List.of(this.liquidTank));
 	}
 
 	@Override

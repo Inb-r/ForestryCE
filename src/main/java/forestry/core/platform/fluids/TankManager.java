@@ -47,6 +47,10 @@ public class TankManager implements ITankManager, ITankUpdateHandler, IStreamabl
 		}
 	}
 
+	public List<StandardTank> getTankList() {
+		return this.tanks;
+	}
+
 	public void add(StandardTank tank) {
 		this.tanks.add(tank);
 		int index = this.tanks.indexOf(tank);

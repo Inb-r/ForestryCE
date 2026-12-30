@@ -1,5 +1,8 @@
 package forestry.core.content.machines.tiles;
 
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import forestry.core.platform.transfer.LegacyHandlers;
 import com.google.common.base.Preconditions;
 import forestry.api.core.ForestryError;
 import forestry.api.core.IErrorLogic;
@@ -199,8 +202,8 @@ public class StillBlockEntity extends PoweredBlockEntity implements WorldlyConta
 	}
 
 
-	public IFluidHandler getFluidHandler(@Nullable Direction facing) {
-		return this.tankManager;
+	public ResourceHandler<FluidResource> getFluidHandler(@Nullable Direction facing) {
+		return LegacyHandlers.fluids(this.tankManager.getTankList());
 	}
 
 	@Override

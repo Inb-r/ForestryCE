@@ -1,5 +1,8 @@
 package forestry.core.content.machines.tiles;
 
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import forestry.core.platform.transfer.LegacyHandlers;
 import forestry.api.core.ForestryError;
 import forestry.api.core.IErrorLogic;
 import forestry.api.core.machines.fuels.MoistenerFuel;
@@ -513,7 +516,7 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
 		return new MoistenerMenu(windowId, inv, this);
 	}
 
-	public IFluidHandler getFluidHandler(@Nullable Direction facing) {
-		return this.tankManager;
+	public ResourceHandler<FluidResource> getFluidHandler(@Nullable Direction facing) {
+		return LegacyHandlers.fluids(this.tankManager.getTankList());
 	}
 }

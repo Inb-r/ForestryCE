@@ -1,5 +1,8 @@
 package forestry.core.content.energy.tiles;
 
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import forestry.core.platform.transfer.LegacyHandlers;
 import forestry.api.ForestryDataMaps;
 import forestry.api.IForestryApi;
 import forestry.api.core.ForestryError;
@@ -257,8 +260,8 @@ public class CombustionEngineBlockEntity extends EngineBlockEntity implements Wo
 	}
 
 	@Nullable
-	public IFluidHandler getFluidHandler(@Nullable Direction facing) {
-		return this.remove ? null : this.tankManager;
+	public ResourceHandler<FluidResource> getFluidHandler(@Nullable Direction facing) {
+		return this.remove ? null : LegacyHandlers.fluids(this.tankManager.getTankList());
 	}
 
 	@Override

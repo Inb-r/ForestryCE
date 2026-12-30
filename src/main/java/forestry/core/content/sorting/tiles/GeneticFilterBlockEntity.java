@@ -1,5 +1,7 @@
 package forestry.core.content.sorting.tiles;
 
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
 import forestry.api.core.genetics.IIndividual;
 import forestry.api.core.genetics.ILifeStage;
 import forestry.api.core.genetics.filter.FilterData;
@@ -13,7 +15,7 @@ import forestry.core.platform.util.ItemStackUtil;
 import forestry.core.content.sorting.FilterLogic;
 import forestry.core.content.sorting.features.SortingBlockEntities;
 import forestry.core.content.sorting.gui.GeneticFilterMenu;
-import forestry.core.content.sorting.inventory.ItemHandlerFilter;
+import forestry.core.content.sorting.inventory.FilterResourceHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -164,9 +166,9 @@ public class GeneticFilterBlockEntity extends ForestryBlockEntity implements ISt
 	}
 
 	@Nullable
-	public IItemHandler getItemHandler(@Nullable Direction facing) {
+	public ResourceHandler<ItemResource> getItemHandler(@Nullable Direction facing) {
 		if (facing != null) {
-			return new ItemHandlerFilter(this, facing);
+			return new FilterResourceHandler(this, facing);
 		}
 		return null;
 	}

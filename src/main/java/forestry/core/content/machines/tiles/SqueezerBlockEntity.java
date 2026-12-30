@@ -1,5 +1,8 @@
 package forestry.core.content.machines.tiles;
 
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import forestry.core.platform.transfer.LegacyHandlers;
 import forestry.api.IForestryApi;
 import forestry.api.core.circuits.ForestryCircuitSocketTypes;
 import forestry.api.core.circuits.ICircuitBoard;
@@ -296,8 +299,8 @@ public class SqueezerBlockEntity extends PoweredBlockEntity implements ISocketab
 		return ForestryCircuitSocketTypes.MACHINE;
 	}
 
-	public IFluidHandler getFluidHandler(@Nullable Direction facing) {
-		return this.tankManager;
+	public ResourceHandler<FluidResource> getFluidHandler(@Nullable Direction facing) {
+		return LegacyHandlers.fluids(this.tankManager.getTankList());
 	}
 
 	@Override
