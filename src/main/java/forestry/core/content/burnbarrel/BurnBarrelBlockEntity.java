@@ -90,7 +90,7 @@ public class BurnBarrelBlockEntity extends BaseBlockEntity implements IStreamabl
 				hasResources = true;
 
 				ItemStack stack = getInternalInventory().getItem(nextInputIndex);
-				this.burnTime = stack.getBurnTime(null);
+				this.burnTime = stack.getBurnTime(null, this.level.fuelValues());
 				this.currentMaxBurnTime = this.burnTime;
 				getInternalInventory().setItem(nextInputIndex, stack.copyWithCount(stack.getCount() - 1));
 			}
@@ -146,7 +146,7 @@ public class BurnBarrelBlockEntity extends BaseBlockEntity implements IStreamabl
 		// while SLOT_INPUT_1 is 0. Written the same way as canOutput below
 		for (int i = BurnBarrelInventory.SLOT_INPUT_1 + BurnBarrelInventory.SLOT_INPUT_COUNT - 1; i >= BurnBarrelInventory.SLOT_INPUT_1; i--) {
 			ItemStack stack = getInternalInventory().getItem(i);
-			if (!stack.isEmpty() && stack.getBurnTime(null) > 0) {
+			if (!stack.isEmpty() && stack.getBurnTime(null, this.level.fuelValues()) > 0) {
 				return i;
 			}
 		}

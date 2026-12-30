@@ -1,5 +1,6 @@
 package forestry.core.content.energy.tiles;
 
+import forestry.core.platform.util.NbtCompat;
 import forestry.api.IForestryApi;
 import forestry.api.core.ForestryError;
 import forestry.api.core.circuits.ForestryCircuitSocketTypes;
@@ -240,7 +241,7 @@ public class PeatEngineBlockEntity extends EngineBlockEntity implements WorldlyC
 
 		if (compoundNBT.contains("EngineFuelItemStack")) {
 			CompoundTag fuelItemNbt = compoundNBT.getCompoundOrEmpty("EngineFuelItemStack");
-            this.fuel = ItemStack.parse(registries, fuelItemNbt).orElse(ItemStack.EMPTY);
+            this.fuel = NbtCompat.parseItem(registries, fuelItemNbt).orElse(ItemStack.EMPTY);
 		}
 
         this.burnTime = compoundNBT.getFloatOr("EngineBurnTime", 0.0F);

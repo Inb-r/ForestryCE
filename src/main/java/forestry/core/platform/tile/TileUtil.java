@@ -1,5 +1,6 @@
 package forestry.core.platform.tile;
 
+import forestry.core.platform.util.NbtCompat;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.minecraft.core.BlockPos;
@@ -108,7 +109,7 @@ public abstract class TileUtil {
 
         for (int i = 0; i < offspring.length; i++) {
             if (offspring[i] != null) {
-                CompoundTag products = (CompoundTag) offspring[i].saveOptional(registries);
+                CompoundTag products = (CompoundTag) NbtCompat.saveItem(offspring[i], registries);
                 products.putByte("Slot", (byte) i);
                 listTag.add(products);
             }

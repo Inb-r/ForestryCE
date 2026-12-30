@@ -74,9 +74,12 @@ public record MutationRecipe(Identifier speciesTypeId, Identifier firstParentId,
 	}
 
 	public static class Serializer {
-		public static RecipeSerializer<MutationRecipe> create() {
-			Serializer serializer = new Serializer();
-			return new RecipeSerializer<>(serializer.codec(), serializer.streamCodec());
+		public static RecipeSerializer<MutationRecipe> create(Identifier speciesTypeId) {
+			Serializer serializer = new Serializer(speciesTypeId);
+			// built on first use, because the species types are not ready when the serializer is registered
+			return new RecipeSerializer<>(
+				MapCodec.recursive("forestry_mutation", self -> serializer.codec()),
+				StreamCodec.recursive(self -> serializer.streamCodec()));
 		}
 
 		private final Identifier speciesTypeId;

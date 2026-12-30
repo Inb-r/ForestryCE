@@ -33,7 +33,7 @@ public class PortableAnalyzerItem extends WithScreenItem {
 		super.addTooltip(stack, context, tooltip, advanced);
 		if (!stack.is(CoreItems.CREATIVE_PORTABLE_ANALYZER.item())) {
 			int charges = stack.getOrDefault(CoreDataComponents.ALYZER_CHARGES, 0);
-			tooltip.add(Component.translatable(stack.getDescriptionId() + ".charges", charges).withStyle(ChatFormatting.GOLD));
+			tooltip.add(Component.translatable(stack.getItem().getDescriptionId() + ".charges", charges).withStyle(ChatFormatting.GOLD));
 		}
 	}
 

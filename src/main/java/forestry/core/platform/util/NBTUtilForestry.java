@@ -1,5 +1,6 @@
 package forestry.core.platform.util;
 
+import forestry.core.platform.util.NbtCompat;
 import com.mojang.authlib.GameProfile;
 import forestry.core.platform.network.IStreamable;
 import io.netty.buffer.Unpooled;
@@ -52,7 +53,7 @@ public abstract class NBTUtilForestry {
 			return null;
 		}
 
-		UUID id = nbt.hasUUID(GAME_PROFILE_ID) ? nbt.getUUID(GAME_PROFILE_ID) : null;
+		UUID id = NbtCompat.hasUUID(nbt, GAME_PROFILE_ID) ? NbtCompat.getUUID(nbt, GAME_PROFILE_ID) : null;
 		String name = nbt.contains(GAME_PROFILE_NAME) ? nbt.getStringOr(GAME_PROFILE_NAME, "") : null;
 		if (id == null && (name == null || name.isEmpty())) {
 			return null;
@@ -64,7 +65,7 @@ public abstract class NBTUtilForestry {
 
 	public static CompoundTag writeGameProfile(CompoundTag nbt, GameProfile profile) {
 		if (profile.id() != null) {
-			nbt.putUUID(GAME_PROFILE_ID, profile.id());
+			NbtCompat.putUUID(nbt, GAME_PROFILE_ID, profile.id());
 		}
 		if (profile.name() != null) {
 			nbt.putString(GAME_PROFILE_NAME, profile.name());

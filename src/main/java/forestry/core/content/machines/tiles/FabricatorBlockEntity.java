@@ -143,7 +143,7 @@ public class FabricatorBlockEntity extends PoweredBlockEntity implements ISlotPi
 			return;
 		}
 
-		IFabricatorSmeltingRecipe smelt = RecipeUtils.getFabricatorMeltingRecipe(this.level.getRecipeManager(), smeltResource);
+		IFabricatorSmeltingRecipe smelt = RecipeUtils.getFabricatorMeltingRecipe(RecipeUtils.getRecipeMap(), smeltResource);
 		if (smelt == null || smelt.meltingPoint() > this.heat) {
 			return;
 		}
@@ -172,7 +172,7 @@ public class FabricatorBlockEntity extends PoweredBlockEntity implements ISlotPi
 	private IFabricatorRecipe getRecipe() {
 		IInventoryAdapter inventory = getInternalInventory();
 		ItemStack plan = inventory.getItem(FabricatorInventory.SLOT_PLAN);
-		return RecipeUtils.getFabricatorRecipe(this.level.getRecipeManager(), this.level, this.moltenTank.getFluid(), plan, this.craftingInventory);
+		return RecipeUtils.getFabricatorRecipe(RecipeUtils.getRecipeMap(), this.level, this.moltenTank.getFluid(), plan, this.craftingInventory);
 	}
 
 	public ItemStack getResult(@Nullable IFabricatorRecipe myRecipe) {
@@ -232,14 +232,14 @@ public class FabricatorBlockEntity extends PoweredBlockEntity implements ISlotPi
 		boolean hasResources = true;
 
 		ItemStack plan = getItem(FabricatorInventory.SLOT_PLAN);
-		IFabricatorRecipe recipe = RecipeUtils.getFabricatorRecipe(this.level.getRecipeManager(), this.level, this.moltenTank.getFluid(), plan, this.craftingInventory);
+		IFabricatorRecipe recipe = RecipeUtils.getFabricatorRecipe(RecipeUtils.getRecipeMap(), this.level, this.moltenTank.getFluid(), plan, this.craftingInventory);
 		if (recipe != null) {
 			hasResources = removeFromInventory(recipe, false);
 			SizedFluidIngredient toDrain = recipe.fluidIngredient();
 			FluidStack drained = this.moltenTank.drainInternal(toDrain.amount(), IFluidHandler.FluidAction.SIMULATE);
 			hasLiquidResources = !drained.isEmpty() && toDrain.test(drained);
 		} else {
-			hasRecipe = RecipeUtils.getFabricatorMeltingRecipe(this.level.getRecipeManager(), getItem(FabricatorInventory.SLOT_METAL)) != null;
+			hasRecipe = RecipeUtils.getFabricatorMeltingRecipe(RecipeUtils.getRecipeMap(), getItem(FabricatorInventory.SLOT_METAL)) != null;
 		}
 
 		IErrorLogic errorLogic = getErrorLogic();
@@ -260,7 +260,7 @@ public class FabricatorBlockEntity extends PoweredBlockEntity implements ISlotPi
 
 	public int getMeltingPoint() {
 		if (!this.getItem(FabricatorInventory.SLOT_METAL).isEmpty()) {
-			IFabricatorSmeltingRecipe meltingRecipe = RecipeUtils.getFabricatorMeltingRecipe(getLevel().getRecipeManager(), this.getItem(FabricatorInventory.SLOT_METAL));
+			IFabricatorSmeltingRecipe meltingRecipe = RecipeUtils.getFabricatorMeltingRecipe(RecipeUtils.getRecipeMap(), this.getItem(FabricatorInventory.SLOT_METAL));
 			return meltingRecipe == null ? 0 : meltingRecipe.meltingPoint();
 		} else if (this.moltenTank.getFluidAmount() > 0) {
 			return this.meltingPoint;

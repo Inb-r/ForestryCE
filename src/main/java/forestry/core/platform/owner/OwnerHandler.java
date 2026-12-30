@@ -1,5 +1,6 @@
 package forestry.core.platform.owner;
 
+import forestry.core.platform.util.NbtCompat;
 import com.mojang.authlib.GameProfile;
 import forestry.api.core.INbtReadable;
 import forestry.api.core.INbtWritable;
@@ -49,7 +50,7 @@ public class OwnerHandler implements IOwnerHandler, IStreamable, INbtWritable, I
 	@Override
 	public void read(CompoundTag data, HolderLookup.Provider registries) {
 		if (data.contains("owner_name")) {
-			UUID id = data.hasUUID("owner_uuid") ? data.getUUID("owner_uuid") : null;
+			UUID id = NbtCompat.hasUUID(data, "owner_uuid") ? NbtCompat.getUUID(data, "owner_uuid") : null;
 			setOwner(new GameProfile(id, data.getStringOr("owner_name", "")));
 		}
 	}
@@ -58,7 +59,7 @@ public class OwnerHandler implements IOwnerHandler, IStreamable, INbtWritable, I
 	public CompoundTag write(CompoundTag data, HolderLookup.Provider registries) {
 		if (this.owner != null) {
 			if (this.owner.id() != null) {
-				data.putUUID("owner_uuid", this.owner.id());
+				NbtCompat.putUUID(data, "owner_uuid", this.owner.id());
 			}
 			data.putString("owner_name", this.owner.name());
 		}

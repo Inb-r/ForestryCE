@@ -1,5 +1,6 @@
 package forestry.core.content.machines.recipes;
 
+import forestry.core.platform.util.NbtCompat;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.Dynamic;
@@ -50,7 +51,7 @@ public class RecipeSerializers {
 	public static ItemStack item(JsonObject object) {
 		CompoundTag tag = (CompoundTag) Dynamic.convert(JsonOps.INSTANCE, NbtOps.INSTANCE, object);
 		// Recipe JSON parsing predates registry-aware components; use empty registries (no Holder lookups expected).
-		return ItemStack.parse(RegistryAccess.EMPTY, tag).orElse(ItemStack.EMPTY);
+		return NbtCompat.parseItem(RegistryAccess.EMPTY, tag).orElse(ItemStack.EMPTY);
 	}
 
 	public static JsonObject item(ItemStack stack) {

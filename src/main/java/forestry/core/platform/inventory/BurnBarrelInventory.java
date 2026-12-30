@@ -25,7 +25,7 @@ public class BurnBarrelInventory extends BlockEntityInventoryAdapter<BurnBarrelB
 	@Override
 	public boolean canSlotAccept(int slotIndex, ItemStack stack) {
 		if (SlotUtil.isSlotInRange(slotIndex, SLOT_INPUT_1, SLOT_INPUT_COUNT)) {
-			return !stack.is(ForestryTags.Items.BURN_BARREL_BLACKLIST) && stack.getBurnTime(null) > 0;
+			return !stack.is(ForestryTags.Items.BURN_BARREL_BLACKLIST) && stack.getBurnTime(null, this.tile.getLevel().fuelValues()) > 0;
 		}
 		return false;
 	}

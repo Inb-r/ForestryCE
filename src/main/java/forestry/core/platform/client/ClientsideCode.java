@@ -10,7 +10,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
-import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeMap;
 import net.minecraft.world.level.material.Fluid;
 
 import javax.annotation.Nullable;
@@ -25,13 +25,16 @@ public class ClientsideCode {
 		return new ClientBreedingHandler();
 	}
 
+	// clients no longer hold the full recipe list, so the server sends the types Forestry needs
+	private static RecipeMap recipes = RecipeMap.EMPTY;
+
+	public static void setRecipeMap(RecipeMap received) {
+		recipes = received;
+	}
+
 	@Nullable
-	public static RecipeManager getRecipeManager() {
-		ClientPacketListener connection = Minecraft.getInstance().getConnection();
-		if (connection != null) {
-			return connection.getRecipeManager();
-		}
-		return null;
+	public static RecipeMap getRecipeMap() {
+		return Minecraft.getInstance().getConnection() == null ? null : recipes;
 	}
 
 	public static Registry<Fluid> getFluidRegistry() {

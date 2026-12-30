@@ -1,5 +1,6 @@
 package forestry.core.platform.multiblock;
 
+import forestry.core.platform.util.NbtCompat;
 import net.minecraft.world.entity.ContainerUser;
 import com.mojang.authlib.GameProfile;
 import forestry.api.core.ILocationProvider;
@@ -145,7 +146,7 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic> e
 		}
 
 		if (data.contains(ANCHOR_KEY)) {
-			NbtUtils.readBlockPos(data, ANCHOR_KEY).ifPresent(this::setAnchorPos);
+			NbtCompat.readBlockPos(data, ANCHOR_KEY).ifPresent(this::setAnchorPos);
 		}
 
 		// The shared payload, meaning controller state, is stashed until load-time validation adopts it. Any
@@ -173,7 +174,7 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic> e
 
 		BlockPos anchor = getAnchorPos();
 		if (anchor != null) {
-			data.put(ANCHOR_KEY, NbtUtils.writeBlockPos(anchor));
+			data.put(ANCHOR_KEY, NbtCompat.writeBlockPos(anchor));
 		}
 
 		// Single-holder invariant (spec 6.1), only the holder serializes the shared payload. If a live
@@ -570,7 +571,7 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic> e
 		super.encodeDescriptionPacket(packetData);
 		BlockPos anchor = getAnchorPos();
 		if (anchor != null) {
-			packetData.put(ANCHOR_KEY, NbtUtils.writeBlockPos(anchor));
+			packetData.put(ANCHOR_KEY, NbtCompat.writeBlockPos(anchor));
 		}
 		if (isHolder()) {
 			MultiblockController controller = getController();
@@ -587,7 +588,7 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic> e
 				List<BlockPos> memberPositions = controller.getMembers();
 				members.putInt("count", memberPositions.size());
 				for (int i = 0; i < memberPositions.size(); i++) {
-					members.put(Integer.toString(i), NbtUtils.writeBlockPos(memberPositions.get(i)));
+					members.put(Integer.toString(i), NbtCompat.writeBlockPos(memberPositions.get(i)));
 				}
 				packetData.put(MEMBERS_KEY, members);
 
@@ -602,7 +603,7 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic> e
 	protected void decodeDescriptionPacket(CompoundTag packetData) {
 		super.decodeDescriptionPacket(packetData);
 		if (packetData.contains(ANCHOR_KEY)) {
-			NbtUtils.readBlockPos(packetData, ANCHOR_KEY).ifPresent(this::setAnchorPos);
+			NbtCompat.readBlockPos(packetData, ANCHOR_KEY).ifPresent(this::setAnchorPos);
 		}
 
 		// BUG 2. When the holder's packet carries the full assembled state, reconstruct and register a real
@@ -647,7 +648,7 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic> e
 		BlockPos min = null;
 		BlockPos max = null;
 		for (int i = 0; i < count; i++) {
-			BlockPos pos = NbtUtils.readBlockPos(membersTag, Integer.toString(i)).orElse(null);
+			BlockPos pos = NbtCompat.readBlockPos(membersTag, Integer.toString(i)).orElse(null);
 			if (pos == null) {
 				continue;
 			}

@@ -1,5 +1,6 @@
 package forestry.core.platform.util;
 
+import forestry.core.platform.util.NbtCompat;
 import forestry.Forestry;
 import forestry.core.engine.circuits.ISocketable;
 import forestry.core.platform.inventory.ItemHandlerInventoryManipulator;
@@ -460,7 +461,7 @@ public abstract class InventoryUtil {
 	}
 
 	public static ItemStack deserializeItemStack(CompoundTag nbt, HolderLookup.Provider registries) {
-		return ItemStack.parse(registries, nbt).orElse(ItemStack.EMPTY);
+		return NbtCompat.parseItem(registries, nbt).orElse(ItemStack.EMPTY);
 	}
 
 	public static CompoundTag serializeItemStack(ItemStack stack, HolderLookup.Provider registries) {

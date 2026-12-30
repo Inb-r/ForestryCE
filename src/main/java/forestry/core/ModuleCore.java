@@ -1,5 +1,7 @@
 package forestry.core;
 
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import forestry.core.platform.transfer.LegacyHandlers;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import forestry.api.ForestryCapabilities;
@@ -39,7 +41,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Unit;
-import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeMap;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -78,6 +80,12 @@ public class ModuleCore extends BlankForestryModule {
 
 	@Override
 	public void registerEvents(IEventBus modBus) {
+		NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent event) -> event.sendRecipes(BuiltInRegistries.RECIPE_TYPE.stream()
+			.filter(type -> {
+				String namespace = BuiltInRegistries.RECIPE_TYPE.getKey(type).getNamespace();
+				return namespace.equals(ForestryConstants.MOD_ID) || type == RecipeType.CRAFTING;
+			})
+			.toList()));
 		ENTITY_DATA_SERIALIZERS.register(modBus);
 		modBus.addListener(ModuleCore::onCommonSetup);
 		modBus.addListener(ModuleCore::registerCapabilities);
@@ -204,8 +212,8 @@ public class ModuleCore extends BlankForestryModule {
 
 		// Rebuild each species type's mutation index from the (re)loaded mutation recipes. Mod reload listeners run
 		// after vanilla ones (and the reload barrier applies listeners in order), so by the apply phase the vanilla
-		// RecipeManager is fully populated. Run on the game executor since this mutates shared species-type state.
-		RecipeManager recipeManager = event.getServerResources().getRecipeManager();
+		// RecipeMap is fully populated. Run on the game executor since this mutates shared species-type state.
+		RecipeMap recipeManager = event.getServerResources().getRecipeManager().recipeMap();
 		event.addListener((prepBarrier, resourceManager, prepProfiler, reloadProfiler, backgroundExecutor, gameExecutor) -> {
 			return prepBarrier.wait(Unit.INSTANCE).thenRunAsync(() -> GeneticsReloadHandler.rebuildMutations(recipeManager), gameExecutor);
 		});

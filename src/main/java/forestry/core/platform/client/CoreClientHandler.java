@@ -1,6 +1,8 @@
 package forestry.core.platform.client;
 
 
+import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import forestry.api.ForestryConstants;
 import forestry.api.client.IClientModuleHandler;
@@ -32,6 +34,7 @@ public class CoreClientHandler implements IClientModuleHandler {
 		modBus.addListener(CoreClientHandler::registerMenuScreens);
 		modBus.addListener(CoreClientHandler::registerParticleFactory);
 		modBus.addListener(CoreClientHandler::onClientSetup);
+		NeoForge.EVENT_BUS.addListener((RecipesReceivedEvent event) -> ClientsideCode.setRecipeMap(event.getRecipeMap()));
 		modBus.addListener(CoreClientHandler::registerReloadListeners);
 		ModuleUtil.getModBus(ForestryConstants.MOD_ID).addListener(EventPriority.HIGHEST, ((ForestryClientApiImpl) IForestryClientApi.INSTANCE)::initializeTextureManager);
 	}

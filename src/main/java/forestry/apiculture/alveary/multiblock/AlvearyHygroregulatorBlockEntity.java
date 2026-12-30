@@ -27,7 +27,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeMap;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -75,7 +75,7 @@ public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity
 			FluidStack fluid = this.liquidTank.getFluid();
 
 			if (!fluid.isEmpty()) {
-				this.currentRecipe = getHygroRegulatorRecipe(this.level.getRecipeManager(), fluid);
+				this.currentRecipe = getHygroRegulatorRecipe(RecipeUtils.getRecipeMap(), fluid);
 
 				if (this.currentRecipe != null) {
 					this.currentLiquid = this.liquidTank.drainInternal(this.currentRecipe.fluidIngredient().amount(), IFluidHandler.FluidAction.EXECUTE);
@@ -110,7 +110,7 @@ public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity
 
 		if (compoundNBT.contains("CurrentLiquid")) {
 			this.currentLiquid = FluidStack.parseOptional(registries, compoundNBT.getCompound("CurrentLiquid"));
-            this.currentRecipe = getHygroRegulatorRecipe(RecipeUtils.getRecipeManager(), this.currentLiquid);
+            this.currentRecipe = getHygroRegulatorRecipe(RecipeUtils.getRecipeMap(), this.currentLiquid);
 		}
 	}
 
@@ -143,7 +143,7 @@ public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity
 	}
 
 	@Nullable
-	private static IHygroregulatorRecipe getHygroRegulatorRecipe(RecipeManager manager, FluidStack input) {
+	private static IHygroregulatorRecipe getHygroRegulatorRecipe(RecipeMap manager, FluidStack input) {
 		return RecipeUtils.getMatchingRecipe(manager, ApicultureRecipeTypes.HYGROREGULATOR, recipe -> recipe.fluidIngredient().test(input));
 	}
 }

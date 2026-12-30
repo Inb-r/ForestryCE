@@ -1,5 +1,6 @@
 package forestry.core.content.machines.tiles;
 
+import forestry.core.platform.util.NbtCompat;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import forestry.core.platform.transfer.LegacyHandlers;
@@ -35,7 +36,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerListener;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeMap;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
@@ -81,11 +82,11 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
 
 		// Write pending product
 		if (this.pendingProduct != null) {
-			CompoundTag CompoundNBTP = (CompoundTag) this.pendingProduct.saveOptional(registries);
+			CompoundTag CompoundNBTP = (CompoundTag) NbtCompat.saveItem(this.pendingProduct, registries);
 			compoundNBT.put("PendingProduct", CompoundNBTP);
 		}
 		if (this.currentProduct != null) {
-			CompoundTag CompoundNBTP = (CompoundTag) this.currentProduct.saveOptional(registries);
+			CompoundTag CompoundNBTP = (CompoundTag) NbtCompat.saveItem(this.currentProduct, registries);
 			compoundNBT.put("CurrentProduct", CompoundNBTP);
 		}
 	}
@@ -103,11 +104,11 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
 		// Load pending product
 		if (compoundNBT.contains("PendingProduct")) {
 			CompoundTag compoundNBTP = compoundNBT.getCompoundOrEmpty("PendingProduct");
-            this.pendingProduct = ItemStack.parse(registries, compoundNBTP).orElse(ItemStack.EMPTY);
+            this.pendingProduct = NbtCompat.parseItem(registries, compoundNBTP).orElse(ItemStack.EMPTY);
 		}
 		if (compoundNBT.contains("CurrentProduct")) {
 			CompoundTag compoundNBTP = compoundNBT.getCompoundOrEmpty("CurrentProduct");
-            this.currentProduct = ItemStack.parse(registries, compoundNBTP).orElse(ItemStack.EMPTY);
+            this.currentProduct = NbtCompat.parseItem(registries, compoundNBTP).orElse(ItemStack.EMPTY);
 		}
 
 		checkRecipe();
@@ -238,7 +239,7 @@ public class MoistenerBlockEntity extends BaseBlockEntity implements WorldlyCont
 	}
 
 	public void checkRecipe() {
-		RecipeManager manager = RecipeUtils.getRecipeManager();
+		RecipeMap manager = RecipeUtils.getRecipeMap();
 		IMoistenerRecipe sameRec = null;
 		if (manager != null) {
 			sameRec = RecipeUtils.getMoistenerRecipe(manager, getInternalInventory().getItem(MoistenerInventory.SLOT_RESOURCE));
