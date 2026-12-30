@@ -10,6 +10,6 @@ public class SpecialRendererBlock<P extends IBlockType> extends BaseBlock<P> {
 
 	@Override
 	public RenderShape getRenderShape(BlockState state) {
-		return RenderShape.ENTITYBLOCK_ANIMATED;
+		return RenderShape.MODEL;
 	}
 }

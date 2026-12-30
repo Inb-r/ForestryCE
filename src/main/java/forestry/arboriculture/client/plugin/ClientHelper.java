@@ -5,7 +5,7 @@ import forestry.api.client.arboriculture.ILeafTint;
 import forestry.api.client.plugin.IClientHelper;
 import forestry.arboriculture.client.BiomeLeafTint;
 import forestry.arboriculture.client.FixedLeafTint;
-import forestry.arboriculture.models.LeafSprite;
+import forestry.arboriculture.client.LeafSprite;
 import it.unimi.dsi.fastutil.ints.Int2IntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.TextColor;

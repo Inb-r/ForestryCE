@@ -1,7 +1,6 @@
 package forestry.core.platform.item;
 
 import forestry.core.platform.fluids.ForestryFluids;
-import forestry.core.platform.models.FluidContainerModel;
 import forestry.core.platform.util.ModUtil;
 import forestry.core.platform.util.Translator;
 import net.minecraft.network.chat.Component;
@@ -154,6 +153,7 @@ public class FluidContainerItem extends ItemForestry implements ITintedItem {
 
 	@Override
 	public int getColorFromItemStack(ItemStack stack, int tintIndex) {
-		return FluidContainerModel.DYNAMIC_COLOR.getColor(stack, tintIndex);
+		// TODO port: contents are tinted by the parked fluid container model
+		return 0xFFFFFF;
 	}
 }

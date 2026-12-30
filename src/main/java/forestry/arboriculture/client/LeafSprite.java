@@ -1,4 +1,4 @@
-package forestry.arboriculture.models;
+package forestry.arboriculture.client;
 
 import forestry.api.client.arboriculture.ILeafSprite;
 import net.minecraft.resources.Identifier;
