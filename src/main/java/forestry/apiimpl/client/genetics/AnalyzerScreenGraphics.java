@@ -153,7 +153,7 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 				int x = this.currentX + (active ? COLUMN_1 : COLUMN_2) + this.font.width(newText) - 3;
 				int y = this.currentY - 5;
 
-				this.graphics.blit(x, y, 0, 16, 16, sprite);
+				this.graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, 16, 16);
 
 				return newText;
 			}
@@ -203,7 +203,7 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 				});
 				int x = this.currentX - 16 + (right ? COLUMN_2 : COLUMN_1);
 				int y = this.currentY - 4;
-				this.graphics.blit(x, y, 0, 16, 16, sprite);
+				this.graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, 16, 16);
 
 				// format text
 				options.setColor(PortableAnalyzerScreen.getColorCoding(allele.dominant()));
@@ -317,7 +317,7 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 			}
 		}
 
-		this.graphics.renderTooltip(this.font, styledTooltip, Optional.empty(), x, y);
+		this.graphics.setTooltipForNextFrame(this.font, styledTooltip, Optional.empty(), x, y);
 	}
 
 	@Override

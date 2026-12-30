@@ -53,7 +53,7 @@ public class RuleWidget extends Widget implements ISelectableProvider<IFilterRul
 	@Override
 	public void draw(ForestryScreen<?> gui, IFilterRuleType selectable, GuiGraphicsExtractor graphics, int y, int x) {
 		TextureAtlasSprite sprite = IForestryClientApi.INSTANCE.getTextureManager().getSprite(selectable.getSprite());
-		graphics.blit(x, y, 0, 16, 16, sprite);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, 16, 16);
 	}
 
 	@Override

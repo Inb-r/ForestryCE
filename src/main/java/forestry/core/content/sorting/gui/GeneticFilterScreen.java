@@ -1,6 +1,5 @@
 package forestry.core.content.sorting.gui;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import forestry.api.core.genetics.filter.IFilterLogic;
 import forestry.core.platform.config.Constants;
 import forestry.core.platform.gui.Drawable;
@@ -106,7 +105,6 @@ public class GeneticFilterScreen extends TitledForestryScreen<GeneticFilterMenu>
 	protected void renderBg(GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
 		super.renderBg(graphics, partialTicks, mouseX, mouseY);
 
-		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 		if (this.searchField != null) {
 			this.searchField.render(graphics, mouseX, mouseY, partialTicks);
 		}

@@ -1,9 +1,9 @@
 package forestry.core.platform.gui;
 
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.LinkedListMultimap;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import forestry.Forestry;
 import forestry.api.ForestryConstants;
@@ -73,19 +73,19 @@ public abstract class ForestryScreen<C extends AbstractContainerMenu> extends Ab
 	}
 
 	@Override
-	public void resize(Minecraft mc, int width, int height) {
-		super.resize(mc, width, height);
-	}
-
-	@Override
 	public void containerTick() {
 		super.containerTick();
 	}
 
 	@Override
-	public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		super.render(graphics, mouseX, mouseY, partialTicks);
-		renderTooltip(graphics, mouseX, mouseY);
+	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+		super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+		renderBg(graphics, partialTicks, mouseX, mouseY);
+	}
+
+	@Override
+	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+		renderLabels(graphics, mouseX, mouseY);
 	}
 
 	protected abstract void addLedgers();
@@ -140,19 +140,19 @@ public abstract class ForestryScreen<C extends AbstractContainerMenu> extends Ab
 	}
 
 	@Override
-	public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		// / Handle ledger clicks
-		this.ledgerManager.handleMouseClicked(mouseX, mouseY, mouseButton);
-		this.widgetManager.handleMouseClicked(mouseX, mouseY, mouseButton);
-		return super.mouseClicked(mouseX, mouseY, mouseButton);
+		this.ledgerManager.handleMouseClicked(event.x(), event.y(), event.button());
+		this.widgetManager.handleMouseClicked(event.x(), event.y(), event.button());
+		return super.mouseClicked(event, doubleClick);
 	}
 
 	@Override
-	public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
-		if (this.widgetManager.handleMouseRelease(mouseX, mouseY, mouseButton)) {
+	public boolean mouseReleased(MouseButtonEvent event) {
+		if (this.widgetManager.handleMouseRelease(event.x(), event.y(), event.button())) {
 			return true;
 		}
-		return super.mouseReleased(mouseX, mouseY, mouseButton);
+		return super.mouseReleased(event);
 	}
 
 	@Nullable
@@ -182,7 +182,6 @@ public abstract class ForestryScreen<C extends AbstractContainerMenu> extends Ab
 		return isHovering(par1Slot.x, par1Slot.y, 16, 16, mouseX, mouseY);
 	}
 
-	@Override
 	protected void renderLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         this.ledgerManager.drawTooltips(graphics, mouseX, mouseY);
 
@@ -198,12 +197,11 @@ public abstract class ForestryScreen<C extends AbstractContainerMenu> extends Ab
 
         this.widgetManager.updateWidgets(mouseX - this.leftPos, mouseY - this.topPos);
 
-		graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
-		PoseStack transform = graphics.pose();
-		transform.pushPose();
-		transform.translate(this.leftPos, this.topPos, 0.0F);
+		org.joml.Matrix3x2fStack transform = graphics.pose();
+		transform.pushMatrix();
+		transform.translate(this.leftPos, this.topPos);
 		drawWidgets(graphics);
-		transform.popPose();
+		transform.popMatrix();
 
 		bindTexture(this.textureFile);
 	}
@@ -218,8 +216,6 @@ public abstract class ForestryScreen<C extends AbstractContainerMenu> extends Ab
 	}
 
 	protected void bindTexture(Identifier texturePath) {
-		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-		RenderSystem.setShaderTexture(0, texturePath);
 	}
 
 	@Override

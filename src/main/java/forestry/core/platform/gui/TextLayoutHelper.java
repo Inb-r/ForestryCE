@@ -25,7 +25,7 @@ public class TextLayoutHelper {
 
 	public void startPage(GuiGraphicsExtractor matrices) {
         this.line = LINE_HEIGHT;
-		matrices.pose().pushPose();
+		matrices.pose().pushMatrix();
 	}
 
 	public void startPage(GuiGraphicsExtractor matrices, int column0, int column1, int column2) {
@@ -53,7 +53,7 @@ public class TextLayoutHelper {
 	}
 
 	public void endPage(GuiGraphicsExtractor graphics) {
-		graphics.pose().popPose();
+		graphics.pose().popMatrix();
 	}
 
 	public void drawRow(GuiGraphicsExtractor graphics, Component text0, Component text1, Component text2, int colour0, int colour1, int colour2) {
@@ -104,7 +104,7 @@ public class TextLayoutHelper {
 	}
 
 	public void drawSplitLine(GuiGraphicsExtractor graphics, Component text, int x, int maxWidth, int color) {
-		graphics.drawWordWrap(this.font, text, this.screen.getGuiLeft() + x, this.screen.getGuiTop() + this.line, maxWidth, color);
+		graphics.textWithWordWrap(this.font, text, this.screen.getGuiLeft() + x, this.screen.getGuiTop() + this.line, maxWidth, color);
 	}
 
 	public int getCenteredOffset(Component text) {

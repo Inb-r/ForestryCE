@@ -1,7 +1,6 @@
 package forestry.core.platform.gui.ledgers;
 
 import net.minecraft.client.renderer.RenderPipelines;
-import com.mojang.blaze3d.systems.RenderSystem;
 import forestry.api.ForestryConstants;
 import forestry.api.client.ForestrySprites;
 import forestry.api.client.IForestryClientApi;
@@ -208,22 +207,20 @@ public abstract class Ledger {
 		float colorG = (this.overlayColor >> 8 & 255) / 255.0F;
 		float colorB = (this.overlayColor & 255) / 255.0F;
 
-		RenderSystem.setShaderColor(colorR, colorG, colorB, 1.0F);
-		RenderSystem.setShaderTexture(0, this.texture);
+		int tint = net.minecraft.util.ARGB.colorFromFloat(1.0F, colorR, colorG, colorB);
 
 		int height = getHeight();
 		int width = getWidth();
 
 		// left edge
-		graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x, y + 4, 0, 256 - height + 4, 4, height - 4, 256, 256);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x, y + 4, 0, 256 - height + 4, 4, height - 4, 256, 256, tint);
 		// top edge
-		graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x + 4, y, 256 - width + 4, 0, width - 4, 4, 256, 256);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x + 4, y, 256 - width + 4, 0, width - 4, 4, 256, 256, tint);
 		// top left corner
-		graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x, y, 0, 0, 4, 4, 256, 256);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x, y, 0, 0, 4, 4, 256, 256, tint);
 		// body + bottom + right
-		graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x + 4, y + 4, 256 - width + 4, 256 - height + 4, width - 4, height - 4, 256, 256);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, this.texture, x + 4, y + 4, 256 - width + 4, 256 - height + 4, width - 4, height - 4, 256, 256, tint);
 
-		RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0F);
 	}
 
 	protected void drawSprite(GuiGraphicsExtractor graphics, Identifier path, int x, int y) {
@@ -235,7 +232,7 @@ public abstract class Ledger {
 	}
 
 	protected void drawSprite(GuiGraphicsExtractor graphics, TextureAtlasSprite sprite, int x, int y, Identifier textureMap) {
-		graphics.blit(x, y, 0, 16, 16, sprite);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, 16, 16);
 	}
 
 	protected int drawHeader(GuiGraphicsExtractor graphics, Component string, int x, int y) {

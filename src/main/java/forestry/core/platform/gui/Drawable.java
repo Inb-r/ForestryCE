@@ -40,11 +40,9 @@ public class Drawable {
 	}
 
 	public void draw(GuiGraphicsExtractor graphics, int yOffset, int width, int height, int xOffset) {
-		RenderSystem.setShaderTexture(0, this.textureLocation);
 
 		// Enable correct lighting.
 		// RenderSystem.enableAlphaTest();
-		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
 		graphics.blit(this.textureLocation, xOffset, yOffset, width, height, this.u, this.v, this.uWidth, this.vHeight, this.textureWidth, this.textureHeight);
 		// RenderSystem.disableAlphaTest();

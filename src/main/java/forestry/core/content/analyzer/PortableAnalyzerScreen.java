@@ -134,7 +134,7 @@ public class PortableAnalyzerScreen extends ForestryScreen<PortableAnalyzerMenu>
 		this.textLayout.drawCenteredLine(graphics, title, 8, 208, ColourProperties.INSTANCE.get("gui.screen"));
 		this.textLayout.newLine();
 
-		graphics.drawWordWrap(this.font, Component.translatable("for.gui.portablealyzer.help"), this.leftPos + 0 + 16, this.topPos + 42, 200, ColourProperties.INSTANCE.get("gui.screen"));
+		graphics.textWithWordWrap(this.font, Component.translatable("for.gui.portablealyzer.help"), this.leftPos + 0 + 16, this.topPos + 42, 200, ColourProperties.INSTANCE.get("gui.screen"));
 		this.textLayout.newLine();
 		this.textLayout.newLine();
 		this.textLayout.newLine();

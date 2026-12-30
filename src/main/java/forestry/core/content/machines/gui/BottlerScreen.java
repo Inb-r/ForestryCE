@@ -31,15 +31,14 @@ public class BottlerScreen extends TitledForestryScreen<BottlerMenu> {
 		//RenderHelper.enableGUIStandardItemLighting(); TODO Gui Light
 		// RenderSystem.disableLighting();
 		// RenderSystem.enableRescaleNormal();
-		graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
 
-		PoseStack pose = graphics.pose();
-		pose.pushPose();
+		org.joml.Matrix3x2fStack pose = graphics.pose();
+		pose.pushMatrix();
 		{
-			pose.translate(this.leftPos, this.topPos, 0.0F);
+			pose.translate(this.leftPos, this.topPos);
 			drawWidgets(graphics);
 		}
-		pose.popPose();
+		pose.popMatrix();
 
 		Component name = this.tile.getTitle();
         this.textLayout.line = 5;
