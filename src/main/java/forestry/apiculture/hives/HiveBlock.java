@@ -93,7 +93,7 @@ public class HiveBlock extends Block implements EntityBlock {
 	@Override
 	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
 		BlockPos pos = BlockPos.containing(builder.getParameter(LootContextParams.ORIGIN));
-		ItemStack tool = builder.getParameter(LootContextParams.TOOL);
+		ItemStack tool = (ItemStack) builder.getParameter(LootContextParams.TOOL);
 
 		if (tool.is(ForestryTags.Items.SCOOPS)) {
 			HolderLookup.RegistryLookup<Enchantment> enchantments = builder.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);

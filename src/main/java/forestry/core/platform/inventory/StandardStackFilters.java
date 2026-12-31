@@ -25,7 +25,7 @@ public enum StandardStackFilters implements Predicate<ItemStack> {
 	FUEL {
 		@Override
 		public boolean test(ItemStack stack) {
-			return FurnaceBlockEntity.getFuel().get(stack.getItem()) > 0;
+			return stack.getBurnTime(null, net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer() == null ? net.minecraft.world.level.block.entity.FuelValues.vanillaBurnTimes(net.minecraft.core.RegistryAccess.EMPTY, net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS) : net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer().fuelValues()) > 0;
 		}
 	},
 	//TODO - where is this used?

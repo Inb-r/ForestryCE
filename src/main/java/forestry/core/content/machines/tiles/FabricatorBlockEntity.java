@@ -222,7 +222,7 @@ public class FabricatorBlockEntity extends PoweredBlockEntity implements ISlotPi
 
 	private boolean removeFromInventory(IFabricatorRecipe recipe, boolean doRemove) {
 		Container inventory = new InventoryMapper(this, FabricatorInventory.SLOT_INVENTORY_1, FabricatorInventory.SLOT_INVENTORY_COUNT);
-		return InventoryUtil.consumeIngredients(inventory, recipe.recipe().getIngredients(), null, true, false, doRemove);
+		return InventoryUtil.consumeIngredients(inventory, recipe.recipe().placementInfo().ingredients(), null, true, false, doRemove);
 	}
 
 	@Override

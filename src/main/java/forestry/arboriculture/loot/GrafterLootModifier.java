@@ -50,7 +50,7 @@ public class GrafterLootModifier extends LootModifier {
 		if (state == null || !state.is(BlockTags.LEAVES)) {
 			return generatedLoot;
 		}
-		ItemStack harvestingTool = context.getOptionalParameter(LootContextParams.TOOL);
+		ItemStack harvestingTool = (ItemStack) context.getOptionalParameter(LootContextParams.TOOL);
 		if (harvestingTool == null || harvestingTool.isEmpty()) {
 			return generatedLoot;
 		}

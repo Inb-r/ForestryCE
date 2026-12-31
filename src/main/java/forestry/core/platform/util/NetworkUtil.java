@@ -47,7 +47,7 @@ public class NetworkUtil {
 	}
 
 	public static void sendToServer(CustomPacketPayload packet) {
-		PacketDistributor.sendToServer(packet);
+		net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(packet);
 	}
 
 	public static void sendToAllPlayers(CustomPacketPayload packet) {

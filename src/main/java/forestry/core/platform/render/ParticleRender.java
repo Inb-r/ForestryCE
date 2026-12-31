@@ -4,7 +4,7 @@ import forestry.core.platform.config.ForestryConfig;
 import forestry.core.platform.entities.ParticleIgnition;
 import forestry.core.platform.entities.ParticleSmoke;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.ParticleStatus;
+import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleEngine;
@@ -19,7 +19,7 @@ import org.joml.Vector3f;
 
 @OnlyIn(Dist.CLIENT)
 public class ParticleRender {
-	private static final DustParticleOptions HONEY_DUST = new DustParticleOptions(new Vector3f(0.9F, 0.75F, 0.0F), 1.0F);
+	private static final DustParticleOptions HONEY_DUST = new DustParticleOptions(net.minecraft.util.ARGB.colorFromFloat(1.0F, 0.9F, 0.75F, 0.0F), 1.0F);
 
 	public static boolean shouldSpawnParticle(Level world) {
 		if (!ForestryConfig.CLIENT.showParticles.get()) {

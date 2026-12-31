@@ -68,7 +68,7 @@ public class BackpackItem extends WithScreenItem implements ITintedItem {
 	protected void writeContainerData(ServerPlayer player, ItemStack stack, RegistryFriendlyByteBuf buffer) {
 		NetworkUtil.writeEnum(buffer, this.type == EnumBackpackType.WOVEN ? BackpackMenu.Size.T2 : BackpackMenu.Size.DEFAULT);
 		ItemStack.STREAM_CODEC.encode(buffer, stack);
-		List<BrokenTag> brokenTags = this.definition.getFilter() instanceof BackpackFilter filter ? filter.getBrokenTags(player.server.getResourceManager()) : List.of();
+		List<BrokenTag> brokenTags = this.definition.getFilter() instanceof BackpackFilter filter ? filter.getBrokenTags(player.level().getServer().getResourceManager()) : List.of();
 		BrokenTag.STREAM_CODEC.apply(ByteBufCodecs.list()).encode(buffer, brokenTags);
 	}
 

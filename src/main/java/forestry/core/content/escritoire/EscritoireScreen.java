@@ -79,7 +79,7 @@ public class EscritoireScreen extends ForestryScreen<EscritoireMenu> {
         this.textLayout.startPage(graphics);
 		{
 			org.joml.Matrix3x2fStack stack = graphics.pose();
-			stack.scale(0.5F, 0.5F, 0.5F);
+			stack.scale(0.5F, 0.5F);
 			stack.translate(this.leftPos + 170, this.topPos + 10);
 
             this.textLayout.newLine();

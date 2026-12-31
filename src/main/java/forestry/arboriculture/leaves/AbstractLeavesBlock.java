@@ -149,7 +149,7 @@ public abstract class AbstractLeavesBlock extends ExtendedLeavesBlock implements
 		if (context.getOptionalParameter(LootContextParams.THIS_ENTITY) instanceof Player player) {
 			profile = player.getGameProfile();
 		}
-		ItemStack tool = context.getOptionalParameter(LootContextParams.TOOL);
+		ItemStack tool = (ItemStack) context.getOptionalParameter(LootContextParams.TOOL);
 		BlockPos pos = BlockUtil.getPos(context);
 		int fortune = 0;
 		if (tool != null) {

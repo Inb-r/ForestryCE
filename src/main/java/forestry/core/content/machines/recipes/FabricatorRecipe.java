@@ -28,7 +28,7 @@ public record FabricatorRecipe(Ingredient plan, SizedFluidIngredient fluidIngred
 	}
 
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
-		return this.recipe.getResultItem(lookupProvider);
+		return this.recipe.assemble(net.minecraft.world.item.crafting.CraftingInput.EMPTY);
 	}
 
 	@Override

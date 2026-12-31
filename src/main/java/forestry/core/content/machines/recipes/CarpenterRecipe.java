@@ -27,7 +27,7 @@ import java.util.Optional;
 public record CarpenterRecipe(int processingSteps, Optional<SizedFluidIngredient> fluidIngredient, Ingredient box,
 							  CraftingRecipe recipe) implements ICarpenterRecipe {
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
-		return this.recipe.getResultItem(lookupProvider);
+		return this.recipe.assemble(net.minecraft.world.item.crafting.CraftingInput.EMPTY);
 	}
 
 	@Override

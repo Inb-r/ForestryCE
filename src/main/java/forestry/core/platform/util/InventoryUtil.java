@@ -17,7 +17,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.items.IItemHandler;
 
 import javax.annotation.Nullable;
@@ -71,7 +70,7 @@ public abstract class InventoryUtil {
 			ItemStack oldStack = inventory.getItem(i);
 			ItemStack removed = inventory.removeItem(i, count);
 
-			if (stowContainer && oldStack.getItem().hasCraftingRemainingItem(oldStack)) {
+			if (stowContainer && oldStack.getCraftingRemainder() != null) {
 				stowContainerItem(removed, inventory, i, player);
 			}
 
@@ -180,7 +179,7 @@ public abstract class InventoryUtil {
 					ItemStack removed = inventory.removeItem(j, stackToRemove.getCount());
 					stackToRemove.shrink(removed.getCount());
 
-					if (stowContainer && stackToRemove.getItem().hasCraftingRemainingItem(stackToRemove)) {
+					if (stowContainer && stackToRemove.getCraftingRemainder() != null) {
 						stowContainerItem(removed, inventory, j, player);
 					}
 
@@ -389,11 +388,11 @@ public abstract class InventoryUtil {
 	}
 
 	public static void stowContainerItem(ItemStack itemstack, Container stowing, int slotIndex, @Nullable Player player) {
-		if (!itemstack.getItem().hasCraftingRemainingItem(itemstack)) {
+		if (!itemstack.getCraftingRemainder() != null) {
 			return;
 		}
 
-		ItemStack container = CommonHooks.getCraftingRemainingItem(itemstack);
+		ItemStack container = (itemstack.getCraftingRemainder() == null ? ItemStack.EMPTY : itemstack.getCraftingRemainder().create());
 		if (!container.isEmpty()) {
 			if (!tryAddStack(stowing, container, slotIndex, 1, true)) {
 				if (!tryAddStack(stowing, container, true) && player != null) {

@@ -204,7 +204,7 @@ public class CarpenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 		}
 
 		Container inventory = new InventoryMapper(getInternalInventory(), CarpenterInventory.SLOT_INVENTORY_1, CarpenterInventory.SLOT_INVENTORY_COUNT);
-		return InventoryUtil.consumeIngredients(inventory, this.currentRecipe.recipe().getIngredients(), null, true, false, doRemove);
+		return InventoryUtil.consumeIngredients(inventory, this.currentRecipe.recipe().placementInfo().ingredients(), null, true, false, doRemove);
 	}
 
 	/* STATE INFORMATION */

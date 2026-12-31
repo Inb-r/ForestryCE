@@ -152,7 +152,7 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic> e
 		// The shared payload, meaning controller state, is stashed until load-time validation adopts it. Any
 		// member type may carry it after a re-anchor hand-off (spec 6.4), so always stash it if present.
 		if (data.contains(PAYLOAD_KEY)) {
-			setStash(data.getCompound(PAYLOAD_KEY).copy());
+			setStash(data.getCompoundOrEmpty(PAYLOAD_KEY).copy());
 		}
 
 		// Per-block own inventory (sieve, swarmer, hygroregulator) round-trips here. The shared controller
@@ -611,7 +611,7 @@ public abstract class MultiblockTileEntityForestry<T extends IMultiblockLogic> e
 		// NOT depend on the client running its own unreliable validation, so the GUI and highlight resolve a
 		// real assembled controller after a world reload (spec 9).
 		if (this.level != null && this.level.isClientSide()) {
-			if (packetData.getBoolean(ASSEMBLED_KEY) && packetData.contains(MEMBERS_KEY)) {
+			if (packetData.getBooleanOr(ASSEMBLED_KEY, false) && packetData.contains(MEMBERS_KEY)) {
 				reconstructClientController(packetData);
 			} else {
 				dropClientController();
