@@ -1,5 +1,6 @@
 package forestry.core.platform.gui;
 
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import com.google.common.collect.ImmutableList;
 import forestry.api.apiculture.IApiaristTracker;
@@ -72,28 +73,28 @@ public class NaturalistInventoryScreen<C extends AbstractContainerMenu & INatura
 	}
 
 	@Override
-	public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
-		if (mouseButton == 0 && isOverScrollBar(mouseX, mouseY)) {
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (event.button() == 0 && isOverScrollBar(event.x(), event.y())) {
 			this.scrolling = true;
-			scrollTo(mouseY);
+			scrollTo(event.y());
 			return true;
 		}
-		return super.mouseClicked(mouseX, mouseY, mouseButton);
+		return super.mouseClicked(event, doubleClick);
 	}
 
 	@Override
-	public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dragX, double dragY) {
-		if (this.scrolling && mouseButton == 0) {
-			scrollTo(mouseY);
+	public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
+		if (this.scrolling && event.button() == 0) {
+			scrollTo(event.y());
 			return true;
 		}
-		return super.mouseDragged(mouseX, mouseY, mouseButton, dragX, dragY);
+		return super.mouseDragged(event, dragX, dragY);
 	}
 
 	@Override
-	public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
+	public boolean mouseReleased(MouseButtonEvent event) {
 		this.scrolling = false;
-		return super.mouseReleased(mouseX, mouseY, mouseButton);
+		return super.mouseReleased(event);
 	}
 
 	@Override
@@ -107,6 +108,7 @@ public class NaturalistInventoryScreen<C extends AbstractContainerMenu & INatura
 
 	private void drawScrollBar(GuiGraphicsExtractor graphics) {
 		graphics.blit(
+			net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
 			this.textureFile,
 			this.leftPos + SCROLL_X + 1,
 			this.topPos + SCROLL_Y,
@@ -128,6 +130,7 @@ public class NaturalistInventoryScreen<C extends AbstractContainerMenu & INatura
 		);
 
 		graphics.blitSprite(
+			net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
 			SCROLLER_SPRITE,
 			this.leftPos + SCROLL_X + 2,
 			this.topPos + SCROLL_Y + offset,

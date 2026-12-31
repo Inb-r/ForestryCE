@@ -1,5 +1,9 @@
 package forestry.arboriculture.entities;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.entity.ContainerUser;
 import forestry.arboriculture.features.ArboricultureEntities;
 import forestry.arboriculture.features.ArboricultureItems;
@@ -51,7 +55,7 @@ public class ForestryChestBoat extends ForestryBoat implements HasCustomInventor
 	}
 
 	@Override
-	public Item getDropItem() {
+	protected Item dropItem() {
 		return ArboricultureItems.CHEST_BOAT.item(getWoodType());
 	}
 
@@ -67,21 +71,21 @@ public class ForestryChestBoat extends ForestryBoat implements HasCustomInventor
 	}
 
 	@Override
-	protected void addAdditionalSaveData(CompoundTag pCompound) {
-		super.addAdditionalSaveData(pCompound);
-		addChestVehicleSaveData(pCompound, level().registryAccess());
+	protected void addAdditionalSaveData(ValueOutput output) {
+		super.addAdditionalSaveData(output);
+		addChestVehicleSaveData(output);
 	}
 
 	@Override
-	protected void readAdditionalSaveData(CompoundTag pCompound) {
-		super.readAdditionalSaveData(pCompound);
-		readChestVehicleSaveData(pCompound, level().registryAccess());
+	protected void readAdditionalSaveData(ValueInput input) {
+		super.readAdditionalSaveData(input);
+		readChestVehicleSaveData(input);
 	}
 
 	@Override
-	public void destroy(DamageSource pDamageSource) {
-		super.destroy(pDamageSource);
-		chestVehicleDestroyed(pDamageSource, level(), this);
+	public void destroy(ServerLevel level, DamageSource source) {
+		super.destroy(level, source);
+		chestVehicleDestroyed(source, level, this);
 	}
 
 	@Override
@@ -94,14 +98,14 @@ public class ForestryChestBoat extends ForestryBoat implements HasCustomInventor
 	}
 
 	@Override
-	public InteractionResult interact(Player player, InteractionHand hand) {
+	public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
 		if (canAddPassenger(player) && !player.isSecondaryUseActive()) {
-			return super.interact(player, hand);
+			return super.interact(player, hand, location);
 		} else {
 			InteractionResult interactionresult = interactWithContainerVehicle(player);
-			if (interactionresult.consumesAction()) {
+			if (interactionresult.consumesAction() && player.level() instanceof ServerLevel serverLevel) {
 				gameEvent(GameEvent.CONTAINER_OPEN, player);
-				PiglinAi.angerNearbyPiglins(player, true);
+				PiglinAi.angerNearbyPiglins(serverLevel, player, true);
 			}
 
 			return interactionresult;
@@ -111,9 +115,9 @@ public class ForestryChestBoat extends ForestryBoat implements HasCustomInventor
 	@Override
 	public void openCustomInventoryScreen(Player player) {
 		player.openMenu(this);
-		if (!player.level().isClientSide()) {
+		if (player.level() instanceof ServerLevel serverLevel) {
 			this.gameEvent(GameEvent.CONTAINER_OPEN, player);
-			PiglinAi.angerNearbyPiglins(player, true);
+			PiglinAi.angerNearbyPiglins(serverLevel, player, true);
 		}
 	}
 
@@ -174,22 +178,22 @@ public class ForestryChestBoat extends ForestryBoat implements HasCustomInventor
 
 	@Nullable
 	@Override
-	public ResourceKey<LootTable> getLootTable() {
+	public ResourceKey<LootTable> getContainerLootTable() {
 		return this.lootTable;
 	}
 
 	@Override
-	public void setLootTable(@Nullable ResourceKey<LootTable> lootTable) {
+	public void setContainerLootTable(@Nullable ResourceKey<LootTable> lootTable) {
 		this.lootTable = lootTable;
 	}
 
 	@Override
-	public long getLootTableSeed() {
+	public long getContainerLootTableSeed() {
 		return this.lootTableSeed;
 	}
 
 	@Override
-	public void setLootTableSeed(long lootTableSeed) {
+	public void setContainerLootTableSeed(long lootTableSeed) {
 		this.lootTableSeed = lootTableSeed;
 	}
 

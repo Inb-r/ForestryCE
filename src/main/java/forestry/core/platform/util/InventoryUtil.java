@@ -388,7 +388,7 @@ public abstract class InventoryUtil {
 	}
 
 	public static void stowContainerItem(ItemStack itemstack, Container stowing, int slotIndex, @Nullable Player player) {
-		if (!itemstack.getCraftingRemainder() != null) {
+		if (itemstack.getCraftingRemainder() == null) {
 			return;
 		}
 

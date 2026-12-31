@@ -1,5 +1,7 @@
 package forestry.arboriculture.entities;
 
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import forestry.arboriculture.wood.ForestryWoodType;
 import forestry.arboriculture.features.ArboricultureBlocks;
 import forestry.arboriculture.features.ArboricultureEntities;
@@ -21,7 +23,13 @@ public class ForestryBoat extends Boat {
 	private static final EntityDataAccessor<Integer> DATA_ID_WOOD_TYPE = SynchedEntityData.defineId(ForestryBoat.class, EntityDataSerializers.INT);
 
 	public ForestryBoat(EntityType<? extends Boat> type, Level level) {
-		super(type, level);
+		this(type, level, new ForestryBoat[1]);
+	}
+
+	// vanilla wants the drop item as a supplier, which cannot refer to this boat until it is constructed
+	private ForestryBoat(EntityType<? extends Boat> type, Level level, ForestryBoat[] self) {
+		super(type, level, () -> self[0].dropItem());
+		self[0] = this;
 	}
 
 	public ForestryBoat(Level level, double x, double y, double z) {
@@ -39,60 +47,21 @@ public class ForestryBoat extends Boat {
 		builder.define(DATA_ID_WOOD_TYPE, ForestryWoodType.CAMELTHORN.ordinal());
 	}
 
-	@Override
-	public Item getDropItem() {
+	protected Item dropItem() {
 		return ArboricultureItems.BOAT.item(getWoodType());
 	}
 
-	// Copied from vanilla
 	@Override
-	protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
-		this.lastYd = getDeltaMovement().y;
-		if (!isPassenger()) {
-			Level level = level();
-
-			if (onGround) {
-				if (this.fallDistance > 3f) {
-					if (this.status != Boat.Status.ON_LAND) {
-						resetFallDistance();
-						return;
-					}
-
-					causeFallDamage(this.fallDistance, 1f, damageSources().fall());
-					if (!level.isClientSide() && !isRemoved()) {
-						this.kill();
-						if (level.getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
-							for (int i = 0; i < 3; ++i) {
-								spawnAtLocation(ArboricultureBlocks.PLANKS.get(getWoodType()));
-							}
-
-							for (int j = 0; j < 2; ++j) {
-								spawnAtLocation(Items.STICK);
-							}
-						}
-					}
-				}
-
-				resetFallDistance();
-			} else if (!canBoatInFluid(level.getFluidState(blockPosition().below())) && y < 0) {
-				this.fallDistance -= (float) y;
-			}
-		}
+	protected void addAdditionalSaveData(ValueOutput output) {
+		output.putString("type", getWoodType().name());
 	}
 
 	@Override
-	protected void addAdditionalSaveData(CompoundTag nbt) {
-		nbt.putString("type", getWoodType().name());
-	}
-
-	@Override
-	protected void readAdditionalSaveData(CompoundTag nbt) {
-		if (nbt.contains("type")) {
-			try {
-				setWoodType(ForestryWoodType.valueOf(nbt.getStringOr("type", "")));
-			} catch (IllegalArgumentException e) {
-				setWoodType(ForestryWoodType.CAMELTHORN);
-			}
+	protected void readAdditionalSaveData(ValueInput input) {
+		try {
+			setWoodType(ForestryWoodType.valueOf(input.getStringOr("type", ForestryWoodType.CAMELTHORN.name())));
+		} catch (IllegalArgumentException e) {
+			setWoodType(ForestryWoodType.CAMELTHORN);
 		}
 	}
 

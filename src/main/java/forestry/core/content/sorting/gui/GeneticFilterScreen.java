@@ -1,5 +1,7 @@
 package forestry.core.content.sorting.gui;
 
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.KeyEvent;
 import forestry.api.core.genetics.filter.IFilterLogic;
 import forestry.core.platform.config.Constants;
 import forestry.core.platform.gui.Drawable;
@@ -106,18 +108,18 @@ public class GeneticFilterScreen extends TitledForestryScreen<GeneticFilterMenu>
 		super.renderBg(graphics, partialTicks, mouseX, mouseY);
 
 		if (this.searchField != null) {
-			this.searchField.render(graphics, mouseX, mouseY, partialTicks);
+			this.searchField.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 		}
 	}
 
 	@Override
-	public boolean keyPressed(int key, int scanCode, int modifiers) {
-		if (this.searchField != null && this.searchField.keyPressed(key, scanCode, modifiers)) {
+	public boolean keyPressed(KeyEvent event) {
+		if (this.searchField != null && this.searchField.keyPressed(event)) {
             this.scrollBar.setValue(0);
             this.selection.filterEntries(this.searchField.getValue());
 			return true;
 		} else {
-			return super.keyPressed(key, scanCode, modifiers);
+			return super.keyPressed(event);
 		}
 	}
 
@@ -132,15 +134,15 @@ public class GeneticFilterScreen extends TitledForestryScreen<GeneticFilterMenu>
 	}
 
 	@Override
-	public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
-		if (super.mouseClicked(mouseX, mouseY, mouseButton)) {
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (super.mouseClicked(event, doubleClick)) {
 			return true;
 		}
 
 		if (this.searchField != null) {
-            this.searchField.mouseClicked(mouseX, mouseY, mouseButton);
+            this.searchField.mouseClicked(event, doubleClick);
 		}
-		Widget widget = this.widgetManager.getAtPosition(mouseX - this.leftPos, mouseY - this.topPos);
+		Widget widget = this.widgetManager.getAtPosition(event.x() - this.leftPos, event.y() - this.topPos);
 		if (widget == null) {
 			deselectFilter();
 		}
