@@ -22,20 +22,20 @@ public class BurnBarrelScreen extends TitledForestryScreen<BurnBarrelMenu> {
 		// Display the progress arrows
 		if (this.tile.getAshProductionTimer() > 0) {
 			int ashProgress = this.tile.getValueScaled(this.tile.getAshProductionTimer(), BurnBarrelBlockEntity.ASH_PRODUCTION_TIME, 18);
-			graphics.blit(this.textureFile,
+			graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, this.textureFile,
 				this.leftPos + 68, this.topPos + 65, // where to draw thing
 				176, 14, // coordinates of thing to be drawn
-				38, ashProgress); // width and height of thing to be drawn
+				38, ashProgress, 256, 256); // width and height of thing to be drawn
 		}
 
 		// Display the burning flame icon
 		if (this.tile.getBurnTime() > 0) {
 			int burnTimeRemaining = this.tile.getValueScaled(this.tile.getBurnTime(), this.tile.getCurrentMaxBurnTime(), 14);
 			burnTimeRemaining = Math.min(burnTimeRemaining + 1, 14);
-			graphics.blit(this.textureFile,
+			graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, this.textureFile,
 				this.leftPos + 80, this.topPos + 67 + (14 - burnTimeRemaining), // where to draw thing
 				176, 14 - burnTimeRemaining, // coordinates of thing to be drawn
-				14, burnTimeRemaining); // width and height of thing to be drawn
+				14, burnTimeRemaining, 256, 256); // width and height of thing to be drawn
 		}
 	}
 

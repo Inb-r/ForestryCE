@@ -116,7 +116,7 @@ public class BeeHousingBeekeepingLogic implements IBeekeepingLogic {
 
 		ListTag list = compoundNBT.getListOrEmpty("Offspring");
 		for (int i = 0; i < list.size(); i++) {
-			this.spawn.add(NbtCompat.parseItem(registries, list.getCompound(i)).orElse(ItemStack.EMPTY));
+			this.spawn.add(NbtCompat.parseItem(registries, list.getCompoundOrEmpty(i)).orElse(ItemStack.EMPTY));
 		}
 	}
 

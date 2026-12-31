@@ -47,7 +47,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
@@ -182,8 +182,8 @@ public class ModuleCore extends BlankForestryModule {
 		}
 	}
 
-	private static void onAddReloadListeners(AddReloadListenerEvent event) {
-		event.addListener((prepBarrier, resourceManager, prepProfiler, reloadProfiler, backgroundExecutor, gameExecutor) -> {
+	private static void onAddReloadListeners(AddServerReloadListenersEvent event) {
+		event.addListener(ForestryConstants.forestry("genetics"), (prepBarrier, resourceManager, prepProfiler, reloadProfiler, backgroundExecutor, gameExecutor) -> {
 			return prepBarrier.wait(Unit.INSTANCE).thenRunAsync(() -> {
 				RecipeManagers.invalidateCaches();
 				NetworkUtil.sendToAllPlayers(new RecipeCachePacket());
@@ -214,7 +214,7 @@ public class ModuleCore extends BlankForestryModule {
 		// after vanilla ones (and the reload barrier applies listeners in order), so by the apply phase the vanilla
 		// RecipeMap is fully populated. Run on the game executor since this mutates shared species-type state.
 		RecipeMap recipeManager = event.getServerResources().getRecipeManager().recipeMap();
-		event.addListener((prepBarrier, resourceManager, prepProfiler, reloadProfiler, backgroundExecutor, gameExecutor) -> {
+		event.addListener(ForestryConstants.forestry("genetics"), (prepBarrier, resourceManager, prepProfiler, reloadProfiler, backgroundExecutor, gameExecutor) -> {
 			return prepBarrier.wait(Unit.INSTANCE).thenRunAsync(() -> GeneticsReloadHandler.rebuildMutations(recipeManager), gameExecutor);
 		});
 	}

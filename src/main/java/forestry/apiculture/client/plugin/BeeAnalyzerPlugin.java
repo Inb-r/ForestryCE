@@ -63,7 +63,7 @@ public class BeeAnalyzerPlugin implements IAnalyzerPlugin<IBeeSpecies, IBee> {
 
 				if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
 					ClientLevel level = Minecraft.getInstance().level;
-					level.registryAccess().lookupOrThrow(Registries.BLOCK).getTag(type.acceptableFlowers()).ifPresent(list -> {
+					level.registryAccess().lookupOrThrow(Registries.BLOCK).get(type.acceptableFlowers()).ifPresent(list -> {
 						addScrollingLines(lines, lineOptions, list.size(), i -> list.get(i).value().getName());
 					});
 				} else {

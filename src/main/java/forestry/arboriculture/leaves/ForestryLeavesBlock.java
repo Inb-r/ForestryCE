@@ -154,6 +154,6 @@ public class ForestryLeavesBlock extends AbstractLeavesBlock implements Bonemeal
 				}
 			}
 		}
-		return FoliageColor.getDefaultColor();
+		return FoliageColor.FOLIAGE_DEFAULT;
 	}
 }

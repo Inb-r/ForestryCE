@@ -267,7 +267,7 @@ public class PeatEngineBlockEntity extends EngineBlockEntity implements WorldlyC
         this.sockets.write(nbt, registries);
 
 		if (!this.fuel.isEmpty()) {
-			nbt.put("EngineFuelItemStack", this.fuel.save(registries, new CompoundTag()));
+			nbt.put("EngineFuelItemStack", forestry.core.platform.util.NbtCompat.saveItem(this.fuel, registries));
 		}
 
 		nbt.putFloat("EngineBurnTime", this.burnTime);

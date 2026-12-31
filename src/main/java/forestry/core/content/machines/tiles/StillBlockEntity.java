@@ -64,7 +64,7 @@ public class StillBlockEntity extends PoweredBlockEntity implements WorldlyConta
         this.tankManager.write(compoundNBT, registries);
 
 		if (!this.bufferedLiquid.isEmpty()) {
-			compoundNBT.put("Buffer", this.bufferedLiquid.save(registries));
+			compoundNBT.put("Buffer", forestry.core.platform.util.NbtCompat.saveFluid(this.bufferedLiquid, registries));
 		}
 	}
 
@@ -75,7 +75,7 @@ public class StillBlockEntity extends PoweredBlockEntity implements WorldlyConta
 
 		if (compoundNBT.contains("Buffer")) {
 			CompoundTag buffer = compoundNBT.getCompoundOrEmpty("Buffer");
-            this.bufferedLiquid = FluidStack.parseOptional(registries, buffer);
+            this.bufferedLiquid = forestry.core.platform.util.NbtCompat.parseFluid(registries, buffer);
 		}
 	}
 

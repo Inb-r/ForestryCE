@@ -186,7 +186,6 @@ public class BackpackItem extends WithScreenItem implements ITintedItem {
 		return getSlotsForType(this.type);
 	}
 
-	@Override
 	@OnlyIn(Dist.CLIENT)
 	@Override
 	public void appendHoverText(ItemStack itemstack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {

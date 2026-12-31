@@ -47,7 +47,7 @@ public class PortableAnalyzerScreen extends ForestryScreen<PortableAnalyzerMenu>
 		super.drawBackground(graphics);
 
 		if (this.itemInventory.isCreative()) {
-			graphics.blit(this.textureFile, this.leftPos + 8, this.topPos + 8, 209, 137, 248, 8, 1, 137, 256, 256);
+			graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, this.textureFile, this.leftPos + 8, this.topPos + 8, 209, 137, 248, 8, 1, 137, 256, 256);
 		} else if (this.itemInventory.getItem(PortableAnalyzerInventory.SLOT_ENERGY).isEmpty()) {
 			graphics.blit(RenderPipelines.GUI_TEXTURED, this.textureFile, this.leftPos + 222, this.topPos + 7, 220, 238, 18, 18, 256, 256);
 		} else {

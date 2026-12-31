@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.event.entity.EntityTeleportEvent.ChorusFruit;
+import net.neoforged.neoforge.event.entity.EntityTeleportEvent.ItemConsumption;
 
 import java.util.List;
 
@@ -54,7 +54,7 @@ public class PhasingBeeEffect extends ThrottledBeeEffect {
 
 				Vec3 vec3 = entity.position();
 				level.gameEvent(GameEvent.TELEPORT, vec3, GameEvent.Context.of(entity));
-				ChorusFruit event = EventHooks.onChorusFruitTeleport(entity, targetX, targetY, targetZ);
+				ItemConsumption event = EventHooks.onItemConsumptionTeleport(entity, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CHORUS_FRUIT), targetX, targetY, targetZ);
 
 				if (event.isCanceled()) {
 					break;

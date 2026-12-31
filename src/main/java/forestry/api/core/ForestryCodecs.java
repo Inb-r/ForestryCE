@@ -43,7 +43,7 @@ public class ForestryCodecs {
 	public static MapCodec<Ingredient> optionalIngredient(String name) {
 		// accepts [] as well as a missing field, so either way of writing empty works
 		return Ingredient.CODEC.optionalFieldOf(name).xmap(
-			optional -> optional.orElse(Ingredient.EMPTY),
+			optional -> optional.orElse(null),
 			ingredient -> ingredient.isEmpty() ? Optional.empty() : Optional.of(ingredient)
 		);
 	}

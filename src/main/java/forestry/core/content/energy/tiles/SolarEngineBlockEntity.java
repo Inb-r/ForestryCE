@@ -368,7 +368,7 @@ public class SolarEngineBlockEntity extends EngineBlockEntity {
 		super.readTag(nbt, registries);
 		this.activePanels = nbt.getIntOr("active", 0);
 		this.array.clear();
-		for (long pos : nbt.getLongArray("array")) {
+		for (long pos : nbt.getLongArray("array").orElseGet(() -> new long[0])) {
 			this.array.add(BlockPos.of(pos));
 		}
 

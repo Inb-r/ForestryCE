@@ -1,5 +1,6 @@
 package forestry.apiculture;
 
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import forestry.api.ForestryCapabilities;
 import forestry.api.ForestryDataMaps;
@@ -53,7 +54,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
@@ -76,12 +77,12 @@ public class ModuleApiculture extends BlankForestryModule {
 	private static void registerBrewingRecipes(RegisterBrewingRecipesEvent event) {
 		// BREWING RECIPES
 		event.getBuilder().addRecipe(
-			Ingredient.of(PotionContents.createItemStack(Items.POTION, Potions.AWKWARD)),
-			Ingredient.of(ApicultureItems.POLLEN_CLUSTER.stack(EnumPollenCluster.NORMAL, 1)),
+			DataComponentIngredient.of(false, PotionContents.createItemStack(Items.POTION, Potions.AWKWARD)),
+			DataComponentIngredient.of(false, ApicultureItems.POLLEN_CLUSTER.stack(EnumPollenCluster.NORMAL, 1)),
 			PotionContents.createItemStack(Items.POTION, Potions.HEALING));
 		event.getBuilder().addRecipe(
-			Ingredient.of(PotionContents.createItemStack(Items.POTION, Potions.AWKWARD)),
-			Ingredient.of(ApicultureItems.POLLEN_CLUSTER.stack(EnumPollenCluster.CRYSTALLINE, 1)),
+			DataComponentIngredient.of(false, PotionContents.createItemStack(Items.POTION, Potions.AWKWARD)),
+			DataComponentIngredient.of(false, ApicultureItems.POLLEN_CLUSTER.stack(EnumPollenCluster.CRYSTALLINE, 1)),
 			PotionContents.createItemStack(Items.POTION, Potions.REGENERATION));
 	}
 
@@ -144,23 +145,23 @@ public class ModuleApiculture extends BlankForestryModule {
 	 * already be loaded. The same applies to the jubilance of each species. Core's taxa are registered before any module for the same reason.
 	 */
 	@Override
-	public void registerReloadListeners(AddReloadListenerEvent event) {
+	public void registerReloadListeners(AddServerReloadListenersEvent event) {
 		// Flower types load in ModuleCore, not here: butterflies carry the same FLOWER_TYPE
 		// chromosome, so base owns them.
 
 		// Load bee effects from the "bee_effect" folder. Registered before BeeSpeciesManager: species
 		// projection resolves each genome's bee_effect reference via getBeeEffect, so effects must exist
 		// first.
-		event.addListener(BeeEffectManager.INSTANCE);
+		event.addListener(forestry.api.ForestryConstants.forestry("beeeffectmanager"), BeeEffectManager.INSTANCE);
 
 		// before BeeSpeciesManager, a species resolves its jubilance when it is built
-		event.addListener(BeeJubilanceManager.INSTANCE);
+		event.addListener(forestry.api.ForestryConstants.forestry("beejubilancemanager"), BeeJubilanceManager.INSTANCE);
 
 		// Load bee species from the "bee_species" datapack folder and rebuild the live species map from
 		// them. SimpleJsonResourceReloadListener#apply already runs on the game executor, so no extra
 		// marshalling is needed here. Core registers the mutation rebuild after every module, and
 		// mutations must resolve species that already exist in the live map.
-		event.addListener(BeeSpeciesManager.INSTANCE);
+		event.addListener(forestry.api.ForestryConstants.forestry("beespeciesmanager"), BeeSpeciesManager.INSTANCE);
 	}
 
 	@Override

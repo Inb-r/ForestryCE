@@ -73,7 +73,7 @@ public class FlowerTypeProvider implements DataProvider {
 	/**
 	 * Populates the live flower-type map directly from {@link #addFlowerTypes()}, bypassing the datapack JSON round
 	 * trip. Only for use by the standalone data generator ({@code Data#preDataGen}): a data-generator invocation never
-	 * fires the {@code AddReloadListenerEvent}/datapack-reload cycle that loads flower types at real server start, but
+	 * fires the {@code AddServerReloadListenersEvent}/datapack-reload cycle that loads flower types at real server start, but
 	 * karyotype default-allele resolution for the {@code FLOWER_TYPE} chromosome (e.g. while seeding live bee/butterfly
 	 * species for datagen) requires the built-ins to already be registered. Mirrors {@code
 	 * BeeSpeciesProvider#seedLiveSpeciesForDatagen}/{@code TreeSpeciesProvider}/{@code ButterflySpeciesProvider}.

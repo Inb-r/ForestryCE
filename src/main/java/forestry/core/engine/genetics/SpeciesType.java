@@ -34,7 +34,7 @@ public abstract class SpeciesType<S extends ISpecies<I>, I extends IIndividual> 
 	// swapped by setSpecies from the reload/sync path, read by gameplay/JEI/GUI on many threads.
 	private volatile ImmutableMap<Identifier, S> allSpecies = ImmutableMap.of();
 	// Empty until the mutation recipes are loaded by the reload handler. Never null. Volatile: rebuilt from the server
-	// game executor (AddReloadListenerEvent) and the client thread (RecipesUpdatedEvent), read by gameplay/JEI/GUI.
+	// game executor (AddServerReloadListenersEvent) and the client thread (RecipesUpdatedEvent), read by gameplay/JEI/GUI.
 	private volatile IMutationManager<S> mutations = new MutationManager<>(com.google.common.collect.ImmutableList.of());
 
 	public SpeciesType(Identifier id, IKaryotype karyotype, ISpeciesTypeBuilder builder) {

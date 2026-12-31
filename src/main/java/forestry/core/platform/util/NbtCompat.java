@@ -1,5 +1,6 @@
 package forestry.core.platform.util;
 
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
@@ -25,6 +26,14 @@ public final class NbtCompat {
 			return Optional.empty();
 		}
 		return ItemStack.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag).result();
+	}
+
+	public static Tag saveFluid(FluidStack stack, HolderLookup.Provider registries) {
+		return FluidStack.OPTIONAL_CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), stack).getOrThrow();
+	}
+
+	public static FluidStack parseFluid(HolderLookup.Provider registries, Tag tag) {
+		return FluidStack.OPTIONAL_CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag).result().orElse(FluidStack.EMPTY);
 	}
 
 	public static boolean hasUUID(CompoundTag tag, String key) {

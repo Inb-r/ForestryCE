@@ -24,7 +24,8 @@ public class ArmorApiaristHelper implements IArmorApiaristHelper {
 	public int wearsItems(LivingEntity entity, @Nullable IBeeEffect cause, boolean doProtect) {
 		int count = 0;
 
-		for (ItemStack armorItem : entity.getAllSlots()) {
+		for (net.minecraft.world.entity.EquipmentSlot slot : net.minecraft.world.entity.EquipmentSlot.values()) {
+			ItemStack armorItem = entity.getItemBySlot(slot);
 			if (isArmorApiarist(armorItem, entity, cause, doProtect)) {
 				count++;
 			}

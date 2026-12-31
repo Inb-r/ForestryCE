@@ -60,7 +60,7 @@ public class PotionBeeEffect extends ThrottledBeeEffect {
 		this.chance = chance;
 
 		Collection<MobEffectInstance> potionEffects = Collections.singleton(new MobEffectInstance(potion, 1, 0));
-		this.potionFXColor = PotionContents.getColor(potionEffects);
+		this.potionFXColor = new PotionContents(java.util.Optional.empty(), java.util.Optional.empty(), com.google.common.collect.Lists.newArrayList(potionEffects), java.util.Optional.empty()).getColor();
 	}
 
 	@Override

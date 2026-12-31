@@ -109,7 +109,7 @@ public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity
         this.heatTicks = compoundNBT.getIntOr("TransferTime", 0);
 
 		if (compoundNBT.contains("CurrentLiquid")) {
-			this.currentLiquid = FluidStack.parseOptional(registries, compoundNBT.getCompound("CurrentLiquid"));
+			this.currentLiquid = forestry.core.platform.util.NbtCompat.parseFluid(registries, compoundNBT.getCompoundOrEmpty("CurrentLiquid"));
             this.currentRecipe = getHygroRegulatorRecipe(RecipeUtils.getRecipeMap(), this.currentLiquid);
 		}
 	}
@@ -122,7 +122,7 @@ public class AlvearyHygroregulatorBlockEntity extends AbstractAlvearyBlockEntity
 
 		compoundNBT.putInt("TransferTime", this.heatTicks);
 		if (this.currentRecipe != null && !this.currentLiquid.isEmpty()) {
-			compoundNBT.put("CurrentLiquid", this.currentLiquid.save(registries));
+			compoundNBT.put("CurrentLiquid", forestry.core.platform.util.NbtCompat.saveFluid(this.currentLiquid, registries));
 		}
 	}
 

@@ -112,7 +112,6 @@ public abstract class MultiblockTileEntityBase<T extends IMultiblockLogic> exten
 		return updateTag;
 	}
 
-	@Override
 	@OnlyIn(Dist.CLIENT)
 	@Override
 	public final void onDataPacket(Connection net, ValueInput input) {
