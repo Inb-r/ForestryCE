@@ -1,5 +1,6 @@
 package forestry.core.features;
 
+import net.minecraft.world.item.Item;
 import forestry.api.modules.ForestryModuleIds;
 import forestry.core.content.resources.ItemBeesWax;
 import forestry.core.content.tools.ItemScoop;
@@ -70,10 +71,10 @@ public class CoreItems {
 	public static final FeatureItem<ItemForestry> BROKEN_SURVIVALISTS_AXE = REGISTRY.item(ItemForestry::new, "broken_survivalists_axe");
 	public static final FeatureItem<ItemForestry> BROKEN_SURVIVALISTS_SWORD = REGISTRY.item(ItemForestry::new, "broken_survivalists_sword");
 	public static final FeatureItem<ItemForestry> BROKEN_SURVIVALISTS_HOE = REGISTRY.item(ItemForestry::new, "broken_survivalists_hoe");
-	public static final FeatureItem<PickaxeItem> SURVIVALISTS_PICKAXE = REGISTRY.item(() -> new HasRemnants.Pickaxe(ToolTier.SURVIVALIST, 1, -2.8f, new Item.Properties(), BROKEN_SURVIVALISTS_PICKAXE::stack), "survivalists_pickaxe");
+	public static final FeatureItem<Item> SURVIVALISTS_PICKAXE = REGISTRY.item(() -> new HasRemnants.Pickaxe(ToolTier.SURVIVALIST, 1, -2.8f, new Item.Properties(), BROKEN_SURVIVALISTS_PICKAXE::stack), "survivalists_pickaxe");
 	public static final FeatureItem<ShovelItem> SURVIVALISTS_SHOVEL = REGISTRY.item(() -> new HasRemnants.Shovel(ToolTier.SURVIVALIST, 1.5f, -3.0f, new Item.Properties(), BROKEN_SURVIVALISTS_SHOVEL::stack), "survivalists_shovel");
 	public static final FeatureItem<AxeItem> SURVIVALISTS_AXE = REGISTRY.item(() -> new HasRemnants.Axe(ToolTier.SURVIVALIST, 5.5f, -3.2f, new Item.Properties(), BROKEN_SURVIVALISTS_AXE::stack), "survivalists_axe");
-	public static final FeatureItem<SwordItem> SURVIVALISTS_SWORD = REGISTRY.item(() -> new HasRemnants.Sword(ToolTier.SURVIVALIST, 3, -2.4f, new Item.Properties(), BROKEN_SURVIVALISTS_SWORD::stack), "survivalists_sword");
+	public static final FeatureItem<Item> SURVIVALISTS_SWORD = REGISTRY.item(() -> new HasRemnants.Sword(ToolTier.SURVIVALIST, 3, -2.4f, new Item.Properties(), BROKEN_SURVIVALISTS_SWORD::stack), "survivalists_sword");
 	public static final FeatureItem<HoeItem> SURVIVALISTS_HOE = REGISTRY.item(() -> new HasRemnants.Hoe(ToolTier.SURVIVALIST, -2, -1.0f, new Item.Properties(), BROKEN_SURVIVALISTS_HOE::stack), "survivalists_hoe");
 	public static final FeatureItem<ItemAssemblyKit> SHOVEL_KIT = REGISTRY.item(() -> new ItemAssemblyKit(SURVIVALISTS_SHOVEL::stack), "shovel_kit");
 	public static final FeatureItem<ItemAssemblyKit> PICKAXE_KIT = REGISTRY.item(() -> new ItemAssemblyKit(SURVIVALISTS_PICKAXE::stack), "pickaxe_kit");
@@ -127,7 +128,7 @@ public class CoreItems {
 
 	/* Misc */
 	// Deviation from 1.20.1: forestry.core.items.ItemProperties no longer exists, so this uses a plain Item.Properties.
-	public static final FeatureItem<Item> PHOSPHOR_TORCH_ITEM = REGISTRY.item(() -> new StandingAndWallBlockItem(CoreBlocks.PHOSPHOR_TORCH.block(), CoreBlocks.PHOSPHOR_WALL_TORCH.block(), new Item.Properties(), Direction.DOWN), "phosphor_torch");
+	public static final FeatureItem<Item> PHOSPHOR_TORCH_ITEM = REGISTRY.item(() -> new StandingAndWallBlockItem(CoreBlocks.PHOSPHOR_TORCH.block(), CoreBlocks.PHOSPHOR_WALL_TORCH.block(), Direction.DOWN, new Item.Properties()), "phosphor_torch");
 	public static final FeatureItemGroup<ItemCraftingMaterial, EnumCraftingMaterial> CRAFTING_MATERIALS = REGISTRY.itemGroup(ItemCraftingMaterial::new, EnumCraftingMaterial.values()).create();
 	public static final FeatureItemGroup<ItemForestryFood, FruitItemType> FRUITS = REGISTRY
 		.itemGroup(type -> new ItemForestryFood(type.heal, type.saturation, type.useTime), FruitItemType.values())

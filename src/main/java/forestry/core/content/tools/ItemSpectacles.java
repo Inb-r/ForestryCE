@@ -1,5 +1,10 @@
 package forestry.core.content.tools;
 
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -7,27 +12,20 @@ import java.util.ArrayList;
 import forestry.api.ForestryConstants;
 import forestry.api.core.ISpectacleVision;
 import forestry.core.platform.capabilities.SpectacleVision;
-import forestry.core.platform.config.Constants;
 import forestry.core.platform.util.ItemTooltipUtil;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.*;
 import java.util.List;
 
-public class ItemSpectacles extends ArmorItem {
-	public static final String TEXTURE_NATURALIST_ARMOR_PRIMARY = ForestryConstants.MOD_ID + ":" + Constants.TEXTURE_PATH_ITEM + "/naturalist_armor_1.png";
+public class ItemSpectacles extends Item {
 	public static final ISpectacleVision SPECTACLE_VISION = SpectacleVision.INSTANCE;
 
 	public ItemSpectacles() {
-		super(ArmorMaterials.LEATHER, Type.HELMET, (new Item.Properties()).durability(100));
-	}
-
-	@Override
-	public Identifier getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
-		return Identifier.parse(TEXTURE_NATURALIST_ARMOR_PRIMARY);
+		super(new Item.Properties().durability(100).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD)
+			.setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
+			.setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, ForestryConstants.forestry("spectacles")))
+			.build()));
 	}
 
 	@Override

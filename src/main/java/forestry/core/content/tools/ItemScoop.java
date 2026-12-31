@@ -30,9 +30,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
 
-public class ItemScoop extends TieredItem {
+public class ItemScoop extends Item {
 	public ItemScoop(int durability) {
-		super(Tiers.WOOD, new Item.Properties().durability(durability));
+		super(new Item.Properties().durability(durability).enchantable(15));
 	}
 
 	@Override
@@ -45,9 +45,8 @@ public class ItemScoop extends TieredItem {
 	}
 
 	@Override
-	public boolean hurtEnemy(ItemStack stack, LivingEntity entity, LivingEntity player) {
+	public void hurtEnemy(ItemStack stack, LivingEntity entity, LivingEntity player) {
 		stack.hurtAndBreak(2, player, EquipmentSlot.MAINHAND);
-		return true;
 	}
 
 	@Override

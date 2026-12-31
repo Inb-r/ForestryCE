@@ -1,39 +1,51 @@
 package forestry.apiculture.apiarist;
 
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.ArmorType;
 import forestry.api.ForestryConstants;
 import forestry.api.apiculture.IBeeProtection;
 import forestry.api.apiculture.genetics.IBeeEffect;
-import forestry.core.features.CoreItems;
-import forestry.core.content.resources.EnumCraftingMaterial;
-import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
 import java.util.Map;
 
-public class ApiaristSuitItem extends ArmorItem {
-	private static final Holder<ArmorMaterial> APIARIST_ARMOR_MATERIAL = Holder.direct(new ArmorMaterial(
+public class ApiaristSuitItem extends Item {
+	private static final ArmorMaterial APIARIST_ARMOR_MATERIAL = new ArmorMaterial(
+		0,
 		Map.of(
-			ArmorItem.Type.BOOTS, 1,
-			ArmorItem.Type.LEGGINGS, 2,
-			ArmorItem.Type.CHESTPLATE, 3,
-			ArmorItem.Type.HELMET, 1,
-			ArmorItem.Type.BODY, 3
+			ArmorType.BOOTS, 1,
+			ArmorType.LEGGINGS, 2,
+			ArmorType.CHESTPLATE, 3,
+			ArmorType.HELMET, 1,
+			ArmorType.BODY, 3
 		),
 		15,
 		SoundEvents.ARMOR_EQUIP_LEATHER,
-		() -> Ingredient.of(CoreItems.CRAFTING_MATERIALS.get(EnumCraftingMaterial.WOVEN_SILK).get()),
-		List.of(new ArmorMaterial.Layer(ForestryConstants.forestry("apiarist_armor"))),
 		0.0F,
-		0.0F
-	));
+		0.0F,
+		ItemTags.REPAIRS_LEATHER_ARMOR,
+		ResourceKey.create(EquipmentAssets.ROOT_ID, ForestryConstants.forestry("apiarist_armor"))
+	);
+
+	// no durability, so the suit never wears out
+	private static Item.Properties properties(ArmorType type) {
+		return new Item.Properties()
+			.attributes(APIARIST_ARMOR_MATERIAL.createAttributes(type))
+			.enchantable(APIARIST_ARMOR_MATERIAL.enchantmentValue())
+			.component(DataComponents.EQUIPPABLE, Equippable.builder(type.getSlot())
+				.setEquipSound(APIARIST_ARMOR_MATERIAL.equipSound())
+				.setAsset(APIARIST_ARMOR_MATERIAL.assetId())
+				.build());
+	}
 
 	public enum BeeProtection implements IBeeProtection {
 		INSTANCE;
@@ -44,7 +56,7 @@ public class ApiaristSuitItem extends ArmorItem {
 		}
 	}
 
-	public ApiaristSuitItem(ArmorItem.Type type) {
-		super(APIARIST_ARMOR_MATERIAL, type, new Item.Properties());
+	public ApiaristSuitItem(ArmorType type) {
+		super(properties(type));
 	}
 }
