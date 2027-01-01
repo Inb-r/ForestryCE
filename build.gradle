@@ -41,9 +41,37 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 	into 'build/generated/sources/modMetadata'
 }
 
+// Hand-written and generated translations share a file name, so merge them into one.
+var generateEnUsLang = tasks.register('generateEnUsLang') {
+	var manualFile = file('src/main/resources/assets/forestry/lang/en_us.json')
+	var generatedFile = file('src/generated/resources/assets/forestry/lang/en_us.json')
+	var mergedFile = file('build/generated/sources/mergedAssets/assets/forestry/lang/en_us.json')
+	inputs.files(manualFile, generatedFile)
+	outputs.file(mergedFile)
+	doLast {
+		var slurper = new groovy.json.JsonSlurper()
+		// hand-written entries win over generated ones
+		var merged = slurper.parse(generatedFile, 'UTF-8') + slurper.parse(manualFile, 'UTF-8')
+		mergedFile.parentFile.mkdirs()
+		mergedFile.setText(groovy.json.JsonOutput.toJson(merged), 'UTF-8')
+	}
+}
+
+tasks.named('processResources', ProcessResources) {
+	dependsOn(generateEnUsLang)
+	var mergedRoot = file('build/generated/sources/mergedAssets').absolutePath + File.separator
+	// keep only the merged copy of the language file
+	exclude { details ->
+		!details.directory && details.relativePath.pathString == 'assets/forestry/lang/en_us.json' &&
+				!details.file.absolutePath.startsWith(mergedRoot)
+	}
+	exclude 'assets/forestry/lang/check_translations.py', '**/*.bbmodel'
+}
+
 sourceSets.main {
 	resources {
 		srcDir 'src/generated/resources'
+		srcDir 'build/generated/sources/mergedAssets'
 		srcDir generateModMetadata
 	}
 	// Skip integrations and datagen until the core compiles
