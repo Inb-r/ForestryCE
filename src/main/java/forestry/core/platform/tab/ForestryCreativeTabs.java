@@ -49,7 +49,7 @@ public class ForestryCreativeTabs {
 
 	public static final FeatureCreativeTab FORESTRY = REGISTRY.creativeTab(ForestryConstants.MOD_ID, tab -> {
 		tab.icon(CoreItems.PORTABLE_ANALYZER::stack);
-		tab.displayItems(ForestryCreativeTabs::addForestryItems);
+		tab.displayItems(CreativeTabUtil.unique(ForestryCreativeTabs::addForestryItems));
 		tab.withTabsBefore(CreativeModeTabs.SPAWN_EGGS);
 		tab.withTabsAfter(
 			ForestryCreativeTabs.BUILDING.getKey(),
@@ -62,7 +62,7 @@ public class ForestryCreativeTabs {
 	});
 	public static final FeatureCreativeTab BUILDING = REGISTRY.creativeTab("building_blocks", tab -> {
 		tab.icon(() -> CoreBlocks.METAL_PLATING.get(MetalPlatingBlockType.BLUE).stack());
-		tab.displayItems(ForestryCreativeTabs::addBuildingItems);
+		tab.displayItems(CreativeTabUtil.unique(ForestryCreativeTabs::addBuildingItems));
 		tab.withTabsBefore(
 			ForestryCreativeTabs.FORESTRY.getKey());
 		tab.withTabsAfter(
@@ -75,7 +75,7 @@ public class ForestryCreativeTabs {
 	});
 	public static final FeatureCreativeTab STORAGE = REGISTRY.creativeTab("storage", tab -> {
 		tab.icon(BackpackItems.MINER_BACKPACK::stack);
-		tab.displayItems(ForestryCreativeTabs::addStorageItems);
+		tab.displayItems(CreativeTabUtil.unique(ForestryCreativeTabs::addStorageItems));
 		tab.withTabsBefore(
 			ForestryCreativeTabs.FORESTRY.getKey(),
 			ForestryCreativeTabs.BUILDING.getKey(),

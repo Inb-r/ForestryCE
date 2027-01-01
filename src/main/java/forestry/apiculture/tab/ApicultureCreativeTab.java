@@ -1,5 +1,6 @@
 package forestry.apiculture.tab;
 
+import forestry.core.platform.tab.CreativeTabUtil;
 import forestry.api.core.genetics.ForestrySpeciesTypes;
 import forestry.api.modules.ForestryModuleIds;
 import forestry.core.platform.block.NaturalistChestBlockType;
@@ -37,7 +38,7 @@ public class ApicultureCreativeTab {
 
 	public static final FeatureCreativeTab APICULTURE = REGISTRY.creativeTab("apiculture", tab -> {
 		tab.icon(() -> SpeciesUtil.BEE_TYPE.get().createStack(ForestryBeeSpecies.FOREST, BeeLifeStage.QUEEN));
-		tab.displayItems(ApicultureCreativeTab::addApicultureItems);
+		tab.displayItems(CreativeTabUtil.unique(ApicultureCreativeTab::addApicultureItems));
 		tab.withTabsBefore(
 			ForestryCreativeTabs.FORESTRY.getKey(),
 			ForestryCreativeTabs.BUILDING.getKey(),
@@ -114,8 +115,8 @@ public class ApicultureCreativeTab {
 	 */
 	public static void addToForestryTab(BuildCreativeModeTabContentsEvent event) {
 		if (event.getTabKey() == tabKey("forestry")) {
-			event.accept(ApicultureItems.SMOKER);
-			event.accept(ApicultureItems.AMBER_DRONE);
+			CreativeTabUtil.addOnce(event, ApicultureItems.SMOKER);
+			CreativeTabUtil.addOnce(event, ApicultureItems.AMBER_DRONE);
 		}
 	}
 }

@@ -1,5 +1,6 @@
 package forestry.arboriculture.tab;
 
+import forestry.core.platform.tab.CreativeTabUtil;
 import forestry.api.core.genetics.ForestrySpeciesTypes;
 import forestry.api.modules.ForestryModuleIds;
 import forestry.core.platform.block.NaturalistChestBlockType;
@@ -36,7 +37,7 @@ public class ArboricultureCreativeTab {
 
 	public static final FeatureCreativeTab ARBORICULTURE = REGISTRY.creativeTab("arboriculture", tab -> {
 		tab.icon(() -> SpeciesUtil.TREE_TYPE.get().createStack(ForestryTreeSpecies.OAK, TreeLifeStage.SAPLING));
-		tab.displayItems(ArboricultureCreativeTab::addArboricultureItems);
+		tab.displayItems(CreativeTabUtil.unique(ArboricultureCreativeTab::addArboricultureItems));
 		tab.withTabsBefore(
 			ForestryCreativeTabs.FORESTRY.getKey(),
 			ForestryCreativeTabs.BUILDING.getKey(),
@@ -122,13 +123,13 @@ public class ArboricultureCreativeTab {
 	 */
 	public static void addToForestryTab(BuildCreativeModeTabContentsEvent event) {
 		if (event.getTabKey() == tabKey("forestry")) {
-			event.accept(ArboricultureItems.GRAFTER);
-			event.accept(ArboricultureItems.PROVEN_GRAFTER);
-			event.accept(ArboricultureItems.AMBER_SAPLING_FOSSIL);
-			event.accept(CharcoalBlocks.CHARCOAL);
+			CreativeTabUtil.addOnce(event, ArboricultureItems.GRAFTER);
+			CreativeTabUtil.addOnce(event, ArboricultureItems.PROVEN_GRAFTER);
+			CreativeTabUtil.addOnce(event, ArboricultureItems.AMBER_SAPLING_FOSSIL);
+			CreativeTabUtil.addOnce(event, CharcoalBlocks.CHARCOAL);
 			// Deviation from 1.20.1: that tree listed the ash block in its building blocks tab,
 			// which this tree does not have, so it appends to the base Forestry tab instead
-			event.accept(CharcoalBlocks.ASH);
+			CreativeTabUtil.addOnce(event, CharcoalBlocks.ASH);
 		}
 	}
 }
