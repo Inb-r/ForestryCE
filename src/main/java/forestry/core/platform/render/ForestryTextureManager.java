@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 
 public class ForestryTextureManager implements ITextureManager {
-	private final ForestrySpriteUploader uploader = new ForestrySpriteUploader(Minecraft.getInstance().getTextureManager());
+	private final ForestrySpriteUploader uploader = new ForestrySpriteUploader();
 
 	public ForestrySpriteUploader getSpriteUploader() {
 		return this.uploader;

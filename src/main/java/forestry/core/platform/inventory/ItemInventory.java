@@ -86,7 +86,7 @@ public abstract class ItemInventory implements Container, IFilterSlotDelegate {
 		ItemContainerContents container = itemStack.get(DataComponents.CONTAINER);
 		if (container != null) {
 			int occupied = 0;
-			for (ItemStack ignored : container.nonEmptyItemsCopy()) {
+			for (ItemStack ignored : container.nonEmptyItemCopyStream().toList()) {
 				occupied++;
 			}
 			return occupied;

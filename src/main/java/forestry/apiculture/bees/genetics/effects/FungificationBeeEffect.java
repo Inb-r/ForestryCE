@@ -102,7 +102,7 @@ public class FungificationBeeEffect extends ThrottledBeeEffect {
 	}
 
 	private static boolean convertCowToMooshroom(Cow cow) {
-		if (cow instanceof MushroomCow) {
+		if ((Object) cow instanceof MushroomCow) {
 			return false;
 		}
 		Level world = cow.level();

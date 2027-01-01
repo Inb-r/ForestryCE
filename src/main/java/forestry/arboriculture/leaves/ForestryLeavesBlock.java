@@ -1,5 +1,7 @@
 package forestry.arboriculture.leaves;
 
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
+
 import net.minecraft.world.InteractionResult;
 import com.mojang.authlib.GameProfile;
 import forestry.api.ForestryTags;

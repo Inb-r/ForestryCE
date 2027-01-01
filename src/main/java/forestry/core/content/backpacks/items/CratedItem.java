@@ -5,7 +5,6 @@ import forestry.core.platform.item.ItemForestry;
 import forestry.core.platform.item.ITintedItem;
 import forestry.core.platform.util.ItemStackUtil;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.item.ItemColors;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -59,13 +58,7 @@ public class CratedItem extends ItemForestry implements ITintedItem {
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public int getColorFromItemStack(ItemStack stack, int renderPass) {
-		ItemColors colors = Minecraft.getInstance().getItemColors();
-		ItemStack contained = this.contained.get();
-
-		if (contained.isEmpty() || renderPass == 0) {
-			return -1;
-		}
-
-		return colors.getColor(contained, renderPass - 1);
+		// TODO port: crate tints are part of the parked item models
+		return -1;
 	}
 }

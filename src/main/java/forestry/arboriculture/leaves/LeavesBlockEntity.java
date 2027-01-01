@@ -240,7 +240,7 @@ public class LeavesBlockEntity extends TileTreeContainer implements IFruitBearer
 
 	@OnlyIn(Dist.CLIENT)
 	public int getFoliageColour() {
-		final int baseColor = IForestryClientApi.INSTANCE.getTreeManager().getTint(this.species).get(this.level, this.worldPosition);
+		final int baseColor = IForestryClientApi.INSTANCE.getTreeManager().getTint(this.species).get((net.minecraft.client.renderer.block.BlockAndTintGetter) this.level, this.worldPosition);
 
 		ITree tree = getTree();
 		if (isDestroyed(tree, this.damage)) {

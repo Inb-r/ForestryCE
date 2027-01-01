@@ -66,7 +66,9 @@ public class TankManager implements ITankManager, ITankUpdateHandler, IStreamabl
 			if (!tank.getFluid().isEmpty()) {
 				CompoundTag tag = new CompoundTag();
 				tag.putByte("tank", slot);
-				tank.writeToNBT(registries, tag);
+				if (!tank.getFluid().isEmpty()) {
+					tag.put("Fluid", forestry.core.platform.util.NbtCompat.saveFluid(tank.getFluid(), registries));
+				}
 				tagList.add(tag);
 			}
 		}
@@ -81,7 +83,7 @@ public class TankManager implements ITankManager, ITankUpdateHandler, IStreamabl
 			int slot = compound.getByteOr("tank", (byte) 0);
 			if (slot >= 0 && slot < this.tanks.size()) {
 				StandardTank tank = this.tanks.get(slot);
-				tank.readFromNBT(registries, compound);
+				tank.setFluid(forestry.core.platform.util.NbtCompat.parseFluid(registries, compound.getCompoundOrEmpty("Fluid")));
 				updateTankLevels(tank);
 			}
 		}

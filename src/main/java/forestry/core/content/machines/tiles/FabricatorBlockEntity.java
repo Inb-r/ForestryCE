@@ -180,7 +180,7 @@ public class FabricatorBlockEntity extends PoweredBlockEntity implements ISlotPi
 			return ItemStack.EMPTY;
 		}
 
-		return myRecipe.recipe().getResultItem(this.level.registryAccess()).copy();
+		return myRecipe.recipe().assemble(net.minecraft.world.item.crafting.CraftingInput.EMPTY);
 	}
 
 	/* ISlotPickupWatcher */

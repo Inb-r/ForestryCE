@@ -84,7 +84,7 @@ public class FilteredTank extends StandardTank {
 
 		if (net.minecraft.client.Minecraft.getInstance().hasShiftDown() || filters.size() < 5) {
 			for (Identifier filterName : filters) {
-				Fluid fluidFilter = BuiltInRegistries.FLUID.get(filterName);
+				Fluid fluidFilter = BuiltInRegistries.FLUID.getValue(filterName);
 				if (fluidFilter == Fluids.EMPTY) {
 					continue;
 				}

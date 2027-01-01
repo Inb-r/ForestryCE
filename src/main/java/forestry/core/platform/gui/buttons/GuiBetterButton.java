@@ -22,16 +22,11 @@ public class GuiBetterButton extends Button {
 	}
 
 	@Override
-	public void renderWidget(GuiGraphicsExtractor graphics, int mX, int mY, float partialTick) {
+	protected void extractContents(GuiGraphicsExtractor graphics, int mX, int mY, float partialTick) {
 		int xOffset = this.texture.getX();
 		int yOffset = this.texture.getY();
 		int h = this.height;
 		int w = this.width;
-
-		// VANILLA COPY EXCEPT FOR TEXTURE AND COORDINATES
-		Minecraft minecraft = Minecraft.getInstance();
 		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getX(), getY(), xOffset, yOffset + RenderUtil.getYImage(this) * h, w, h, 256, 256);
-		int i = getFGColor();
-		this.renderString(graphics, minecraft.font, i | Mth.ceil(this.alpha * 255.0F) << 24);
 	}
 }

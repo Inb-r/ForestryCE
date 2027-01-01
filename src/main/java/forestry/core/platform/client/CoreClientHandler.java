@@ -1,6 +1,10 @@
 package forestry.core.platform.client;
 
 
+import forestry.core.platform.render.ForestrySpriteUploader;
+import forestry.api.client.ForestrySprites;
+import net.minecraft.client.resources.model.sprite.AtlasManager;
+import net.neoforged.neoforge.client.event.RegisterTextureAtlasesEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
@@ -36,6 +40,8 @@ public class CoreClientHandler implements IClientModuleHandler {
 		modBus.addListener(CoreClientHandler::onClientSetup);
 		NeoForge.EVENT_BUS.addListener((RecipesReceivedEvent event) -> ClientsideCode.setRecipeMap(event.getRecipeMap()));
 		modBus.addListener(CoreClientHandler::registerReloadListeners);
+		modBus.addListener((RegisterTextureAtlasesEvent event) -> event.register(
+			new AtlasManager.AtlasConfig(ForestrySprites.TEXTURE_ATLAS, ForestrySpriteUploader.ATLAS_PATH, false)));
 		ModuleUtil.getModBus(ForestryConstants.MOD_ID).addListener(EventPriority.HIGHEST, ((ForestryClientApiImpl) IForestryClientApi.INSTANCE)::initializeTextureManager);
 	}
 
@@ -60,7 +66,6 @@ public class CoreClientHandler implements IClientModuleHandler {
 	}
 
 	private static void registerReloadListeners(AddClientReloadListenersEvent event) {
-		event.addListener(ForestryConstants.forestry("sprites"), ((ForestryTextureManager) IForestryClientApi.INSTANCE.getTextureManager()).getSpriteUploader());
 		event.addListener(ForestryConstants.forestry("colour_properties"), ColourProperties.INSTANCE);
 	}
 }

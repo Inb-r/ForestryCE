@@ -97,7 +97,6 @@ public class ForestryCreativeTabs {
 	private static void addForestryItems(CreativeModeTab.ItemDisplayParameters params, CreativeModeTab.Output items) {
 		// Genetics tools
 		addGeneticBasics(items);
-		items.accept(CoreItems.FORESTERS_MANUAL);
 		items.accept(CoreItems.SCOOP);
 		items.accept(CoreItems.PROVEN_SCOOP);
 		items.accept(CoreItems.SPECTACLES);

@@ -141,7 +141,7 @@ public class ModuleCore extends BlankForestryModule {
 
 	private static void registerCapabilities(RegisterCapabilitiesEvent event) {
 		event.registerItem(ForestryCapabilities.SPECTACLE_VISION, (stack, context) -> ItemSpectacles.SPECTACLE_VISION, CoreItems.SPECTACLES.item());
-		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> ((ItemPipette) stack.getItem()).createFluidHandler(stack), CoreItems.PIPETTE.item());
+		// TODO port: fluid capability for items (needs the ItemAccess based transfer API)
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CoreTiles.ANALYZER.tileType(), (tile, side) -> tile.getItemHandler(side));
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CoreTiles.ESCRITOIRE.tileType(), (tile, side) -> tile.getItemHandler(side));
 		event.registerBlockEntity(Capabilities.Item.BLOCK, CoreTiles.APIARIST_CHEST.tileType(), (tile, side) -> tile.getItemHandler(side));
@@ -178,12 +178,12 @@ public class ModuleCore extends BlankForestryModule {
 
 	private static void onTagsUpdated(TagsUpdatedEvent event) {
 		if (event.shouldUpdateStaticData()) {
-			event.getRegistryAccess().registry(Registries.BIOME).ifPresent(registry -> ((ForestryClimateManager) IForestryApi.INSTANCE.getClimateManager()).onBiomesReloaded(registry));
+			event.getLookupProvider().lookup(Registries.BIOME).ifPresent(registry -> ((ForestryClimateManager) IForestryApi.INSTANCE.getClimateManager()).onBiomesReloaded((net.minecraft.core.Registry<net.minecraft.world.level.biome.Biome>) registry));
 		}
 	}
 
 	private static void onAddReloadListeners(AddServerReloadListenersEvent event) {
-		event.addListener(ForestryConstants.forestry("genetics"), (prepBarrier, resourceManager, prepProfiler, reloadProfiler, backgroundExecutor, gameExecutor) -> {
+		event.addListener(ForestryConstants.forestry("recipe_caches"), (sharedState, backgroundExecutor, prepBarrier, gameExecutor) -> {
 			return prepBarrier.wait(Unit.INSTANCE).thenRunAsync(() -> {
 				RecipeManagers.invalidateCaches();
 				NetworkUtil.sendToAllPlayers(new RecipeCachePacket());
@@ -193,11 +193,11 @@ public class ModuleCore extends BlankForestryModule {
 		// Load datapack taxa from the "taxon" folder and merge them onto the code-registered taxonomy. Registered
 		// before any module's species loader: a species' genus is resolved to a taxon as it is projected, so taxa
 		// must exist first.
-		event.addListener(TaxonManager.INSTANCE);
+		event.addListener(ForestryConstants.forestry("taxa"), TaxonManager.INSTANCE);
 		// Flower types are shared by bees and butterflies, so base loads them. They must be in place
 		// before any pollinating species is projected, which is why this sits with the taxa rather
 		// than in apiculture's listener
-		event.addListener(FlowerTypeManager.INSTANCE);
+		event.addListener(ForestryConstants.forestry("flower_types"), FlowerTypeManager.INSTANCE);
 
 		// Modules load in dependency order (see ForestryModuleManager), which is also the order their data
 		// depends on: core's taxa, then apiculture's flower types/effects/species, then arboriculture's
@@ -214,7 +214,7 @@ public class ModuleCore extends BlankForestryModule {
 		// after vanilla ones (and the reload barrier applies listeners in order), so by the apply phase the vanilla
 		// RecipeMap is fully populated. Run on the game executor since this mutates shared species-type state.
 		RecipeMap recipeManager = event.getServerResources().getRecipeManager().recipeMap();
-		event.addListener(ForestryConstants.forestry("genetics"), (prepBarrier, resourceManager, prepProfiler, reloadProfiler, backgroundExecutor, gameExecutor) -> {
+		event.addListener(ForestryConstants.forestry("mutations"), (sharedState, backgroundExecutor, prepBarrier, gameExecutor) -> {
 			return prepBarrier.wait(Unit.INSTANCE).thenRunAsync(() -> GeneticsReloadHandler.rebuildMutations(recipeManager), gameExecutor);
 		});
 	}

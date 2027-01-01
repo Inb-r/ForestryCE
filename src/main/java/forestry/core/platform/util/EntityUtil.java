@@ -25,7 +25,7 @@ public abstract class EntityUtil {
 		living.snapTo(x, y, z, Mth.wrapDegrees(world.getRandom().nextFloat() * 360.0f), 0.0f);
 		living.yHeadRot = living.getYRot();
 		living.yBodyRot = living.getYRot();
-		DifficultyInstance diff = world.getCurrentDifficultyAt(BlockPos.containing(x, y, z));
+		DifficultyInstance diff = ((net.minecraft.world.level.ServerLevelAccessor) world).getCurrentDifficultyAt(BlockPos.containing(x, y, z));
 		//TODO - check SpawnReason
 		living.finalizeSpawn((ServerLevel) world, diff, EntitySpawnReason.MOB_SUMMONED, null);
 		world.addFreshEntity(living);

@@ -26,7 +26,8 @@ public class CoreItems {
 	private static final IFeatureRegistry REGISTRY = ModFeatureRegistry.get(ForestryModuleIds.CORE);
 
 	/* Forester's Manual */
-	public static final FeatureItem<ForestersManualItem> FORESTERS_MANUAL = REGISTRY.item(ForestersManualItem::new, "foresters_manual");
+	// TODO port: needs Patchouli
+	// public static final FeatureItem<ForestersManualItem> FORESTERS_MANUAL = REGISTRY.item(ForestersManualItem::new, "foresters_manual");
 
 	/* Fertilizer */
 	public static final FeatureItem<ItemFertilizer> COMPOST = REGISTRY.item(ItemFertilizer::new, "compost");

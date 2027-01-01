@@ -1,5 +1,9 @@
 package forestry.apiculture.apiarist;
 
+import javax.annotation.Nullable;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.server.level.ServerLevel;
 import forestry.api.apiculture.hives.IHiveTile;
 import forestry.core.platform.item.ItemForestry;
 import forestry.core.platform.render.ParticleRender;
@@ -22,9 +26,11 @@ public class SmokerItem extends ItemForestry {
 	}
 
 	@Override
-	public void inventoryTick(ItemStack stack, Level level, Entity entity, int itemSlot, boolean isSelected) {
-		if (level.isClientSide() && isSelected && level.getRandom().nextInt(40) == 0) {
-			addSmoke(level, entity, 1);
+	public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable EquipmentSlot slot) {
+		// this hook only runs on the server now, so send the idle smoke to the players
+		if (slot == EquipmentSlot.MAINHAND && level.getRandom().nextInt(40) == 0) {
+			Vec3 pos = entity.getEyePosition().add(entity.getLookAngle());
+			level.sendParticles(ParticleTypes.SMOKE, pos.x, pos.y, pos.z, 2, 0.1, 0.1, 0.1, 0.0);
 		}
 	}
 

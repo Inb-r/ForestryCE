@@ -1,5 +1,7 @@
 package forestry.core.platform.util;
 
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraft.client.Minecraft;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import forestry.core.platform.fluids.ForestryFluids;
@@ -7,7 +9,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidType;
 
 import java.awt.*;
@@ -27,7 +28,8 @@ public class RenderUtil {
 
 	public static int getFluidColor(Fluid fluid) {
 		FluidType attributes = fluid.getFluidType();
-		int color = IClientFluidTypeExtensions.of(attributes).getTintColor();
+		var tint = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluid.defaultFluidState()).fluidTintSource();
+		int color = tint == null ? -1 : tint.colorAsStack(new FluidStack(fluid, 1));
 		ForestryFluids definition = ForestryFluids.getFluidDefinition(fluid);
 		if (color < 0) {
 			color = 0x0000ff;

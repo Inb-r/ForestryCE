@@ -40,8 +40,8 @@ import java.util.List;
 public class GrafterLootModifier extends LootModifier {
 	public static final MapCodec<GrafterLootModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> codecStart(inst).apply(inst, GrafterLootModifier::new));
 
-	public GrafterLootModifier(LootItemCondition[] conditionsIn) {
-		super(conditionsIn);
+	public GrafterLootModifier(LootItemCondition[] conditionsIn, int priority) {
+		super(conditionsIn, priority);
 	}
 
 	@Override

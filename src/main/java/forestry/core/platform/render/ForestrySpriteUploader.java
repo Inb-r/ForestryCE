@@ -1,10 +1,9 @@
 package forestry.core.platform.render;
 
+import net.minecraft.client.Minecraft;
 import forestry.api.ForestryConstants;
 import forestry.api.client.ForestrySprites;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.client.resources.TextureAtlasHolder;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -12,16 +11,10 @@ import net.minecraft.resources.Identifier;
  *
  * @see ForestryTextureManager
  */
-public class ForestrySpriteUploader extends TextureAtlasHolder {
+public class ForestrySpriteUploader {
 	public static final Identifier ATLAS_PATH = ForestryConstants.forestry("gui");
 
-	public ForestrySpriteUploader(TextureManager manager) {
-		super(manager, ForestrySprites.TEXTURE_ATLAS, ATLAS_PATH);
-	}
-
-	// Public override
-	@Override
 	public TextureAtlasSprite getSprite(Identifier location) {
-		return super.getSprite(location);
+		return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(ATLAS_PATH).getSprite(location);
 	}
 }

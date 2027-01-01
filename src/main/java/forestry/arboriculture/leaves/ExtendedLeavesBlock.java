@@ -1,5 +1,7 @@
 package forestry.arboriculture.leaves;
 
+import net.minecraft.world.level.Level;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.LevelReader;
 import forestry.arboriculture.worldgen.AbstractArboricultureFeature;
@@ -24,9 +26,18 @@ public class ExtendedLeavesBlock extends LeavesBlock {
 	public static final BooleanProperty SUPPORTED = BooleanProperty.create("supported");
 
 	public ExtendedLeavesBlock(Properties properties) {
-		super(properties);
+		super(0.0F, properties);
 
 		registerDefaultState(defaultBlockState().setValue(SUPPORTED, false));
+	}
+
+	@Override
+	public MapCodec<ExtendedLeavesBlock> codec() {
+		return simpleCodec(ExtendedLeavesBlock::new);
+	}
+
+	@Override
+	protected void spawnFallingLeavesParticle(Level level, BlockPos pos, RandomSource random) {
 	}
 
 	@Override
@@ -36,7 +47,7 @@ public class ExtendedLeavesBlock extends LeavesBlock {
 	}
 
 	@Override
-	public boolean isRandomlyTicking(BlockState state) {
+	protected boolean isRandomlyTicking(BlockState state) {
 		return super.isRandomlyTicking(state) && !state.getValue(SUPPORTED);
 	}
 
@@ -83,7 +94,7 @@ public class ExtendedLeavesBlock extends LeavesBlock {
 		}
 	}
 
-	private static boolean hasSupport(BlockState state, LevelAccessor level, BlockPos pos) {
+	private static boolean hasSupport(BlockState state, LevelReader level, BlockPos pos) {
 		if (state.getValue(DISTANCE) <= 6) {
 			return true;
 		}
@@ -91,7 +102,7 @@ public class ExtendedLeavesBlock extends LeavesBlock {
 		return AbstractArboricultureFeature.SKIP_EXTENDED_CHECKS.get() || hasExtendedSupport(level, pos);
 	}
 
-	private static boolean hasExtendedSupport(LevelAccessor level, BlockPos pos) {
+	private static boolean hasExtendedSupport(LevelReader level, BlockPos pos) {
 		byte[] surroundings = ExtendedLeavesBlock.SURROUNDINGS.get();
 
 		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();

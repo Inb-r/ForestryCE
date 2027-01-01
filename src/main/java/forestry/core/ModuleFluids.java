@@ -18,7 +18,7 @@ public class ModuleFluids extends BlankForestryModule {
 	}
 
 	private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> ((FluidContainerItem) stack.getItem()).createFluidHandler(stack), FluidsItems.CONTAINERS.itemArray());
+		// TODO port: fluid capability for items (needs the ItemAccess based transfer API)
 	}
 
 	@Override

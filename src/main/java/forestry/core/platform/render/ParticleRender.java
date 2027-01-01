@@ -92,7 +92,9 @@ public class ParticleRender {
 		//TODO particle data
 		Particle particle = effectRenderer.createParticle(DustParticleOptions.REDSTONE, x, y, z, 0, 0, 0);
 		if (particle != null) {
-			particle.setColor(red, green, blue);
+			if (particle instanceof net.minecraft.client.particle.SingleQuadParticle quad) {
+				quad.setColor(red, green, blue);
+			}
 			effectRenderer.add(particle);
 		}
 	}

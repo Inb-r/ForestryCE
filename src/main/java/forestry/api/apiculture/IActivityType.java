@@ -69,6 +69,6 @@ public interface IActivityType {
 			return NIGHT_TIME;
 		}
 		// Level.getDayTime is the overworld time in every dimension, so it ignores a fixed time
-		return dimension.fixedTime().orElseGet(() -> level.getLevelData().getDayTime());
+		return ((net.minecraft.world.level.Level) level).getDefaultClockTime();
 	}
 }

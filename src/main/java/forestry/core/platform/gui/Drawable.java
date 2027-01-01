@@ -44,7 +44,7 @@ public class Drawable {
 		// Enable correct lighting.
 		// RenderSystem.enableAlphaTest();
 
-		graphics.blit(this.textureLocation, xOffset, yOffset, width, height, this.u, this.v, this.uWidth, this.vHeight, this.textureWidth, this.textureHeight);
+		graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, this.textureLocation, xOffset, yOffset, width, height, this.u, this.v, this.uWidth, this.vHeight, this.textureWidth, this.textureHeight);
 		// RenderSystem.disableAlphaTest();
 	}
 }

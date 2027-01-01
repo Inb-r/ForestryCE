@@ -27,6 +27,7 @@ import java.util.function.Consumer;
 public class ConditionLootModifier extends LootModifier {
 	public static final MapCodec<ConditionLootModifier> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 		LOOT_CONDITIONS_CODEC.fieldOf("conditions").forGetter(lm -> lm.conditions),
+		Codec.INT.optionalFieldOf("priority", DEFAULT_PRIORITY).forGetter(lm -> lm.priority),
 		Identifier.CODEC.fieldOf("table").forGetter(lm -> lm.tableLocation),
 		Codec.list(Codec.STRING).fieldOf("extensions").forGetter(o -> o.extensions)
 	).apply(instance, ConditionLootModifier::new));
@@ -44,9 +45,7 @@ public class ConditionLootModifier extends LootModifier {
 	private boolean operates = false;
 
 	public ConditionLootModifier(Identifier location, List<String> extensions) {
-		super(new LootItemCondition[]{
-			LootTableIdCondition.builder(location).build()
-		});
+		super(new LootItemCondition[]{LootTableIdCondition.builder(location).build()}, DEFAULT_PRIORITY);
 		this.tableLocation = location;
 		this.extensions = extensions;
 	}
@@ -57,8 +56,8 @@ public class ConditionLootModifier extends LootModifier {
 		return newArray;
 	}
 
-	private ConditionLootModifier(LootItemCondition[] conditions, Identifier location, List<String> extensions) {
-		super(merge(conditions, LootTableIdCondition.builder(location).build()));
+	private ConditionLootModifier(LootItemCondition[] conditions, int priority, Identifier location, List<String> extensions) {
+		super(merge(conditions, LootTableIdCondition.builder(location).build()), priority);
 		this.tableLocation = location;
 		this.extensions = extensions;
 	}

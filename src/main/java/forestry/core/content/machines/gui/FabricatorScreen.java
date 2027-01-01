@@ -39,8 +39,8 @@ public class FabricatorScreen extends TitledForestryScreen<FabricatorMenu> {
 	}
 
 	@Override
-	public void render(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-		super.render(guiGraphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
 
 		boolean mouseOverHeatingBar = (
 			mouseX >= this.leftPos + 55
@@ -59,7 +59,7 @@ public class FabricatorScreen extends TitledForestryScreen<FabricatorMenu> {
 				messages = List.of(Component.translatable("for.gui.fabricator.heat", this.tile.getHeat(), FabricatorBlockEntity.MAX_HEAT));
 			}
 
-			guiGraphics.renderTooltip(this.font, messages, Optional.empty(), mouseX, mouseY);
+			guiGraphics.setTooltipForNextFrame(this.font, messages, Optional.empty(), mouseX, mouseY);
 		}
 	}
 

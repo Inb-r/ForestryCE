@@ -60,9 +60,8 @@ public class LogPileBlock extends Block {
 
 	@Override
 	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block blockIn, @Nullable Orientation orientation, boolean p_220069_6_) {
-		BlockState fromState = level.getBlockState(fromPos);
-
-		if (fromState.is(Blocks.FIRE)) {
+		// the changed neighbour is no longer passed in, so check all sides
+		if (java.util.Arrays.stream(net.minecraft.core.Direction.values()).anyMatch(side -> level.getBlockState(pos.relative(side)).is(Blocks.FIRE))) {
 			if (!state.getValue(IS_ACTIVE)) {
 				activatePile(state, level, pos, true);
 			}

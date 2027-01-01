@@ -65,11 +65,6 @@ public abstract class AbstractLeavesBlock extends ExtendedLeavesBlock implements
 	protected abstract ITree getTree(BlockGetter world, BlockPos pos);
 
 	@Override
-	public String getDescriptionId() {
-		return "block.forestry.leaves";// Use the same for all leaves, so the default leaves don't have an other name than the pollinated ones
-	}
-
-	@Override
 	protected ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData) {
 		ITree tree = getTree(world, pos);
 		if (tree == null) {

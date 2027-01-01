@@ -136,10 +136,10 @@ public class RainmakerBlockEntity extends MillBlockEntity {
 			this.yParticle = pos.getY() + 2;
 
 			if (this.reverse) {
-				level.getLevelData().setRaining(false);
+				((ServerLevel) level).getWeatherData().setRaining(false);
 			} else {
-				level.getLevelData().setRaining(true);
-				((ServerLevelData) level.getLevelData()).setRainTime(this.duration);
+				((ServerLevel) level).getWeatherData().setRaining(true);
+				((ServerLevel) level).getWeatherData().setRainTime(this.duration);
 			}
             this.charge = 0;
             this.duration = 0;
