@@ -48,6 +48,10 @@ sourceSets.main {
 	}
 	// Skip integrations and datagen until the core compiles
 	java.exclude 'forestry/core/data/**'
+	// TODO port: custom models and renderers are parked until the mod runs
+	java.exclude '**/models/**', '**/*Renderer.java', '**/FilledCrateModel.java', '**/ForestryBewlr.java'
+	// optional integrations, until their mods have 26.1 releases we build against
+	java.exclude '**/compat/curios/**', '**/compat/kubejs/**', '**/compat/jei/**', '**/recipes/jei/**', '**/ModuleCurios.java', '**/MutationDisplay.java'
 	var optional = ~/(?m)^import (static )?(mezz\.jei|vazkii|dev\.latvian|top\.theillusivec4|net\.createmod|thedarkcolour)\./
 	java.exclude { !it.directory && optional.matcher(it.file.text).find() }
 }
