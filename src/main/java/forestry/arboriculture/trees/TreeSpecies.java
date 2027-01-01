@@ -1,5 +1,6 @@
 package forestry.arboriculture.trees;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import forestry.api.arboriculture.ITreeGenerator;
 import forestry.api.arboriculture.ITreeSpecies;
 import forestry.api.arboriculture.genetics.IFruit;
@@ -46,7 +47,8 @@ public class TreeSpecies extends Species<ITreeSpeciesType, ITree> implements ITr
 	private final ITreeGenerator generator;
 	private final List<BlockState> vanillaLeafStates;
 	private final List<Item> vanillaSaplingItems;
-	private final ItemStack decorativeLeaves;
+	@javax.annotation.Nullable
+	private final ItemStackTemplate decorativeLeaves;
 	private final float rarity;
 
 	public TreeSpecies(Identifier id, ITreeSpeciesType speciesType, IGenome defaultGenome, ITreeSpeciesBuilder builder) {
@@ -69,7 +71,7 @@ public class TreeSpecies extends Species<ITreeSpeciesType, ITree> implements ITr
 
 	@Override
 	public ItemStack getDecorativeLeaves() {
-		return this.decorativeLeaves;
+		return this.decorativeLeaves == null ? ItemStack.EMPTY : this.decorativeLeaves.create();
 	}
 
 	@Override

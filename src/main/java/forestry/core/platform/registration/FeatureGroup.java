@@ -1,5 +1,6 @@
 package forestry.core.platform.registration;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import com.google.common.collect.ImmutableMap;
 import forestry.api.core.IFeatureSubtype;
 import forestry.api.core.IItemProvider;
@@ -55,6 +56,19 @@ public abstract class FeatureGroup<B extends FeatureGroup.Builder<S, ? extends F
 		}
 
 		return false;
+	}
+
+	/** Like {@link #stack}, but safe to use while mods are loading. */
+	public ItemStackTemplate template(S subType) {
+		return template(subType, 1);
+	}
+
+	public ItemStackTemplate template(S subType, int amount) {
+		F featureBlock = this.featureByType.get(subType);
+		if (featureBlock instanceof IItemProvider<?> item) {
+			return item.template(amount);
+		}
+		throw new IllegalStateException("This feature group has no item registered for the given sub type to create a stack for.");
 	}
 
 	public ItemStack stack(S subType) {

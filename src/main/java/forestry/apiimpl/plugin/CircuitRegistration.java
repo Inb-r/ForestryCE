@@ -1,11 +1,11 @@
 package forestry.apiimpl.plugin;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import forestry.api.core.circuits.CircuitHolder;
 import forestry.api.core.circuits.ICircuit;
 import forestry.api.plugin.ICircuitRegistration;
 import forestry.core.engine.circuits.CircuitLayout;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 
@@ -15,7 +15,7 @@ public class CircuitRegistration implements ICircuitRegistration {
 	private final ArrayList<CircuitHolder> circuits = new ArrayList<>();
 
 	@Override
-	public void registerCircuit(String layoutId, ItemStack stack, ICircuit circuit) {
+	public void registerCircuit(String layoutId, ItemStackTemplate stack, ICircuit circuit) {
 		this.circuits.add(new CircuitHolder(layoutId, stack, circuit));
 	}
 

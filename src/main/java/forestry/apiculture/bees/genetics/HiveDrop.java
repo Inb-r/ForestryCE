@@ -1,5 +1,6 @@
 package forestry.apiculture.bees.genetics;
 
+import java.util.function.Supplier;
 import forestry.api.apiculture.genetics.IBee;
 import forestry.api.apiculture.genetics.IBeeSpecies;
 import forestry.api.apiculture.hives.IHiveDrop;
@@ -19,14 +20,15 @@ import java.util.Map;
 public class HiveDrop implements IHiveDrop {
 	private final Identifier speciesId;
 	private final double chance;
-	private final List<ItemStack> bonus;
+	// supplied lazily, because item stacks cannot exist while mods are loading
+	private final Supplier<List<ItemStack>> bonus;
 	private final double ignobleChance;
 	private final Map<IChromosome<?>, Allele<?>> alleles;
 
 	@Nullable
 	private IBeeSpecies species;
 
-	public HiveDrop(double chance, Identifier speciesId, List<ItemStack> bonus, float ignobleChance, Map<IChromosome<?>, Allele<?>> alleles) {
+	public HiveDrop(double chance, Identifier speciesId, Supplier<List<ItemStack>> bonus, float ignobleChance, Map<IChromosome<?>, Allele<?>> alleles) {
 		this.speciesId = speciesId;
 		this.chance = chance;
 		this.bonus = bonus;
@@ -45,7 +47,7 @@ public class HiveDrop implements IHiveDrop {
 	@Override
 	public List<ItemStack> getExtraItems(BlockGetter level, BlockPos pos, int fortune) {
 		ArrayList<ItemStack> result = new ArrayList<>();
-		for (ItemStack stack : this.bonus) {
+		for (ItemStack stack : this.bonus.get()) {
 			result.add(stack.copy());
 		}
 

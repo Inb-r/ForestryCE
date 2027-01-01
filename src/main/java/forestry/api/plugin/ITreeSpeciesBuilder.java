@@ -1,5 +1,6 @@
 package forestry.api.plugin;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import forestry.api.arboriculture.ITreeGenData;
 import forestry.api.arboriculture.ITreeGenerator;
 import forestry.api.arboriculture.ITreeSpecies;
@@ -60,7 +61,7 @@ public interface ITreeSpeciesBuilder extends ISpeciesBuilder<ITreeSpeciesType, I
 	 * @param stack The item form of the decorative leaves for this species.
 	 * @return The decorative form of this species's leaves block.
 	 */
-	ITreeSpeciesBuilder setDecorativeLeaves(ItemStack stack);
+	ITreeSpeciesBuilder setDecorativeLeaves(ItemStackTemplate stack);
 
 	/**
 	 * Overrides the wood type set in {@link IArboricultureRegistration#registerSpecies}.
@@ -91,7 +92,8 @@ public interface ITreeSpeciesBuilder extends ISpeciesBuilder<ITreeSpeciesType, I
 
 	List<Item> getVanillaSaplingItems();
 
-	ItemStack getDecorativeLeaves();
+	@Nullable
+	ItemStackTemplate getDecorativeLeaves();
 
 	float getRarity();
 }

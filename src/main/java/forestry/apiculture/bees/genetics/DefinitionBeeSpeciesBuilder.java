@@ -1,5 +1,6 @@
 package forestry.apiculture.bees.genetics;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import java.util.List;
 
 import net.minecraft.network.chat.TextColor;
@@ -28,9 +29,9 @@ public class DefinitionBeeSpeciesBuilder
 	@Override public Identifier getJubilance() { return def.jubilance(); }
 
 	@Override public IBeeSpeciesBuilder addProduct(IProduct product) { throw new UnsupportedOperationException(READ_ONLY_MESSAGE); }
-	@Override public IBeeSpeciesBuilder addProduct(ItemStack stack, float chance) { throw new UnsupportedOperationException(READ_ONLY_MESSAGE); }
+	@Override public IBeeSpeciesBuilder addProduct(ItemStackTemplate stack, float chance) { throw new UnsupportedOperationException(READ_ONLY_MESSAGE); }
 	@Override public IBeeSpeciesBuilder addSpecialty(IProduct specialty) { throw new UnsupportedOperationException(READ_ONLY_MESSAGE); }
-	@Override public IBeeSpeciesBuilder addSpecialty(ItemStack stack, float chance) { throw new UnsupportedOperationException(READ_ONLY_MESSAGE); }
+	@Override public IBeeSpeciesBuilder addSpecialty(ItemStackTemplate stack, float chance) { throw new UnsupportedOperationException(READ_ONLY_MESSAGE); }
 	@Override public IBeeSpeciesBuilder setBody(TextColor color) { throw new UnsupportedOperationException(READ_ONLY_MESSAGE); }
 	@Override public IBeeSpeciesBuilder setStripes(TextColor color) { throw new UnsupportedOperationException(READ_ONLY_MESSAGE); }
 	@Override public IBeeSpeciesBuilder setOutline(TextColor color) { throw new UnsupportedOperationException(READ_ONLY_MESSAGE); }

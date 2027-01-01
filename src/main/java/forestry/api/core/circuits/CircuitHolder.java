@@ -1,5 +1,6 @@
 package forestry.api.core.circuits;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -12,5 +13,9 @@ import net.minecraft.world.item.ItemStack;
  * @param stack    The item that holds a circuit in this layout. Count is ignored. Usually, it is a type of Electron Tube.
  * @param circuit  The circuit this item holds when inserted into the circuit layout with the given layout ID.
  */
-public record CircuitHolder(String layoutId, ItemStack stack, ICircuit circuit) {
+public record CircuitHolder(String layoutId, ItemStackTemplate template, ICircuit circuit) {
+	/** A new stack of the item that provides this circuit. Only usable once a world or datapack has loaded. */
+	public ItemStack stack() {
+		return this.template.create();
+	}
 }

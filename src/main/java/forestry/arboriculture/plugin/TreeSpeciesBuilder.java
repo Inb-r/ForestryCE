@@ -1,5 +1,6 @@
 package forestry.arboriculture.plugin;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import com.google.common.base.Preconditions;
 import forestry.api.arboriculture.ITreeGenData;
 import forestry.api.arboriculture.ITreeGenerator;
@@ -31,7 +32,8 @@ public class TreeSpeciesBuilder extends SpeciesBuilder<ITreeSpeciesType, ITreeSp
 	private float rarity = 0.0f;
 	private final HashSet<BlockState> vanillaStates = new HashSet<>();
 	private final HashSet<Item> vanillaItems = new HashSet<>();
-	private ItemStack decorativeLeaves = ItemStack.EMPTY;
+	@Nullable
+	private ItemStackTemplate decorativeLeaves;
 
 	public TreeSpeciesBuilder(Identifier id, String genus, String species) {
 		super(id, genus, species);
@@ -81,7 +83,7 @@ public class TreeSpeciesBuilder extends SpeciesBuilder<ITreeSpeciesType, ITreeSp
 	}
 
 	@Override
-	public ITreeSpeciesBuilder setDecorativeLeaves(ItemStack stack) {
+	public ITreeSpeciesBuilder setDecorativeLeaves(ItemStackTemplate stack) {
 		this.decorativeLeaves = stack;
 		return this;
 	}
@@ -103,7 +105,8 @@ public class TreeSpeciesBuilder extends SpeciesBuilder<ITreeSpeciesType, ITreeSp
 	}
 
 	@Override
-	public ItemStack getDecorativeLeaves() {
+	@Nullable
+	public ItemStackTemplate getDecorativeLeaves() {
 		return this.decorativeLeaves;
 	}
 

@@ -1,5 +1,6 @@
 package forestry.api.plugin;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import forestry.api.apiculture.IBeeJubilance;
 import forestry.api.apiculture.genetics.IBeeSpecies;
 import forestry.api.apiculture.genetics.IBeeSpeciesType;
@@ -9,7 +10,6 @@ import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 
 import java.util.List;
@@ -32,8 +32,8 @@ public interface IBeeSpeciesBuilder extends ISpeciesBuilder<IBeeSpeciesType, IBe
 	 * @param stack  The item stack the product should produce.
 	 * @param chance A float between 0 and 1. The chance that this product is produced during a single work cycle.
 	 */
-	default IBeeSpeciesBuilder addProduct(ItemStack stack, float chance) {
-		return addProduct(new Product(stack.getItem(), stack.getCount(), stack.getComponentsPatch(), chance));
+	default IBeeSpeciesBuilder addProduct(ItemStackTemplate stack, float chance) {
+		return addProduct(new Product(stack.item().value(), stack.count(), stack.components(), chance));
 	}
 
 	/**
@@ -49,8 +49,8 @@ public interface IBeeSpeciesBuilder extends ISpeciesBuilder<IBeeSpeciesType, IBe
 	 * @param stack  The item stack the product should produce.
 	 * @param chance A float between 0 and 1. The chance that this product is produced during a single work cycle.
 	 */
-	default IBeeSpeciesBuilder addSpecialty(ItemStack stack, float chance) {
-		return addSpecialty(new Product(stack.getItem(), stack.getCount(), stack.getComponentsPatch(), chance));
+	default IBeeSpeciesBuilder addSpecialty(ItemStackTemplate stack, float chance) {
+		return addSpecialty(new Product(stack.item().value(), stack.count(), stack.components(), chance));
 	}
 
 	/**

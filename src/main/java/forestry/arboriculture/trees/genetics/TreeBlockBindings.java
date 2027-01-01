@@ -1,5 +1,6 @@
 package forestry.arboriculture.trees.genetics;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import java.util.List;
 
 import net.minecraft.world.item.Item;
@@ -19,6 +20,6 @@ public record TreeBlockBindings(
 	ITreeGenerator generator,
 	List<BlockState> vanillaLeafStates,
 	List<Item> vanillaSaplingItems,
-	ItemStack decorativeLeaves
+	@javax.annotation.Nullable ItemStackTemplate decorativeLeaves
 ) {
 }

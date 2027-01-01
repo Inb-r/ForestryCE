@@ -1,8 +1,8 @@
 package forestry.api.plugin;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import forestry.api.core.circuits.ICircuit;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ItemStack;
 
 /**
  * Handles registration of all circuits-related data in Forestry.
@@ -17,7 +17,7 @@ public interface ICircuitRegistration {
 	 * @param stack    The item that should have this circuit (in base Forestry, always an electron tube).
 	 * @param circuit  The circuit this item has in the layout.
 	 */
-	void registerCircuit(String layoutId, ItemStack stack, ICircuit circuit);
+	void registerCircuit(String layoutId, ItemStackTemplate stack, ICircuit circuit);
 
 	/**
 	 * Registers a new circuit layout.
