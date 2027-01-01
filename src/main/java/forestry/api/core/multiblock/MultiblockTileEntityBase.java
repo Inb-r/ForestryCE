@@ -14,8 +14,6 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 /**
  * Base logic class for multiblock-connected tile entities.
@@ -112,7 +110,6 @@ public abstract class MultiblockTileEntityBase<T extends IMultiblockLogic> exten
 		return updateTag;
 	}
 
-	@OnlyIn(Dist.CLIENT)
 	@Override
 	public final void onDataPacket(Connection net, ValueInput input) {
 		CompoundTag tag = input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);

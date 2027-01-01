@@ -39,7 +39,7 @@ import forestry.core.features.CoreItems;
  * gap only opens on a relog or an idle engine.
  * <p>
  * The sync test asserts on what the server writes, not on a round trip. {@code readData} is annotated
- * {@code @OnlyIn(Dist.CLIENT)} and is stripped in this dedicated server run, so reading the payload back here
+ * {@code } and is stripped in this dedicated server run, so reading the payload back here
  * would exercise the empty superclass method rather than the engine's.
  */
 @GameTestHolder(ForestryConstants.MOD_ID)

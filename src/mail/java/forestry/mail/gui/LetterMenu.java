@@ -23,8 +23,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import javax.annotation.Nullable;
 import java.util.Iterator;
@@ -154,7 +152,6 @@ public class LetterMenu extends ItemInventoryMenu<LetterInventory> implements IL
 		return getLetter().getText();
 	}
 
-	@OnlyIn(Dist.CLIENT)
 	public void setText(String text) {
 		getLetter().setText(text);
 

@@ -3,10 +3,7 @@ package forestry.core.platform.entities;
 import net.minecraft.client.particle.NoRenderParticle;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.ParticleTypes;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
-@OnlyIn(Dist.CLIENT)
 public class ParticleSmoke extends NoRenderParticle {
 	private final float ignitionParticleScale = 1.0f;    //TODO particles
 

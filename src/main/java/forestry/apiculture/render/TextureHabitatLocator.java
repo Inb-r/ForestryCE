@@ -1,6 +1,6 @@
 package forestry.apiculture.render;
 
-/*@OnlyIn(Dist.CLIENT)
+/*
 public class TextureHabitatLocator extends TextureAtlasSprite {
 
 	private static TextureHabitatLocator instance;

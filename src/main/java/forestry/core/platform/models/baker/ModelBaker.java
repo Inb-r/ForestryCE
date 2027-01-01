@@ -9,8 +9,6 @@ import net.minecraft.client.resources.model.cuboid.FaceBakery;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.block.dispatch.BlockModelRotation;
 import net.minecraft.core.Direction;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import org.joml.Vector3f;
 
 import java.util.ArrayList;
@@ -21,7 +19,6 @@ import java.util.List;
  * A model baker to make custom block models with more than one texture layer.
  */
 //Todo: Test if baker can be replaced with model loaders
-@OnlyIn(Dist.CLIENT)
 public final class ModelBaker {
 
 	// FaceBakery is stateless, so one shared instance is safe across chunk worker threads

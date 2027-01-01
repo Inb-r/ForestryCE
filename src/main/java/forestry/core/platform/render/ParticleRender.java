@@ -12,12 +12,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import org.joml.Vector3f;
 
 
-@OnlyIn(Dist.CLIENT)
 public class ParticleRender {
 	private static final DustParticleOptions HONEY_DUST = new DustParticleOptions(net.minecraft.util.ARGB.colorFromFloat(1.0F, 0.9F, 0.75F, 0.0F), 1.0F);
 
