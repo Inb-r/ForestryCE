@@ -23,13 +23,7 @@ versionRange = "${forgeVersionRange}"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.forestry]]
-modId = "patchouli"
-type = "REQUIRED"
-versionRange = "${patchouliVersionRange}"
-ordering = "NONE"
-side = "BOTH"
-
+# TODO port: restore the Patchouli dependency along with the Forester's Manual
 [[dependencies.forestry]]
 modId = "jei"
 type = "OPTIONAL"
