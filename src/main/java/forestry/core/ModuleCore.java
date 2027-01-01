@@ -91,7 +91,6 @@ public class ModuleCore extends BlankForestryModule {
 		modBus.addListener(ModuleCore::registerCapabilities);
 		modBus.addListener(ModuleCore::registerGlobalLootModifiers);
 		modBus.addListener(ModuleCore::registerForestryRegistries);
-		modBus.addListener(ModuleCore::onGatherData);
 
 		ModuleUtil.loadFeatureProviders();
 		NeoForge.EVENT_BUS.addListener(ModuleCore::onItemPickup);
@@ -116,12 +115,6 @@ public class ModuleCore extends BlankForestryModule {
 		event.register(ForestryRegistries.PRODUCT_TYPE);
 		event.register(ForestryRegistries.FLUID_PRODUCT_TYPE);
 		event.register(ForestryRegistries.FLOWER_TYPE_SERIALIZER);
-	}
-
-	private static void onGatherData(net.neoforged.neoforge.data.event.GatherDataEvent event) {
-		// Datagen skips FMLCommonSetupEvent, so initialize the API here so data
-		// providers can resolve TreeManager / BeeManager / ButterflyManager.
-		ensureApiInitialized();
 	}
 
 	/** todo remove
