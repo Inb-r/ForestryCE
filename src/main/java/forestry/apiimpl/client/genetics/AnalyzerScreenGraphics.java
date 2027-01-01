@@ -291,7 +291,7 @@ public class AnalyzerScreenGraphics<S extends ISpecies<I>, I extends IIndividual
 			text = withStyle(text, options.applyStyle(Style.EMPTY));
 		}
 
-		this.graphics.text(this.font, text, minX, minY, color, dropShadow);
+		this.graphics.text(this.font, text, minX, minY, forestry.core.platform.gui.TextColors.opaque(color), dropShadow);
 	}
 
 	@Override

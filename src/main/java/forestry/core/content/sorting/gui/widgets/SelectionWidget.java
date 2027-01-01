@@ -56,7 +56,7 @@ public class SelectionWidget extends Widget {
 		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, startX + this.xPos, startY + this.yPos, 0, 0, this.width, this.height, 256, 256);
         this.logic.draw(graphics);
 
-		graphics.text(this.gui.font(), Component.translatable("for.gui.filter.seletion"), startX + this.xPos + 12, startY + this.yPos + 4, this.manager.gui.getFontColor().get("gui.title"));
+		graphics.text(this.gui.font(), Component.translatable("for.gui.filter.seletion"), startX + this.xPos + 12, startY + this.yPos + 4, forestry.core.platform.gui.TextColors.opaque(this.manager.gui.getFontColor().get("gui.title")));
 	}
 
 	@Override

@@ -60,7 +60,7 @@ public class SolarEngineScreen extends EngineScreen<SolarEngineMenu, SolarEngine
 	}
 
 	private void drawRow(GuiGraphicsExtractor graphics, int row, int offset, Component text, int colour) {
-		graphics.text(this.font, text, this.leftPos + TEXT_X, this.topPos + TEXT_TOP + offset + row * TEXT_LINE_HEIGHT, colour, false);
+		graphics.text(this.font, text, this.leftPos + TEXT_X, this.topPos + TEXT_TOP + offset + row * TEXT_LINE_HEIGHT, forestry.core.platform.gui.TextColors.opaque(colour), false);
 	}
 
 	private static Component arraySize(int active, int total) {

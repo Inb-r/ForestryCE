@@ -80,7 +80,7 @@ public class TextLayoutHelper {
 	}
 
 	public void drawCenteredLine(GuiGraphicsExtractor graphics, Component text, int x, int y, int width, int color) {
-		graphics.text(this.font, text, this.screen.getGuiLeft() + x + getCenteredOffset(text, width), this.screen.getGuiTop() + y + this.line, color, false);
+		graphics.text(this.font, text, this.screen.getGuiLeft() + x + getCenteredOffset(text, width), this.screen.getGuiTop() + y + this.line, forestry.core.platform.gui.TextColors.opaque(color), false);
 	}
 
 	public void drawLine(GuiGraphicsExtractor graphics, String text, int x, int color) {
@@ -92,11 +92,11 @@ public class TextLayoutHelper {
 	}
 
 	public void drawLine(GuiGraphicsExtractor graphics, String text, int x, int y, int color) {
-		graphics.text(this.font, text, this.screen.getGuiLeft() + x, this.screen.getGuiTop() + y + this.line, color, false);
+		graphics.text(this.font, text, this.screen.getGuiLeft() + x, this.screen.getGuiTop() + y + this.line, forestry.core.platform.gui.TextColors.opaque(color), false);
 	}
 
 	public void drawLine(GuiGraphicsExtractor graphics, Component text, int x, int y, int color) {
-		graphics.text(this.font, text, this.screen.getGuiLeft() + x, this.screen.getGuiTop() + y + this.line, color, false);
+		graphics.text(this.font, text, this.screen.getGuiLeft() + x, this.screen.getGuiTop() + y + this.line, forestry.core.platform.gui.TextColors.opaque(color), false);
 	}
 
 	public void drawSplitLine(GuiGraphicsExtractor graphics, String text, int x, int maxWidth, int color) {
@@ -104,7 +104,7 @@ public class TextLayoutHelper {
 	}
 
 	public void drawSplitLine(GuiGraphicsExtractor graphics, Component text, int x, int maxWidth, int color) {
-		graphics.textWithWordWrap(this.font, text, this.screen.getGuiLeft() + x, this.screen.getGuiTop() + this.line, maxWidth, color);
+		graphics.textWithWordWrap(this.font, text, this.screen.getGuiLeft() + x, this.screen.getGuiTop() + this.line, maxWidth, forestry.core.platform.gui.TextColors.opaque(color));
 	}
 
 	public int getCenteredOffset(Component text) {

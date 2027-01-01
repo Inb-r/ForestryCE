@@ -256,7 +256,7 @@ public abstract class Ledger {
 		Minecraft mc = Minecraft.getInstance();
 		List<FormattedCharSequence> strings = mc.font.split(string, width);
 		for (FormattedCharSequence obj : strings) {
-			graphics.text(mc.font, obj, x, y, color, shadow);
+			graphics.text(mc.font, obj, x, y, forestry.core.platform.gui.TextColors.opaque(color), shadow);
 			y += mc.font.lineHeight;
 		}
 		return y - originalY;
@@ -264,7 +264,7 @@ public abstract class Ledger {
 
 	protected int drawText(GuiGraphicsExtractor graphics, String string, int x, int y) {
 		Minecraft mc = Minecraft.getInstance();
-		graphics.text(mc.font, string, x, y, this.fontColorText, false);
+		graphics.text(mc.font, string, x, y, forestry.core.platform.gui.TextColors.opaque(this.fontColorText), false);
 		return mc.font.lineHeight;
 	}
 }

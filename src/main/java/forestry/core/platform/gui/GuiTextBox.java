@@ -78,7 +78,7 @@ public class GuiTextBox extends EditBox {
 				break;
 			}
 
-			graphics.text(this.font, line, startX, lineY, textColour);
+			graphics.text(this.font, line, startX, lineY, forestry.core.platform.gui.TextColors.opaque(textColour));
 			lineY += this.font.lineHeight;
 
 			count++;

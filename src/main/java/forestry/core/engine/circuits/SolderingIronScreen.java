@@ -35,7 +35,7 @@ public class SolderingIronScreen extends ForestryScreen<SolderingIronMenu> {
 
 		ICircuitLayout layout = this.menu.getLayout();
 		Component title = layout.getName();
-		graphics.text(this.font, title, this.leftPos + 8 + this.textLayout.getCenteredOffset(title, 138), this.topPos + 16, ColourProperties.INSTANCE.get("gui.screen"), false);
+		graphics.text(this.font, title, this.leftPos + 8 + this.textLayout.getCenteredOffset(title, 138), this.topPos + 16, forestry.core.platform.gui.TextColors.opaque(ColourProperties.INSTANCE.get("gui.screen")), false);
 
 		for (int i = 0; i < 4; i++) {
 			Component description;
@@ -48,14 +48,14 @@ public class SolderingIronScreen extends ForestryScreen<SolderingIronMenu> {
 			}
 
 			int row = i * 20;
-			graphics.text(this.font, description, this.leftPos + 32, this.topPos + 36 + row, ColourProperties.INSTANCE.get("gui.screen"), false);
+			graphics.text(this.font, description, this.leftPos + 32, this.topPos + 36 + row, forestry.core.platform.gui.TextColors.opaque(ColourProperties.INSTANCE.get("gui.screen")), false);
 
 			if (tube.isEmpty()) {
 				if (ForestryCircuitSocketTypes.FARM == layout.getSocketType()) {
 					Direction farmDirection = HorizontalDirection.VALUES.get(i);
 					String farmDirectionString = farmDirection.toString().toLowerCase(Locale.ENGLISH);
 					Component localizedDirection = Component.translatable("for.gui.solder." + farmDirectionString);
-					graphics.text(this.font, localizedDirection, this.leftPos + 17, this.topPos + 36 + row, ColourProperties.INSTANCE.get("gui.screen"), false);
+					graphics.text(this.font, localizedDirection, this.leftPos + 17, this.topPos + 36 + row, forestry.core.platform.gui.TextColors.opaque(ColourProperties.INSTANCE.get("gui.screen")), false);
 				}
 			}
 		}
