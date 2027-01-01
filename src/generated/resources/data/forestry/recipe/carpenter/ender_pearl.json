@@ -5,9 +5,7 @@
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "#": {
-        "item": "forestry:pulsating_mesh"
-      }
+      "#": "forestry:pulsating_mesh"
     },
     "pattern": [
       " # ",

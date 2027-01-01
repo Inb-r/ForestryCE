@@ -3,9 +3,7 @@
   "humidity_steps": 2,
   "input_fluid": {
     "amount": 1,
-    "ingredient": {
-      "fluid": "forestry:crushed_ice"
-    }
+    "ingredient": "forestry:crushed_ice"
   },
   "retain_time": 10,
   "temperature_steps": -2

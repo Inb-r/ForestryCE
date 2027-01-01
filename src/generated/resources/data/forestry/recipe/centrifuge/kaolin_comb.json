@@ -1,8 +1,6 @@
 {
   "type": "forestry:centrifuge",
-  "ingredient": {
-    "item": "forestry:kaolin_comb"
-  },
+  "ingredient": "forestry:kaolin_comb",
   "processing_steps": 20,
   "products": [
     {

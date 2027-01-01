@@ -1,5 +1,6 @@
 package forestry.api.core.machines;
 
+import java.util.Optional;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
@@ -17,7 +18,7 @@ public interface IFabricatorRecipe extends IForestryRecipe {
 	/**
 	 * @return The plan for this recipe (the item in the top right slot). Can be empty.
 	 */
-	Ingredient plan();
+	Optional<Ingredient> plan();
 
 	/**
 	 * @return The crafting grid recipe. The crafting recipe's getRecipeOutput() is used as the IFabricatorRecipe's output.

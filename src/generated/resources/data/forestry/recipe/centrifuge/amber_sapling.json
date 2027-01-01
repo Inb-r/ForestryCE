@@ -1,8 +1,6 @@
 {
   "type": "forestry:centrifuge",
-  "ingredient": {
-    "item": "forestry:amber_sapling_fossil"
-  },
+  "ingredient": "forestry:amber_sapling_fossil",
   "processing_steps": 180,
   "products": [
     {

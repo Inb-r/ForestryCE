@@ -7,9 +7,7 @@
     }
   },
   "ingredients": [
-    {
-      "tag": "c:fruits/plum"
-    }
+    "#c:fruits/plum"
   ],
   "processing_steps": 10,
   "remnants": {

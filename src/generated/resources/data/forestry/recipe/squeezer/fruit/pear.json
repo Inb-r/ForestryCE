@@ -7,9 +7,7 @@
     }
   },
   "ingredients": [
-    {
-      "tag": "c:fruits/pear"
-    }
+    "#c:fruits/pear"
   ],
   "processing_steps": 10,
   "remnants": {

@@ -1,8 +1,6 @@
 {
   "type": "forestry:centrifuge",
-  "ingredient": {
-    "item": "forestry:silky_propolis"
-  },
+  "ingredient": "forestry:silky_propolis",
   "processing_steps": 5,
   "products": [
     {

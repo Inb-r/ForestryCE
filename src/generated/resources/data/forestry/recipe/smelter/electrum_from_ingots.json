@@ -19,15 +19,11 @@
   "ingredients": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/gold"
-      }
+      "ingredient": "#c:ingots/gold"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/silver"
-      }
+      "ingredient": "#c:ingots/silver"
     }
   ],
   "processing_steps": 40,

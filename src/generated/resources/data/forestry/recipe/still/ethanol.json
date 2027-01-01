@@ -2,9 +2,7 @@
   "type": "forestry:still",
   "fluid_ingredient": {
     "amount": 10,
-    "ingredient": {
-      "fluid": "forestry:biomass"
-    }
+    "ingredient": "forestry:biomass"
   },
   "processing_steps": 100,
   "result_fluid": {

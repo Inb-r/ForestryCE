@@ -2,26 +2,16 @@
   "type": "forestry:fabricator",
   "fluid_ingredient": {
     "amount": 50,
-    "ingredient": {
-      "fluid": "forestry:liquid_glass"
-    }
+    "ingredient": "forestry:liquid_glass"
   },
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "L": {
-        "tag": "c:gems/lapis"
-      },
-      "S": {
-        "item": "forestry:phosphorescent_jelly"
-      },
-      "T": {
-        "tag": "c:nuggets/tin"
-      },
-      "^": {
-        "tag": "c:silicon"
-      }
+      "L": "#c:gems/lapis",
+      "S": "forestry:phosphorescent_jelly",
+      "T": "#c:nuggets/tin",
+      "^": "#c:silicon"
     },
     "pattern": [
       " T ",

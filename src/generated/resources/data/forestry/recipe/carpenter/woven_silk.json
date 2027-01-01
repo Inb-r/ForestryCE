@@ -2,18 +2,14 @@
   "type": "forestry:carpenter",
   "fluid_ingredient": {
     "amount": 500,
-    "ingredient": {
-      "fluid": "minecraft:water"
-    }
+    "ingredient": "minecraft:water"
   },
   "processing_steps": 10,
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "X": {
-        "item": "forestry:silk_wisp"
-      }
+      "X": "forestry:silk_wisp"
     },
     "pattern": [
       "XX",

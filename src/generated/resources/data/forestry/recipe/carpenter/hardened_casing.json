@@ -2,21 +2,15 @@
   "type": "forestry:carpenter",
   "fluid_ingredient": {
     "amount": 5000,
-    "ingredient": {
-      "fluid": "minecraft:water"
-    }
+    "ingredient": "minecraft:water"
   },
   "processing_steps": 75,
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "X": {
-        "tag": "c:gems/diamond"
-      },
-      "Y": {
-        "item": "forestry:sturdy_casing"
-      }
+      "X": "#c:gems/diamond",
+      "Y": "forestry:sturdy_casing"
     },
     "pattern": [
       "X X",

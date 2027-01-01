@@ -3,9 +3,7 @@
   "humidity_steps": 1,
   "input_fluid": {
     "amount": 1,
-    "ingredient": {
-      "fluid": "minecraft:water"
-    }
+    "ingredient": "minecraft:water"
   },
   "retain_time": 0,
   "temperature_steps": -1

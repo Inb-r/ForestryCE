@@ -1,8 +1,6 @@
 {
   "type": "forestry:centrifuge",
-  "ingredient": {
-    "item": "forestry:dripping_comb"
-  },
+  "ingredient": "forestry:dripping_comb",
   "processing_steps": 20,
   "products": [
     {

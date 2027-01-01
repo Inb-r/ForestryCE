@@ -2,20 +2,14 @@
   "type": "forestry:fabricator",
   "fluid_ingredient": {
     "amount": 500,
-    "ingredient": {
-      "fluid": "forestry:liquid_glass"
-    }
+    "ingredient": "forestry:liquid_glass"
   },
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "building",
     "key": {
-      "#": {
-        "item": "forestry:refractory_wax"
-      },
-      "X": {
-        "item": "forestry:mahogany_wood"
-      }
+      "#": "forestry:refractory_wax",
+      "X": "forestry:mahogany_wood"
     },
     "pattern": [
       "   ",

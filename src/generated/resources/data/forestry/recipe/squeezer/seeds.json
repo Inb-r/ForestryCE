@@ -7,9 +7,7 @@
     }
   },
   "ingredients": [
-    {
-      "tag": "c:seeds"
-    }
+    "#c:seeds"
   ],
   "processing_steps": 10,
   "remnants_chance": 0.0

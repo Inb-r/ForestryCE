@@ -1,5 +1,6 @@
 package forestry.core.content.machines.recipes;
 
+import net.neoforged.neoforge.fluids.FluidStackTemplate;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.Codec;
@@ -17,7 +18,12 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
-public record StillRecipe(int processingSteps, SizedFluidIngredient fluidIngredient, FluidStack resultFluid) implements IStillRecipe {
+public record StillRecipe(int processingSteps, SizedFluidIngredient fluidIngredient, FluidStackTemplate resultTemplate) implements IStillRecipe {
+	@Override
+	public FluidStack resultFluid() {
+		return this.resultTemplate.create();
+	}
+
 	@Override
 	public boolean matches(FluidStack input) {
 		return this.fluidIngredient.test(input);
@@ -46,12 +52,12 @@ public record StillRecipe(int processingSteps, SizedFluidIngredient fluidIngredi
 		private static final MapCodec<StillRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.INT.fieldOf("processing_steps").forGetter(StillRecipe::processingSteps),
 			SizedFluidIngredient.CODEC.fieldOf("fluid_ingredient").forGetter(StillRecipe::fluidIngredient),
-			FluidStack.CODEC.fieldOf("result_fluid").forGetter(StillRecipe::resultFluid)
+			FluidStackTemplate.CODEC.fieldOf("result_fluid").forGetter(StillRecipe::resultTemplate)
 		).apply(instance, StillRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, StillRecipe> STREAM_CODEC = StreamCodec.composite(
 			ByteBufCodecs.VAR_INT, StillRecipe::processingSteps,
 			SizedFluidIngredient.STREAM_CODEC, StillRecipe::fluidIngredient,
-			FluidStack.STREAM_CODEC, StillRecipe::resultFluid,
+			FluidStackTemplate.STREAM_CODEC, StillRecipe::resultTemplate,
 			StillRecipe::new
 		);
 

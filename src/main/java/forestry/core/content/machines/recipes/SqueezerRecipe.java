@@ -1,5 +1,7 @@
 package forestry.core.content.machines.recipes;
 
+import java.util.Optional;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.Codec;
@@ -21,7 +23,12 @@ import net.minecraft.world.item.crafting.RecipeType;
 import java.util.List;
 
 public record SqueezerRecipe(int processingSteps, List<Ingredient> ingredients, IFluidProduct fluidProduct,
-							 ItemStack remnants, float remnantsChance) implements ISqueezerRecipe {
+							 Optional<ItemStackTemplate> remnantsTemplate, float remnantsChance) implements ISqueezerRecipe {
+	@Override
+	public ItemStack remnants() {
+		return this.remnantsTemplate.map(ItemStackTemplate::create).orElse(ItemStack.EMPTY);
+	}
+
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return ItemStack.EMPTY;
 	}
@@ -47,14 +54,14 @@ public record SqueezerRecipe(int processingSteps, List<Ingredient> ingredients, 
 			Codec.INT.fieldOf("processing_steps").forGetter(SqueezerRecipe::processingSteps),
 			Codec.list(Ingredient.CODEC, 1, 9).fieldOf("ingredients").forGetter(SqueezerRecipe::ingredients),
 			IFluidProduct.CODEC.fieldOf("fluid_product").forGetter(SqueezerRecipe::fluidProduct),
-			ForestryCodecs.optionalItemStack("remnants").forGetter(SqueezerRecipe::remnants),
+			ItemStackTemplate.CODEC.optionalFieldOf("remnants").forGetter(SqueezerRecipe::remnantsTemplate),
 			Codec.FLOAT.fieldOf("remnants_chance").forGetter(SqueezerRecipe::remnantsChance)
 		).apply(instance, SqueezerRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, SqueezerRecipe> STREAM_CODEC = StreamCodec.composite(
 			ByteBufCodecs.VAR_INT, SqueezerRecipe::processingSteps,
 			Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list(9)), SqueezerRecipe::ingredients,
 			IFluidProduct.STREAM_CODEC, SqueezerRecipe::fluidProduct,
-			ItemStack.OPTIONAL_STREAM_CODEC, SqueezerRecipe::remnants,
+			ByteBufCodecs.optional(ItemStackTemplate.STREAM_CODEC), SqueezerRecipe::remnantsTemplate,
 			ByteBufCodecs.FLOAT, SqueezerRecipe::remnantsChance,
 			SqueezerRecipe::new
 		);

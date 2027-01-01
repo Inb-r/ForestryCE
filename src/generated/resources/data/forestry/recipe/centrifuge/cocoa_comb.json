@@ -1,8 +1,6 @@
 {
   "type": "forestry:centrifuge",
-  "ingredient": {
-    "item": "forestry:cocoa_comb"
-  },
+  "ingredient": "forestry:cocoa_comb",
   "processing_steps": 20,
   "products": [
     {

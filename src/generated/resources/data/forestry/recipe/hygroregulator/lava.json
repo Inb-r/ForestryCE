@@ -3,9 +3,7 @@
   "humidity_steps": -1,
   "input_fluid": {
     "amount": 1,
-    "ingredient": {
-      "fluid": "minecraft:lava"
-    }
+    "ingredient": "minecraft:lava"
   },
   "retain_time": 0,
   "temperature_steps": 1

@@ -9,15 +9,11 @@
   "ingredients": [
     {
       "count": 3,
-      "ingredient": {
-        "tag": "c:gems/quartz"
-      }
+      "ingredient": "#c:gems/quartz"
     },
     {
       "count": 2,
-      "ingredient": {
-        "item": "minecraft:coal"
-      }
+      "ingredient": "minecraft:coal"
     }
   ],
   "processing_steps": 1200,

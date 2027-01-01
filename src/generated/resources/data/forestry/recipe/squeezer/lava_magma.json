@@ -7,12 +7,8 @@
     }
   },
   "ingredients": [
-    {
-      "item": "forestry:phosphor"
-    },
-    {
-      "item": "minecraft:magma_block"
-    }
+    "forestry:phosphor",
+    "minecraft:magma_block"
   ],
   "processing_steps": 20,
   "remnants_chance": 0.0

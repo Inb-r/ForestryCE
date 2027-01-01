@@ -1,8 +1,6 @@
 {
   "type": "forestry:moistener",
-  "ingredient": {
-    "item": "minecraft:cobblestone"
-  },
+  "ingredient": "minecraft:cobblestone",
   "processing_time": 20000,
   "result": {
     "count": 1,

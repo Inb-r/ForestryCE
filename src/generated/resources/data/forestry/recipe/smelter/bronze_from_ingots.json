@@ -3,15 +3,11 @@
   "ingredients": [
     {
       "count": 3,
-      "ingredient": {
-        "tag": "c:ingots/copper"
-      }
+      "ingredient": "#c:ingots/copper"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/tin"
-      }
+      "ingredient": "#c:ingots/tin"
     }
   ],
   "processing_steps": 40,

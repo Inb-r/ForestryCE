@@ -8,12 +8,8 @@
   },
   "ingredients": [
     [
-      {
-        "item": "minecraft:apple"
-      },
-      {
-        "item": "minecraft:carrot"
-      }
+      "minecraft:apple",
+      "minecraft:carrot"
     ]
   ],
   "processing_steps": 10,

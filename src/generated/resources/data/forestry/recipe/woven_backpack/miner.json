@@ -2,24 +2,16 @@
   "type": "forestry:carpenter",
   "fluid_ingredient": {
     "amount": 1000,
-    "ingredient": {
-      "fluid": "minecraft:water"
-    }
+    "ingredient": "minecraft:water"
   },
   "processing_steps": 200,
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "equipment",
     "key": {
-      "T": {
-        "item": "forestry:miner_backpack"
-      },
-      "W": {
-        "item": "forestry:woven_silk"
-      },
-      "X": {
-        "item": "minecraft:diamond"
-      }
+      "T": "forestry:miner_backpack",
+      "W": "forestry:woven_silk",
+      "X": "minecraft:diamond"
     },
     "pattern": [
       "WXW",

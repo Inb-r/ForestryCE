@@ -1,8 +1,6 @@
 {
   "type": "forestry:centrifuge",
-  "ingredient": {
-    "item": "forestry:parched_comb"
-  },
+  "ingredient": "forestry:parched_comb",
   "processing_steps": 20,
   "products": [
     {

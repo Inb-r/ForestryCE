@@ -1,8 +1,6 @@
 {
   "type": "forestry:fabricator_smelting",
-  "ingredient": {
-    "item": "forestry:beeswax"
-  },
+  "ingredient": "forestry:beeswax",
   "melting_point": 200,
   "result_fluid": {
     "amount": 100,

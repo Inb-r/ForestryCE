@@ -2,23 +2,15 @@
   "type": "forestry:fabricator",
   "fluid_ingredient": {
     "amount": 500,
-    "ingredient": {
-      "fluid": "forestry:liquid_glass"
-    }
+    "ingredient": "forestry:liquid_glass"
   },
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "#": {
-        "tag": "c:ingots/bronze"
-      },
-      "B": {
-        "tag": "c:slimeballs"
-      },
-      "E": {
-        "tag": "c:gems/emerald"
-      }
+      "#": "#c:ingots/bronze",
+      "B": "#c:slimeballs",
+      "E": "#c:gems/emerald"
     },
     "pattern": [
       "#E#",

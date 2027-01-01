@@ -1,8 +1,6 @@
 {
   "type": "forestry:moistener",
-  "ingredient": {
-    "item": "minecraft:stone_bricks"
-  },
+  "ingredient": "minecraft:stone_bricks",
   "processing_time": 20000,
   "result": {
     "count": 1,

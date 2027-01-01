@@ -19,15 +19,11 @@
   "ingredients": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/copper"
-      }
+      "ingredient": "#c:ingots/copper"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/zinc"
-      }
+      "ingredient": "#c:ingots/zinc"
     }
   ],
   "processing_steps": 40,

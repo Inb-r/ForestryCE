@@ -1,5 +1,6 @@
 package forestry.core.content.machines.recipes;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.Codec;
@@ -16,9 +17,14 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 
-public record MoistenerRecipe(Ingredient ingredient, ItemStack result, int processingTime) implements IMoistenerRecipe {
+public record MoistenerRecipe(Ingredient ingredient, ItemStackTemplate resultTemplate, int processingTime) implements IMoistenerRecipe {
+	@Override
+	public ItemStack result() {
+		return this.resultTemplate.create();
+	}
+
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
-		return this.result;
+		return result();
 	}
 
 	@Override
@@ -39,12 +45,12 @@ public record MoistenerRecipe(Ingredient ingredient, ItemStack result, int proce
 
 		private static final MapCodec<MoistenerRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Ingredient.CODEC.fieldOf("ingredient").forGetter(MoistenerRecipe::ingredient),
-			ItemStack.CODEC.fieldOf("result").forGetter(MoistenerRecipe::result),
+			ItemStackTemplate.CODEC.fieldOf("result").forGetter(MoistenerRecipe::resultTemplate),
 			Codec.INT.fieldOf("processing_time").forGetter(MoistenerRecipe::processingTime)
 		).apply(instance, MoistenerRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, MoistenerRecipe> STREAM_CODEC = StreamCodec.composite(
 			Ingredient.CONTENTS_STREAM_CODEC, MoistenerRecipe::ingredient,
-			ItemStack.STREAM_CODEC, MoistenerRecipe::result,
+			ItemStackTemplate.STREAM_CODEC, MoistenerRecipe::resultTemplate,
 			ByteBufCodecs.VAR_INT, MoistenerRecipe::processingTime,
 			MoistenerRecipe::new
 		);

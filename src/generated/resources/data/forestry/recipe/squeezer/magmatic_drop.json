@@ -7,9 +7,7 @@
     }
   },
   "ingredients": [
-    {
-      "item": "forestry:magmatic_drop"
-    }
+    "forestry:magmatic_drop"
   ],
   "processing_steps": 10,
   "remnants_chance": 0.0

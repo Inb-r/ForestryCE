@@ -1,5 +1,6 @@
 package forestry.core.content.machines.recipes;
 
+import java.util.Optional;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.MapCodec;
@@ -20,11 +21,11 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
-public record FabricatorRecipe(Ingredient plan, SizedFluidIngredient fluidIngredient,
+public record FabricatorRecipe(Optional<Ingredient> plan, SizedFluidIngredient fluidIngredient,
 							   CraftingRecipe recipe) implements IFabricatorRecipe {
 	@Override
 	public boolean matches(Level level, FluidStack liquid, ItemStack stack, Container inventory) {
-		return this.fluidIngredient.test(liquid) && this.plan.test(stack) && this.recipe.matches(FakeCraftingInventory.of(inventory), level);
+		return this.fluidIngredient.test(liquid) && Ingredient.testOptionalIngredient(this.plan, stack) && this.recipe.matches(FakeCraftingInventory.of(inventory), level);
 	}
 
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
@@ -53,7 +54,7 @@ public record FabricatorRecipe(Ingredient plan, SizedFluidIngredient fluidIngred
 			ForestryCodecs.CRAFTING_RECIPE_CODEC.fieldOf("recipe").forGetter(FabricatorRecipe::recipe)
 		).apply(instance, FabricatorRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, FabricatorRecipe> STREAM_CODEC = StreamCodec.composite(
-			Ingredient.CONTENTS_STREAM_CODEC, FabricatorRecipe::plan,
+			Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC, FabricatorRecipe::plan,
 			SizedFluidIngredient.STREAM_CODEC, FabricatorRecipe::fluidIngredient,
 			ForestryCodecs.CRAFTING_RECIPE_STREAM_CODEC, FabricatorRecipe::recipe,
 			FabricatorRecipe::new

@@ -7,9 +7,7 @@
     }
   },
   "ingredients": [
-    {
-      "item": "forestry:experience_drop"
-    }
+    "forestry:experience_drop"
   ],
   "processing_steps": 10,
   "remnants_chance": 0.0

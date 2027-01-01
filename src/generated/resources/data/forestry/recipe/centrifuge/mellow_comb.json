@@ -1,8 +1,6 @@
 {
   "type": "forestry:centrifuge",
-  "ingredient": {
-    "item": "forestry:mellow_comb"
-  },
+  "ingredient": "forestry:mellow_comb",
   "processing_steps": 20,
   "products": [
     {

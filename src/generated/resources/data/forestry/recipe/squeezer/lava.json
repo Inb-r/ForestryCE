@@ -7,12 +7,8 @@
     }
   },
   "ingredients": [
-    {
-      "item": "forestry:phosphor"
-    },
-    {
-      "item": "minecraft:cobblestone"
-    }
+    "forestry:phosphor",
+    "minecraft:cobblestone"
   ],
   "processing_steps": 30,
   "remnants_chance": 0.0

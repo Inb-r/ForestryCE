@@ -1,8 +1,6 @@
 {
   "type": "forestry:moistener",
-  "ingredient": {
-    "item": "minecraft:wheat_seeds"
-  },
+  "ingredient": "minecraft:wheat_seeds",
   "processing_time": 5000,
   "result": {
     "count": 1,

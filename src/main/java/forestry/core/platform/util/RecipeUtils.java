@@ -167,7 +167,7 @@ public class RecipeUtils {
 	}
 
 	public static boolean isCarpenterBox(RecipeMap manager, ItemStack stack) {
-		return getMatchingRecipe(manager, FactoryRecipeTypes.CARPENTER, recipe -> recipe.box().test(stack)) != null;
+		return getMatchingRecipe(manager, FactoryRecipeTypes.CARPENTER, recipe -> recipe.box().map(box -> box.test(stack)).orElse(false)) != null;
 	}
 
 	// Returns true if the item is part of any squeezer recipe.
@@ -206,7 +206,7 @@ public class RecipeUtils {
 	}
 
 	public static boolean isFabricatorPlan(RecipeMap manager, ItemStack stack) {
-		return getMatchingRecipe(manager, FactoryRecipeTypes.FABRICATOR, recipe -> recipe.plan().test(stack)) != null;
+		return getMatchingRecipe(manager, FactoryRecipeTypes.FABRICATOR, recipe -> recipe.plan().map(plan -> plan.test(stack)).orElse(false)) != null;
 	}
 
 	@Nullable

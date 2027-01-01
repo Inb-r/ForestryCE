@@ -1,5 +1,6 @@
 package forestry.core.content.machines.recipes;
 
+import net.neoforged.neoforge.fluids.FluidStackTemplate;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.Recipe;
 import com.mojang.serialization.Codec;
@@ -17,8 +18,13 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-public record FabricatorSmeltingRecipe(Ingredient ingredient, FluidStack resultFluid,
+public record FabricatorSmeltingRecipe(Ingredient ingredient, FluidStackTemplate resultTemplate,
 									   int meltingPoint) implements IFabricatorSmeltingRecipe {
+	@Override
+	public FluidStack resultFluid() {
+		return this.resultTemplate.create();
+	}
+
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return ItemStack.EMPTY;
 	}
@@ -41,12 +47,12 @@ public record FabricatorSmeltingRecipe(Ingredient ingredient, FluidStack resultF
 
 		private static final MapCodec<FabricatorSmeltingRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Ingredient.CODEC.fieldOf("ingredient").forGetter(FabricatorSmeltingRecipe::ingredient),
-			FluidStack.CODEC.fieldOf("result_fluid").forGetter(FabricatorSmeltingRecipe::resultFluid),
+			FluidStackTemplate.CODEC.fieldOf("result_fluid").forGetter(FabricatorSmeltingRecipe::resultTemplate),
 			Codec.INT.fieldOf("melting_point").forGetter(FabricatorSmeltingRecipe::meltingPoint)
 		).apply(instance, FabricatorSmeltingRecipe::new));
 		private static final StreamCodec<RegistryFriendlyByteBuf, FabricatorSmeltingRecipe> STREAM_CODEC = StreamCodec.composite(
 			Ingredient.CONTENTS_STREAM_CODEC, FabricatorSmeltingRecipe::ingredient,
-			FluidStack.STREAM_CODEC, FabricatorSmeltingRecipe::resultFluid,
+			FluidStackTemplate.STREAM_CODEC, FabricatorSmeltingRecipe::resultTemplate,
 			ByteBufCodecs.VAR_INT, FabricatorSmeltingRecipe::meltingPoint,
 			FabricatorSmeltingRecipe::new
 		);

@@ -39,13 +39,8 @@ public class ForestryCodecs {
 	 * Used by Carpenter and Thermionic Fabricator to represent the "box" and "plan" slots respectively.
 	 * Allows either leaving the field blank or specifying {@code []} to represent an empty ingredient.
 	 */
-	@SuppressWarnings("DataFlowIssue")
-	public static MapCodec<Ingredient> optionalIngredient(String name) {
-		// accepts [] as well as a missing field, so either way of writing empty works
-		return Ingredient.CODEC.optionalFieldOf(name).xmap(
-			optional -> optional.orElse(null),
-			ingredient -> ingredient.isEmpty() ? Optional.empty() : Optional.of(ingredient)
-		);
+	public static MapCodec<Optional<Ingredient>> optionalIngredient(String name) {
+		return Ingredient.CODEC.optionalFieldOf(name);
 	}
 
 	/**

@@ -3,13 +3,9 @@
   "fermentation_value": 250,
   "fluid_ingredient": {
     "amount": 1,
-    "ingredient": {
-      "fluid": "forestry:fruit_juice"
-    }
+    "ingredient": "forestry:fruit_juice"
   },
-  "ingredient": {
-    "tag": "minecraft:saplings"
-  },
+  "ingredient": "#minecraft:saplings",
   "result_amount_multiplier": 1.5,
   "result_fluid": "forestry:biomass"
 }

@@ -2,27 +2,17 @@
   "type": "forestry:carpenter",
   "fluid_ingredient": {
     "amount": 2000,
-    "ingredient": {
-      "fluid": "minecraft:water"
-    }
+    "ingredient": "minecraft:water"
   },
   "processing_steps": 100,
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "equipment",
     "key": {
-      "#": {
-        "tag": "c:glass_panes"
-      },
-      "D": {
-        "tag": "c:gems/diamond"
-      },
-      "R": {
-        "tag": "c:dusts/redstone"
-      },
-      "X": {
-        "tag": "c:ingots/tin"
-      }
+      "#": "#c:glass_panes",
+      "D": "#c:gems/diamond",
+      "R": "#c:dusts/redstone",
+      "X": "#c:ingots/tin"
     },
     "pattern": [
       "X#X",

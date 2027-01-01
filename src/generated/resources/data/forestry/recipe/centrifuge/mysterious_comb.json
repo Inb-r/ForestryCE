@@ -1,8 +1,6 @@
 {
   "type": "forestry:centrifuge",
-  "ingredient": {
-    "item": "forestry:mysterious_comb"
-  },
+  "ingredient": "forestry:mysterious_comb",
   "processing_steps": 20,
   "products": [
     {

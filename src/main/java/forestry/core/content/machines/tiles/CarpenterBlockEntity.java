@@ -193,7 +193,7 @@ public class CarpenterBlockEntity extends PoweredBlockEntity implements WorldlyC
 			return true;
 		}
 
-		if (!this.currentRecipe.box().isEmpty()) {
+		if (this.currentRecipe.box().isPresent()) {
 			ItemStack box = getItem(CarpenterInventory.SLOT_BOX);
 			if (box.isEmpty()) {
 				return false;

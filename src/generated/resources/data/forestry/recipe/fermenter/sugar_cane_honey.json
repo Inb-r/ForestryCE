@@ -3,13 +3,9 @@
   "fermentation_value": 50,
   "fluid_ingredient": {
     "amount": 1,
-    "ingredient": {
-      "fluid": "forestry:honey"
-    }
+    "ingredient": "forestry:honey"
   },
-  "ingredient": {
-    "item": "minecraft:sugar_cane"
-  },
+  "ingredient": "minecraft:sugar_cane",
   "result_amount_multiplier": 1.5,
   "result_fluid": "forestry:biomass"
 }

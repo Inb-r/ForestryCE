@@ -1,8 +1,6 @@
 {
   "type": "forestry:centrifuge",
-  "ingredient": {
-    "item": "forestry:simmering_comb"
-  },
+  "ingredient": "forestry:simmering_comb",
   "processing_steps": 20,
   "products": [
     {

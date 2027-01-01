@@ -7,9 +7,7 @@
     }
   },
   "ingredients": [
-    {
-      "tag": "c:fruits/date"
-    }
+    "#c:fruits/date"
   ],
   "processing_steps": 10,
   "remnants": {

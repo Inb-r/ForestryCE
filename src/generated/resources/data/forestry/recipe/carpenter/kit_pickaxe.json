@@ -1,19 +1,13 @@
 {
   "type": "forestry:carpenter",
-  "box": {
-    "item": "forestry:carton"
-  },
+  "box": "forestry:carton",
   "processing_steps": 20,
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "equipment",
     "key": {
-      "#": {
-        "tag": "c:ingots/bronze"
-      },
-      "X": {
-        "item": "minecraft:stick"
-      }
+      "#": "#c:ingots/bronze",
+      "X": "minecraft:stick"
     },
     "pattern": [
       "###",

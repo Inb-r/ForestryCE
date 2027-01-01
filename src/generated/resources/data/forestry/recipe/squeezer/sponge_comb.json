@@ -7,9 +7,7 @@
     }
   },
   "ingredients": [
-    {
-      "item": "forestry:spongy_comb"
-    }
+    "forestry:spongy_comb"
   ],
   "processing_steps": 10,
   "remnants": {

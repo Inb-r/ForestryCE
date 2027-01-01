@@ -19,15 +19,11 @@
   "ingredients": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:raw_materials/copper"
-      }
+      "ingredient": "#c:raw_materials/copper"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:raw_materials/zinc"
-      }
+      "ingredient": "#c:raw_materials/zinc"
     }
   ],
   "processing_steps": 40,

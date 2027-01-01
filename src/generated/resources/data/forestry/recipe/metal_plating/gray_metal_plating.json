@@ -2,20 +2,14 @@
   "type": "forestry:fabricator",
   "fluid_ingredient": {
     "amount": 50,
-    "ingredient": {
-      "fluid": "forestry:wax"
-    }
+    "ingredient": "forestry:wax"
   },
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "building",
     "key": {
-      "#": {
-        "tag": "forestry:metal_plating"
-      },
-      "D": {
-        "tag": "c:dyes/gray"
-      }
+      "#": "#forestry:metal_plating",
+      "D": "#c:dyes/gray"
     },
     "pattern": [
       "###",

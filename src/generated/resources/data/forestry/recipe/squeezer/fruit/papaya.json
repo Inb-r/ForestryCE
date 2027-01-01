@@ -7,9 +7,7 @@
     }
   },
   "ingredients": [
-    {
-      "tag": "c:fruits/papaya"
-    }
+    "#c:fruits/papaya"
   ],
   "processing_steps": 10,
   "remnants": {

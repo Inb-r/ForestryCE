@@ -12,15 +12,11 @@
   "ingredients": [
     {
       "count": 3,
-      "ingredient": {
-        "tag": "c:gems/quartz"
-      }
+      "ingredient": "#c:gems/quartz"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:coal_coke"
-      }
+      "ingredient": "#c:coal_coke"
     }
   ],
   "processing_steps": 1200,

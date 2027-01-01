@@ -1,8 +1,6 @@
 {
   "type": "forestry:centrifuge",
-  "ingredient": {
-    "item": "minecraft:honeycomb"
-  },
+  "ingredient": "minecraft:honeycomb",
   "processing_steps": 20,
   "products": [
     {

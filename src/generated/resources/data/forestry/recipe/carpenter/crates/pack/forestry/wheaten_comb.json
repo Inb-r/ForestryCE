@@ -1,22 +1,16 @@
 {
   "type": "forestry:carpenter",
-  "box": {
-    "item": "forestry:crate"
-  },
+  "box": "forestry:crate",
   "fluid_ingredient": {
     "amount": 100,
-    "ingredient": {
-      "fluid": "minecraft:water"
-    }
+    "ingredient": "minecraft:water"
   },
   "processing_steps": 5,
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "#": {
-        "item": "forestry:wheaten_comb"
-      }
+      "#": "forestry:wheaten_comb"
     },
     "pattern": [
       "###",

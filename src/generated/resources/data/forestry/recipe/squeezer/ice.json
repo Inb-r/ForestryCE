@@ -7,21 +7,11 @@
     }
   },
   "ingredients": [
-    {
-      "item": "minecraft:snowball"
-    },
-    {
-      "item": "forestry:ice_shard"
-    },
-    {
-      "item": "forestry:ice_shard"
-    },
-    {
-      "item": "forestry:ice_shard"
-    },
-    {
-      "item": "forestry:ice_shard"
-    }
+    "minecraft:snowball",
+    "forestry:ice_shard",
+    "forestry:ice_shard",
+    "forestry:ice_shard",
+    "forestry:ice_shard"
   ],
   "processing_steps": 10,
   "remnants_chance": 0.0

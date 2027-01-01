@@ -2,27 +2,17 @@
   "type": "forestry:carpenter",
   "fluid_ingredient": {
     "amount": 1000,
-    "ingredient": {
-      "fluid": "minecraft:water"
-    }
+    "ingredient": "minecraft:water"
   },
   "processing_steps": 5,
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "#": {
-        "item": "forestry:royal_jelly"
-      },
-      "X": {
-        "item": "minecraft:gunpowder"
-      },
-      "Y": {
-        "item": "forestry:can"
-      },
-      "Z": {
-        "item": "forestry:honeydew"
-      }
+      "#": "forestry:royal_jelly",
+      "X": "minecraft:gunpowder",
+      "Y": "forestry:can",
+      "Z": "forestry:honeydew"
     },
     "pattern": [
       "Z#Z",

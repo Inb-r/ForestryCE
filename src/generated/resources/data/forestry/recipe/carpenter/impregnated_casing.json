@@ -2,18 +2,14 @@
   "type": "forestry:carpenter",
   "fluid_ingredient": {
     "amount": 250,
-    "ingredient": {
-      "fluid": "forestry:seed_oil"
-    }
+    "ingredient": "forestry:seed_oil"
   },
   "processing_steps": 50,
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "#": {
-        "tag": "minecraft:logs"
-      }
+      "#": "#minecraft:logs"
     },
     "pattern": [
       "###",

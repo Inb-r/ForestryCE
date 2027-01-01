@@ -19,15 +19,11 @@
   "ingredients": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/copper"
-      }
+      "ingredient": "#c:ingots/copper"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:ingots/nickel"
-      }
+      "ingredient": "#c:ingots/nickel"
     }
   ],
   "processing_steps": 40,

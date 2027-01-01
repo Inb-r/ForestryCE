@@ -7,9 +7,7 @@
     }
   },
   "ingredients": [
-    {
-      "tag": "c:fruits/feijoa"
-    }
+    "#c:fruits/feijoa"
   ],
   "processing_steps": 10,
   "remnants": {

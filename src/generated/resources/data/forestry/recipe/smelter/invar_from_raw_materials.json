@@ -19,15 +19,11 @@
   "ingredients": [
     {
       "count": 2,
-      "ingredient": {
-        "tag": "c:raw_materials/iron"
-      }
+      "ingredient": "#c:raw_materials/iron"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:raw_materials/nickel"
-      }
+      "ingredient": "#c:raw_materials/nickel"
     }
   ],
   "processing_steps": 40,

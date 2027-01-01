@@ -2,21 +2,15 @@
   "type": "forestry:carpenter",
   "fluid_ingredient": {
     "amount": 1000,
-    "ingredient": {
-      "fluid": "minecraft:water"
-    }
+    "ingredient": "minecraft:water"
   },
   "processing_steps": 40,
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "#": {
-        "tag": "c:ingots/bronze"
-      },
-      "R": {
-        "tag": "c:dusts/redstone"
-      }
+      "#": "#c:ingots/bronze",
+      "R": "#c:dusts/redstone"
     },
     "pattern": [
       "R#R",

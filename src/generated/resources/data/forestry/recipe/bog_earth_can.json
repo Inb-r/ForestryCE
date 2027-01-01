@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "minecraft:dirt"
-    },
+    "#": "minecraft:dirt",
     "X": {
       "type": "neoforge:components",
       "components": {
@@ -27,9 +25,7 @@
       "items": "forestry:can",
       "strict": true
     },
-    "Y": {
-      "tag": "minecraft:sand"
-    }
+    "Y": "#minecraft:sand"
   },
   "pattern": [
     "#Y#",

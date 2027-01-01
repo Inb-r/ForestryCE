@@ -1,8 +1,6 @@
 {
   "type": "forestry:centrifuge",
-  "ingredient": {
-    "item": "forestry:wheaten_comb"
-  },
+  "ingredient": "forestry:wheaten_comb",
   "processing_steps": 20,
   "products": [
     {

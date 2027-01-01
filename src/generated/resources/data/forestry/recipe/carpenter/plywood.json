@@ -2,21 +2,15 @@
   "type": "forestry:carpenter",
   "fluid_ingredient": {
     "amount": 100,
-    "ingredient": {
-      "fluid": "minecraft:water"
-    }
+    "ingredient": "minecraft:water"
   },
   "processing_steps": 5,
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "building",
     "key": {
-      "^": {
-        "tag": "c:sawdust"
-      },
-      "_": {
-        "tag": "minecraft:wooden_slabs"
-      }
+      "^": "#c:sawdust",
+      "_": "#minecraft:wooden_slabs"
     },
     "pattern": [
       "___",

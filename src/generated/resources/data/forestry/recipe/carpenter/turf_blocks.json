@@ -2,18 +2,14 @@
   "type": "forestry:carpenter",
   "fluid_ingredient": {
     "amount": 100,
-    "ingredient": {
-      "fluid": "minecraft:water"
-    }
+    "ingredient": "minecraft:water"
   },
   "processing_steps": 20,
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "X": {
-        "item": "minecraft:grass_block"
-      }
+      "X": "minecraft:grass_block"
     },
     "pattern": [
       "XX",

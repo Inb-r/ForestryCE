@@ -7,9 +7,7 @@
     }
   },
   "ingredients": [
-    {
-      "tag": "c:fruits/lemon"
-    }
+    "#c:fruits/lemon"
   ],
   "processing_steps": 10,
   "remnants": {

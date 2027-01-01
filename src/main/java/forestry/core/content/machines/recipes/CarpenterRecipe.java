@@ -24,7 +24,7 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 import java.util.Optional;
 
-public record CarpenterRecipe(int processingSteps, Optional<SizedFluidIngredient> fluidIngredient, Ingredient box,
+public record CarpenterRecipe(int processingSteps, Optional<SizedFluidIngredient> fluidIngredient, Optional<Ingredient> box,
 							  CraftingRecipe recipe) implements ICarpenterRecipe {
 	public ItemStack getResultItem(HolderLookup.Provider lookupProvider) {
 		return this.recipe.assemble(net.minecraft.world.item.crafting.CraftingInput.EMPTY);
@@ -39,7 +39,7 @@ public record CarpenterRecipe(int processingSteps, Optional<SizedFluidIngredient
 			}
 		}
 
-		if (!this.box.test(boxStack)) {
+		if (!Ingredient.testOptionalIngredient(this.box, boxStack)) {
 			return false;
 		}
 
@@ -71,7 +71,7 @@ public record CarpenterRecipe(int processingSteps, Optional<SizedFluidIngredient
 		private static final StreamCodec<RegistryFriendlyByteBuf, CarpenterRecipe> STREAM_CODEC = StreamCodec.composite(
 			ByteBufCodecs.VAR_INT, CarpenterRecipe::processingSteps,
 			ByteBufCodecs.optional(SizedFluidIngredient.STREAM_CODEC), CarpenterRecipe::fluidIngredient,
-			Ingredient.CONTENTS_STREAM_CODEC, CarpenterRecipe::box,
+			Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC, CarpenterRecipe::box,
 			ForestryCodecs.CRAFTING_RECIPE_STREAM_CODEC, CarpenterRecipe::recipe,
 			CarpenterRecipe::new
 		);

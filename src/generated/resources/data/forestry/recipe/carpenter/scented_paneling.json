@@ -2,27 +2,17 @@
   "type": "forestry:carpenter",
   "fluid_ingredient": {
     "amount": 500,
-    "ingredient": {
-      "fluid": "forestry:honey"
-    }
+    "ingredient": "forestry:honey"
   },
   "processing_steps": 50,
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "key": {
-      "#": {
-        "tag": "minecraft:planks"
-      },
-      "J": {
-        "item": "forestry:royal_jelly"
-      },
-      "P": {
-        "item": "forestry:pollen_cluster"
-      },
-      "W": {
-        "item": "forestry:beeswax"
-      }
+      "#": "#minecraft:planks",
+      "J": "forestry:royal_jelly",
+      "P": "forestry:pollen_cluster",
+      "W": "forestry:beeswax"
     },
     "pattern": [
       " J ",

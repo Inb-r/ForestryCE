@@ -7,9 +7,7 @@
     }
   },
   "ingredients": [
-    {
-      "tag": "c:fruits/cherry"
-    }
+    "#c:fruits/cherry"
   ],
   "processing_steps": 20,
   "remnants": {

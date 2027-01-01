@@ -19,15 +19,11 @@
   "ingredients": [
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:raw_materials/gold"
-      }
+      "ingredient": "#c:raw_materials/gold"
     },
     {
       "count": 1,
-      "ingredient": {
-        "tag": "c:raw_materials/silver"
-      }
+      "ingredient": "#c:raw_materials/silver"
     }
   ],
   "processing_steps": 40,

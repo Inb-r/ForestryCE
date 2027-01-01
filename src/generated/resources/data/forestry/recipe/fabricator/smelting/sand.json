@@ -1,12 +1,8 @@
 {
   "type": "forestry:fabricator_smelting",
   "ingredient": [
-    {
-      "item": "minecraft:sand"
-    },
-    {
-      "item": "minecraft:red_sand"
-    }
+    "minecraft:sand",
+    "minecraft:red_sand"
   ],
   "melting_point": 3000,
   "result_fluid": {

@@ -2,17 +2,13 @@
   "type": "forestry:fabricator",
   "fluid_ingredient": {
     "amount": 50,
-    "ingredient": {
-      "fluid": "forestry:wax"
-    }
+    "ingredient": "forestry:wax"
   },
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "category": "building",
     "key": {
-      "#": {
-        "item": "forestry:bronze_ingot"
-      }
+      "#": "forestry:bronze_ingot"
     },
     "pattern": [
       "###",

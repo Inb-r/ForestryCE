@@ -1,15 +1,9 @@
 {
   "type": "forestry:fabricator_smelting",
   "ingredient": [
-    {
-      "item": "minecraft:sandstone"
-    },
-    {
-      "item": "minecraft:smooth_sandstone"
-    },
-    {
-      "item": "minecraft:chiseled_sandstone"
-    }
+    "minecraft:sandstone",
+    "minecraft:smooth_sandstone",
+    "minecraft:chiseled_sandstone"
   ],
   "melting_point": 4800,
   "result_fluid": {

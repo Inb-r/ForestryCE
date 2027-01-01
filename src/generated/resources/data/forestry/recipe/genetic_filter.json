@@ -2,26 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "tag": "c:gears/bronze"
-    },
-    "D": {
-      "tag": "c:gems/diamond"
-    },
+    "B": "#c:gears/bronze",
+    "D": "#c:gems/diamond",
     "F": [
-      {
-        "tag": "forestry:genetic_samples"
-      },
-      {
-        "tag": "forestry:forestry_fruits"
-      }
+      "#forestry:genetic_samples",
+      "#forestry:forestry_fruits"
     ],
-    "G": {
-      "tag": "c:glass_blocks/colorless"
-    },
-    "W": {
-      "tag": "minecraft:planks"
-    }
+    "G": "#c:glass_blocks/colorless",
+    "W": "#minecraft:planks"
   },
   "pattern": [
     "WDW",
