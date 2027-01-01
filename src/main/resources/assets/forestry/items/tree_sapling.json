@@ -1,0 +1,362 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "forestry:species",
+    "cases": [
+      {
+        "when": "forestry:oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/oak_sapling"
+        }
+      },
+      {
+        "when": "forestry:dark_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/dark_oak_sapling"
+        }
+      },
+      {
+        "when": "forestry:birch",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/birch_sapling"
+        }
+      },
+      {
+        "when": "forestry:acacia",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/acacia_sapling"
+        }
+      },
+      {
+        "when": "forestry:spruce",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/spruce_sapling"
+        }
+      },
+      {
+        "when": "forestry:jungle",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/jungle_sapling"
+        }
+      },
+      {
+        "when": "forestry:cherry",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/cherry_sapling"
+        }
+      },
+      {
+        "when": "forestry:lime",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/lime_sapling"
+        }
+      },
+      {
+        "when": "forestry:walnut",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/walnut_sapling"
+        }
+      },
+      {
+        "when": "forestry:chestnut",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/chestnut_sapling"
+        }
+      },
+      {
+        "when": "forestry:sour_cherry",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/sour_cherry_sapling"
+        }
+      },
+      {
+        "when": "forestry:lemon",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/lemon_sapling"
+        }
+      },
+      {
+        "when": "forestry:plum",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/plum_sapling"
+        }
+      },
+      {
+        "when": "forestry:maple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/maple_sapling"
+        }
+      },
+      {
+        "when": "forestry:larch",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/larch_sapling"
+        }
+      },
+      {
+        "when": "forestry:pine",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/pine_sapling"
+        }
+      },
+      {
+        "when": "forestry:sequoia",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/sequoia_sapling"
+        }
+      },
+      {
+        "when": "forestry:giant_sequoia",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/giant_sequoia_sapling"
+        }
+      },
+      {
+        "when": "forestry:teak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/teak_sapling"
+        }
+      },
+      {
+        "when": "forestry:ipe",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/ipe_sapling"
+        }
+      },
+      {
+        "when": "forestry:kapok",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/kapok_sapling"
+        }
+      },
+      {
+        "when": "forestry:ebony",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/ebony_sapling"
+        }
+      },
+      {
+        "when": "forestry:zebrano",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/zebrano_sapling"
+        }
+      },
+      {
+        "when": "forestry:mahogany",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/mahogany_sapling"
+        }
+      },
+      {
+        "when": "forestry:camelthorn",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/camelthorn_sapling"
+        }
+      },
+      {
+        "when": "forestry:padauk",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/padauk_sapling"
+        }
+      },
+      {
+        "when": "forestry:balsa",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/balsa_sapling"
+        }
+      },
+      {
+        "when": "forestry:cocobolo",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/cocobolo_sapling"
+        }
+      },
+      {
+        "when": "forestry:wenge",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/wenge_sapling"
+        }
+      },
+      {
+        "when": "forestry:baobab",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/baobab_sapling"
+        }
+      },
+      {
+        "when": "forestry:mahoe",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/mahoe_sapling"
+        }
+      },
+      {
+        "when": "forestry:willow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/willow_sapling"
+        }
+      },
+      {
+        "when": "forestry:greenheart",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/greenheart_sapling"
+        }
+      },
+      {
+        "when": "forestry:papaya",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/papaya_sapling"
+        }
+      },
+      {
+        "when": "forestry:date",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/date_sapling"
+        }
+      },
+      {
+        "when": "forestry:poplar",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/poplar_sapling"
+        }
+      },
+      {
+        "when": "forestry:elm",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/elm_sapling"
+        }
+      },
+      {
+        "when": "forestry:fir",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/fir_sapling"
+        }
+      },
+      {
+        "when": "forestry:coconut",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/coconut_sapling"
+        }
+      },
+      {
+        "when": "forestry:beech",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/beech_sapling"
+        }
+      },
+      {
+        "when": "forestry:feijoa",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/feijoa_sapling"
+        }
+      },
+      {
+        "when": "forestry:dogwood",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/dogwood_sapling"
+        }
+      },
+      {
+        "when": "forestry:ginkgo",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/ginkgo_sapling"
+        }
+      },
+      {
+        "when": "forestry:jacaranda",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/jacaranda_sapling"
+        }
+      },
+      {
+        "when": "forestry:pewen",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/pewen_sapling"
+        }
+      },
+      {
+        "when": "forestry:macrocarpa",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/macrocarpa_sapling"
+        }
+      },
+      {
+        "when": "forestry:olive",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/olive_sapling"
+        }
+      },
+      {
+        "when": "forestry:orange",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/orange_sapling"
+        }
+      },
+      {
+        "when": "forestry:pear",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/pear_sapling"
+        }
+      },
+      {
+        "when": "forestry:kauri",
+        "model": {
+          "type": "minecraft:model",
+          "model": "forestry:item/kauri_sapling"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/oak_sapling"
+    }
+  }
+}
