@@ -1,6 +1,7 @@
 package forestry.core.platform.client;
 
 
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import forestry.core.platform.render.ForestrySpriteUploader;
 import forestry.api.client.ForestrySprites;
 import net.minecraft.client.resources.model.sprite.AtlasManager;
@@ -35,6 +36,8 @@ import java.awt.*;
 public class CoreClientHandler implements IClientModuleHandler {
 	@Override
 	public void registerEvents(IEventBus modBus) {
+		modBus.addListener((RegisterColorHandlersEvent.ItemTintSources event) ->
+			event.register(ForestryConstants.forestry("item_tint"), ForestryTintSource.CODEC));
 		modBus.addListener(CoreClientHandler::registerMenuScreens);
 		modBus.addListener(CoreClientHandler::registerParticleFactory);
 		modBus.addListener(CoreClientHandler::onClientSetup);

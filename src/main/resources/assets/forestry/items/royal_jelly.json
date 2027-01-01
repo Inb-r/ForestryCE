@@ -1,6 +1,24 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "forestry:item/royal_jelly"
+    "model": "forestry:item/royal_jelly",
+    "tints": [
+      {
+        "type": "forestry:item_tint",
+        "index": 0
+      },
+      {
+        "type": "forestry:item_tint",
+        "index": 1
+      },
+      {
+        "type": "forestry:item_tint",
+        "index": 2
+      },
+      {
+        "type": "forestry:item_tint",
+        "index": 3
+      }
+    ]
   }
 }

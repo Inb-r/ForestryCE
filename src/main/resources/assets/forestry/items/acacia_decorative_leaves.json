@@ -1,6 +1,24 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "forestry:item/acacia_decorative_leaves"
+    "model": "forestry:item/acacia_decorative_leaves",
+    "tints": [
+      {
+        "type": "forestry:item_tint",
+        "index": 0
+      },
+      {
+        "type": "forestry:item_tint",
+        "index": 1
+      },
+      {
+        "type": "forestry:item_tint",
+        "index": 2
+      },
+      {
+        "type": "forestry:item_tint",
+        "index": 3
+      }
+    ]
   }
 }

@@ -1,6 +1,24 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "forestry:item/combustion_engine"
+    "model": "forestry:item/combustion_engine",
+    "tints": [
+      {
+        "type": "forestry:item_tint",
+        "index": 0
+      },
+      {
+        "type": "forestry:item_tint",
+        "index": 1
+      },
+      {
+        "type": "forestry:item_tint",
+        "index": 2
+      },
+      {
+        "type": "forestry:item_tint",
+        "index": 3
+      }
+    ]
   }
 }
