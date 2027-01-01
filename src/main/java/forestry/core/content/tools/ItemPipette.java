@@ -1,5 +1,6 @@
 package forestry.core.content.tools;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
 import java.util.ArrayList;
@@ -21,7 +22,7 @@ import forestry.core.platform.item.ItemForestry;
 
 public class ItemPipette extends ItemForestry implements IToolPipette, ITintedItem {
 	public ItemPipette() {
-		super(new Properties().stacksTo(1));
+		super(RegistrationIds.item(new Item.Properties()).stacksTo(1));
 	}
 
 	@Override

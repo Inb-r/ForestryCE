@@ -1,5 +1,6 @@
 package forestry.arboriculture.trees;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.entity.FuelValues;
 import forestry.api.arboriculture.ITreeSpecies;
@@ -33,7 +34,7 @@ import javax.annotation.Nullable;
 
 public class TreeItem extends ItemGE implements IVariableFermentable, ITintedItem {
 	public TreeItem(TreeLifeStage type) {
-		super(new Item.Properties(), type);
+		super(RegistrationIds.item(new Item.Properties()), type);
 	}
 
 	@Override

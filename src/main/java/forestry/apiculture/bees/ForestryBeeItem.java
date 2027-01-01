@@ -1,5 +1,6 @@
 package forestry.apiculture.bees;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ import java.util.List;
 
 public class ForestryBeeItem extends ItemGE implements ITintedItem {
 	public ForestryBeeItem(BeeLifeStage type) {
-		super(type != BeeLifeStage.DRONE ? new Item.Properties().stacksTo(1) : new Item.Properties(), type);
+		super(type != BeeLifeStage.DRONE ? RegistrationIds.item(new Item.Properties()).stacksTo(1) : RegistrationIds.item(new Item.Properties()), type);
 	}
 
 	@Override

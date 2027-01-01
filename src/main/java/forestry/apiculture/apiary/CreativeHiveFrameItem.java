@@ -1,5 +1,6 @@
 package forestry.apiculture.apiary;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
 import java.util.ArrayList;
@@ -39,7 +40,7 @@ public class CreativeHiveFrameItem extends ItemForestry implements IHiveFrame {
 	public static final String NBT_FORCED_MUTATION = "forced_mutation";
 
 	public CreativeHiveFrameItem() {
-		super(new Item.Properties().rarity(Rarity.EPIC));
+		super(RegistrationIds.item(new Item.Properties()).rarity(Rarity.EPIC));
 	}
 
 	@Override

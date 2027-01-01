@@ -1,5 +1,6 @@
 package forestry.apiculture.bees;
 
+import forestry.core.platform.registration.RegistrationIds;
 import forestry.core.platform.block.IColoredBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -15,7 +16,7 @@ public class HoneyCombBlock extends Block implements IColoredBlock {
 	public final EnumHoneyComb type;
 
 	public HoneyCombBlock(EnumHoneyComb type) {
-		super(Block.Properties.of().sound(SoundType.CORAL_BLOCK).strength(1F));
+		super(RegistrationIds.block(Block.Properties.of()).sound(SoundType.CORAL_BLOCK).strength(1F));
 		this.type = type;
 	}
 

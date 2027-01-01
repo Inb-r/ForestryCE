@@ -1,5 +1,6 @@
 package forestry.apiculture.apiarist;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.core.component.DataComponents;
@@ -38,7 +39,7 @@ public class ApiaristSuitItem extends Item {
 
 	// no durability, so the suit never wears out
 	private static Item.Properties properties(ArmorType type) {
-		return new Item.Properties()
+		return RegistrationIds.item(new Item.Properties())
 			.attributes(APIARIST_ARMOR_MATERIAL.createAttributes(type))
 			.enchantable(APIARIST_ARMOR_MATERIAL.enchantmentValue())
 			.component(DataComponents.EQUIPPABLE, Equippable.builder(type.getSlot())

@@ -1,5 +1,6 @@
 package forestry.arboriculture.trees;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
 import java.util.ArrayList;
@@ -23,7 +24,7 @@ import java.util.List;
 
 public class GrafterItem extends ItemForestry implements IToolGrafter {
 	public GrafterItem(int maxDamage) {
-		super(new Item.Properties().durability(maxDamage));
+		super(RegistrationIds.item(new Item.Properties()).durability(maxDamage));
 	}
 
 	@Override

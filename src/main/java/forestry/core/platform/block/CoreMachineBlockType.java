@@ -1,5 +1,6 @@
 package forestry.core.platform.block;
 
+import forestry.core.platform.registration.RegistrationIds;
 import forestry.core.features.CoreTiles;
 import forestry.core.content.analyzer.AnalyzerBlockEntity;
 import forestry.core.content.escritoire.EscritoireBlockEntity;
@@ -14,8 +15,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.EnumMap;
 
 public enum CoreMachineBlockType implements IBlockType {
-	ANALYZER(createAnalyzerProperties(CoreTiles.ANALYZER, "analyzer"), BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion()),
-	ESCRITOIRE(createEscritoireProperties(CoreTiles.ESCRITOIRE, "escritoire"), BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).noOcclusion()),
+	ANALYZER(createAnalyzerProperties(CoreTiles.ANALYZER, "analyzer"), RegistrationIds.block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)).noOcclusion()),
+	ESCRITOIRE(createEscritoireProperties(CoreTiles.ESCRITOIRE, "escritoire"), RegistrationIds.block(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE)).noOcclusion()),
 	;
 
 	private final BlockBehaviour.Properties properties;

@@ -1,5 +1,6 @@
 package forestry.arboriculture.wood;
 
+import forestry.core.platform.registration.RegistrationIds;
 import forestry.api.arboriculture.IWoodType;
 import forestry.api.arboriculture.WoodBlockKind;
 import forestry.arboriculture.features.ArboricultureBlocks;
@@ -20,7 +21,7 @@ public class ForestryWallSignBlock extends WallSignBlock implements IWoodTyped {
 	private final ForestryWoodType type;
 
 	public ForestryWallSignBlock(ForestryWoodType type) {
-		super(type.getWoodType(), Properties.of().forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).overrideLootTable(ArboricultureBlocks.SIGN.get(type).block().getLootTable()).overrideDescription(ArboricultureBlocks.SIGN.get(type).block().getDescriptionId()).ignitedByLava());
+		super(type.getWoodType(), RegistrationIds.block(Properties.of()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).overrideLootTable(ArboricultureBlocks.SIGN.get(type).block().getLootTable()).overrideDescription(ArboricultureBlocks.SIGN.get(type).block().getDescriptionId()).ignitedByLava());
 
 		this.type = type;
 	}

@@ -1,5 +1,7 @@
 package forestry.core.platform.item;
 
+import forestry.core.platform.registration.RegistrationIds;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 import java.util.ArrayList;
@@ -18,7 +20,7 @@ public class SpecialRendererBlockItem<B extends Block> extends ForestryBlockItem
 	}
 
 	public SpecialRendererBlockItem(B block) {
-		this(block, new Properties());
+		this(block, RegistrationIds.item(new Item.Properties()));
 	}
 
 	public static List<SpecialRendererBlockItem<?>> getInstances() {

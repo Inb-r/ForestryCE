@@ -1,5 +1,6 @@
 package forestry.core.content.tools;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.core.component.DataComponents;
@@ -22,7 +23,7 @@ public class ItemSpectacles extends Item {
 	public static final ISpectacleVision SPECTACLE_VISION = SpectacleVision.INSTANCE;
 
 	public ItemSpectacles() {
-		super(new Item.Properties().durability(100).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD)
+		super(RegistrationIds.item(new Item.Properties()).durability(100).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD)
 			.setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
 			.setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, ForestryConstants.forestry("spectacles")))
 			.build()));

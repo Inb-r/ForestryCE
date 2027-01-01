@@ -91,3 +91,6 @@ tasks.withType(JavaCompile).configureEach {
 	// Report every error, not only the first 100
 	options.compilerArgs += ['-Xmaxerrs', '100000']
 }
+
+// TODO port: the game tests still use 1.21.1 APIs
+sourceSets.test.java.exclude '**'

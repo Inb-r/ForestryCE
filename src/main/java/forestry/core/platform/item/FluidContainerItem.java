@@ -1,5 +1,6 @@
 package forestry.core.platform.item;
 
+import forestry.core.platform.registration.RegistrationIds;
 import forestry.core.platform.fluids.ForestryFluids;
 import forestry.core.platform.util.ModUtil;
 import forestry.core.platform.util.Translator;
@@ -32,7 +33,7 @@ public class FluidContainerItem extends ItemForestry implements ITintedItem {
 	private final FluidContainerType type;
 
 	public FluidContainerItem(FluidContainerType type) {
-		super(new Item.Properties());
+		super(RegistrationIds.item(new Item.Properties()));
 		this.type = type;
 	}
 

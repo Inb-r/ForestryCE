@@ -1,5 +1,6 @@
 package forestry.core.platform.item;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
 import java.util.ArrayList;
@@ -19,7 +20,7 @@ public class ForestryBlockItem<B extends Block> extends BlockItem {
 	}
 
 	public ForestryBlockItem(B block) {
-		this(block, new Item.Properties());
+		this(block, RegistrationIds.item(new Item.Properties()));
 	}
 
 	@Override

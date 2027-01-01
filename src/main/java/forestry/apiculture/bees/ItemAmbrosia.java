@@ -1,5 +1,6 @@
 package forestry.apiculture.bees;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.component.Consumables;
 import forestry.core.platform.config.Constants;
@@ -13,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 public class ItemAmbrosia extends ItemForestryFood {
 
 	public ItemAmbrosia() {
-		super(new Item.Properties()
+		super(RegistrationIds.item(new Item.Properties())
 			.food(new FoodProperties.Builder()
 				.alwaysEdible()
 				.nutrition(Constants.FOOD_AMBROSIA_HEAL)

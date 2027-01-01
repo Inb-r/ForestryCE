@@ -77,11 +77,11 @@ public class FeatureRegistry implements IFeatureRegistry {
 	}
 
 	public <B extends Block, I extends BlockItem> FeatureBlock<B, I> block(Function<BlockBehaviour.Properties, B> constructor, @Nullable BiFunction<B, Item.Properties, I> itemConstructor, String name) {
-		return block(constructor, BlockBehaviour.Properties::of, itemConstructor, Item.Properties::new, name);
+		return block(constructor, () -> RegistrationIds.block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()), itemConstructor, () -> RegistrationIds.item(new Item.Properties()), name);
 	}
 
 	public <B extends Block, I extends BlockItem> FeatureBlock<B, I> block(Function<BlockBehaviour.Properties, B> constructor, Supplier<BlockBehaviour.Properties> blockProperties, @Nullable BiFunction<B, Item.Properties, I> itemConstructor, String name) {
-		return block(constructor, blockProperties, itemConstructor, Item.Properties::new, name);
+		return block(constructor, blockProperties, itemConstructor, () -> RegistrationIds.item(new Item.Properties()), name);
 	}
 
 	public <B extends Block, I extends BlockItem> FeatureBlock<B, I> block(Function<BlockBehaviour.Properties, B> constructor, Supplier<BlockBehaviour.Properties> blockProperties, @Nullable BiFunction<B, Item.Properties, I> itemConstructor, Supplier<Item.Properties> itemProperties, String name) {

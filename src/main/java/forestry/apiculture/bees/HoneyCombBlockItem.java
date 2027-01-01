@@ -1,5 +1,6 @@
 package forestry.apiculture.bees;
 
+import forestry.core.platform.registration.RegistrationIds;
 import forestry.core.platform.item.ForestryBlockItem;
 import forestry.core.platform.item.ITintedItem;
 import net.minecraft.world.item.Item;
@@ -8,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 public class HoneyCombBlockItem extends ForestryBlockItem<HoneyCombBlock> implements ITintedItem {
 	@Deprecated
 	public HoneyCombBlockItem(HoneyCombBlock block) {
-		this(block, new Item.Properties());
+		this(block, RegistrationIds.item(new Item.Properties()));
 	}
 
 	public HoneyCombBlockItem(HoneyCombBlock block, Item.Properties properties) {

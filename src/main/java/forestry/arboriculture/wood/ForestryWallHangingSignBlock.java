@@ -1,5 +1,6 @@
 package forestry.arboriculture.wood;
 
+import forestry.core.platform.registration.RegistrationIds;
 import forestry.api.arboriculture.IWoodType;
 import forestry.api.arboriculture.WoodBlockKind;
 import forestry.arboriculture.features.ArboricultureBlocks;
@@ -11,7 +12,7 @@ public class ForestryWallHangingSignBlock extends WallHangingSignBlock implement
 	private final ForestryWoodType type;
 
 	public ForestryWallHangingSignBlock(ForestryWoodType type) {
-		super(type.getWoodType(), Properties.of().mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).overrideLootTable(ArboricultureBlocks.HANGING_SIGN.get(type).block().getLootTable()).overrideDescription(ArboricultureBlocks.HANGING_SIGN.get(type).block().getDescriptionId()).ignitedByLava());
+		super(type.getWoodType(), RegistrationIds.block(Properties.of()).mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).overrideLootTable(ArboricultureBlocks.HANGING_SIGN.get(type).block().getLootTable()).overrideDescription(ArboricultureBlocks.HANGING_SIGN.get(type).block().getDescriptionId()).ignitedByLava());
 
 		this.type = type;
 	}

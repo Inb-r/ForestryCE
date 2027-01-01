@@ -1,5 +1,6 @@
 package forestry.core.engine.genetics;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -37,7 +38,7 @@ public class ItemResearchNote extends ItemForestry {
 	private static final String NBT_INNER = "INN";
 
 	public ItemResearchNote() {
-		super(new Item.Properties());
+		super(RegistrationIds.item(new Item.Properties()));
 	}
 
 	@Override

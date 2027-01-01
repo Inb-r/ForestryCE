@@ -1,5 +1,6 @@
 package forestry.core.platform.item;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
 import java.util.ArrayList;
@@ -13,7 +14,7 @@ import java.util.List;
 
 public class ItemForestry extends Item {
 	public ItemForestry() {
-		this(new Properties());
+		this(RegistrationIds.item(new Item.Properties()));
 	}
 
 	public ItemForestry(Item.Properties properties) {

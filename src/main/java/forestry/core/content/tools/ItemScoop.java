@@ -1,5 +1,6 @@
 package forestry.core.content.tools;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.TooltipDisplay;
 import java.util.function.Consumer;
@@ -32,7 +33,7 @@ import java.util.List;
 
 public class ItemScoop extends Item {
 	public ItemScoop(int durability) {
-		super(new Item.Properties().durability(durability).enchantable(15));
+		super(RegistrationIds.item(new Item.Properties()).durability(durability).enchantable(15));
 	}
 
 	@Override

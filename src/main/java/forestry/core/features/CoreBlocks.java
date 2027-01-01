@@ -1,5 +1,6 @@
 package forestry.core.features;
 
+import forestry.core.platform.registration.RegistrationIds;
 import forestry.api.modules.ForestryModuleIds;
 import forestry.core.platform.block.NaturalistChestBlockType;
 import forestry.core.platform.block.*;
@@ -47,7 +48,7 @@ public class CoreBlocks {
 		.blockProperties((properties, type) -> type.getBlockProperties())
 		.item(SpecialRendererBlockItem::new).create();
 
-	public static final FeatureBlock<BurnBarrelBlock, ForestryBlockItem<?>> BURN_BARREL = REGISTRY.block(BurnBarrelBlock::new, () -> Properties.ofFullCopy(Blocks.FURNACE)
+	public static final FeatureBlock<BurnBarrelBlock, ForestryBlockItem<?>> BURN_BARREL = REGISTRY.block(BurnBarrelBlock::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.FURNACE))
 		.mapColor(MapColor.COLOR_GRAY)
 		.sound(SoundType.METAL)
 		.lightLevel(state -> state.getValue(BurnBarrelBlock.LIT) ? 15 : 0), ForestryBlockItem::new, "burn_barrel");
@@ -56,29 +57,29 @@ public class CoreBlocks {
 	public static final FeatureBlock<PeatBlock, ForestryBlockItem<?>> PEAT = REGISTRY.block(PeatBlock::new, null, "peat");
 	public static final FeatureBlock<HumusBlock, ForestryBlockItem<?>> HUMUS = REGISTRY.block(HumusBlock::new, ForestryBlockItem::new, "humus");
 	public static final FeatureBlockGroup<ResourceStorageBlock, ResourceStorageBlockType> RESOURCE_STORAGE = REGISTRY.blockGroup(ResourceStorageBlock::new, List.of(ResourceStorageBlockType.values())).item(ForestryBlockItem::new).identifier("block", FeatureGroup.IdentifierType.SUFFIX).create();
-	public static final FeatureBlock<Block, BlockItem> APATITE_ORE = REGISTRY.block((properties) -> new DropExperienceBlock(UniformInt.of(0, 4), properties), () -> Properties.ofFullCopy(Blocks.COAL_ORE), ForestryBlockItem::new, "apatite_ore");
-	public static final FeatureBlock<Block, BlockItem> DEEPSLATE_APATITE_ORE = REGISTRY.block((properties) -> new DropExperienceBlock(UniformInt.of(0, 4), properties), () -> Properties.ofFullCopy(APATITE_ORE.block()).mapColor(MapColor.DEEPSLATE).strength(4.5f, 3.0f).sound(SoundType.DEEPSLATE), ForestryBlockItem::new, "deepslate_apatite_ore");
-	public static final FeatureBlock<Block, BlockItem> TIN_ORE = REGISTRY.block(Block::new, () -> Properties.ofFullCopy(Blocks.COPPER_ORE), ForestryBlockItem::new, "tin_ore");
-	public static final FeatureBlock<Block, BlockItem> DEEPSLATE_TIN_ORE = REGISTRY.block(Block::new, () -> Properties.ofFullCopy(TIN_ORE.block()).mapColor(MapColor.DEEPSLATE).strength(4.5f, 3.0f).sound(SoundType.DEEPSLATE), ForestryBlockItem::new, "deepslate_tin_ore");
-	public static final FeatureBlock<Block, BlockItem> RAW_TIN_BLOCK = REGISTRY.block(Block::new, () -> Properties.ofFullCopy(Blocks.RAW_COPPER_BLOCK), ForestryBlockItem::new, "raw_tin_block");
+	public static final FeatureBlock<Block, BlockItem> APATITE_ORE = REGISTRY.block((properties) -> new DropExperienceBlock(UniformInt.of(0, 4), properties), () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.COAL_ORE)), ForestryBlockItem::new, "apatite_ore");
+	public static final FeatureBlock<Block, BlockItem> DEEPSLATE_APATITE_ORE = REGISTRY.block((properties) -> new DropExperienceBlock(UniformInt.of(0, 4), properties), () -> RegistrationIds.block(Properties.ofFullCopy(APATITE_ORE.block())).mapColor(MapColor.DEEPSLATE).strength(4.5f, 3.0f).sound(SoundType.DEEPSLATE), ForestryBlockItem::new, "deepslate_apatite_ore");
+	public static final FeatureBlock<Block, BlockItem> TIN_ORE = REGISTRY.block(Block::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.COPPER_ORE)), ForestryBlockItem::new, "tin_ore");
+	public static final FeatureBlock<Block, BlockItem> DEEPSLATE_TIN_ORE = REGISTRY.block(Block::new, () -> RegistrationIds.block(Properties.ofFullCopy(TIN_ORE.block())).mapColor(MapColor.DEEPSLATE).strength(4.5f, 3.0f).sound(SoundType.DEEPSLATE), ForestryBlockItem::new, "deepslate_tin_ore");
+	public static final FeatureBlock<Block, BlockItem> RAW_TIN_BLOCK = REGISTRY.block(Block::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.RAW_COPPER_BLOCK)), ForestryBlockItem::new, "raw_tin_block");
 
 	/* Turf */
-	public static final FeatureBlock<Block, BlockItem> TURF_BLOCK = REGISTRY.block(Block::new, () -> Properties.ofFullCopy(Blocks.GRASS_BLOCK), ForestryBlockItem::new, "turf_block");
-	public static final FeatureBlock<CarpetBlock, BlockItem> TURF = REGISTRY.block(CarpetBlock::new, () -> Properties.ofFullCopy(Blocks.GRASS_BLOCK), ForestryBlockItem::new, "turf");
+	public static final FeatureBlock<Block, BlockItem> TURF_BLOCK = REGISTRY.block(Block::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.GRASS_BLOCK)), ForestryBlockItem::new, "turf_block");
+	public static final FeatureBlock<CarpetBlock, BlockItem> TURF = REGISTRY.block(CarpetBlock::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.GRASS_BLOCK)), ForestryBlockItem::new, "turf");
 
 	/* Plywood and cork */
 	// todo sheet blocks can only be wood
-	public static final FeatureBlock<PlywoodSheetBlock, BlockItem> PLYWOOD_SHEET = REGISTRY.block(PlywoodSheetBlock::new, () -> Properties.ofFullCopy(Blocks.OAK_PLANKS), ForestryBlockItem::new, "plywood");
-	public static final FeatureBlock<PlywoodBlock, BlockItem> PLYWOOD_BLOCK = REGISTRY.block(PlywoodBlock::new, () -> Properties.ofFullCopy(Blocks.OAK_PLANKS).ignitedByLava(), ForestryBlockItem::new, "plywood_block");
-	public static final FeatureBlock<CorkBlock, BlockItem> CORK = REGISTRY.block(CorkBlock::new, () -> Properties.ofFullCopy(Blocks.OAK_PLANKS).sound(SoundType.CHERRY_WOOD).strength(2.0f, 3.0f).ignitedByLava(), ForestryBlockItem::new, "cork");
+	public static final FeatureBlock<PlywoodSheetBlock, BlockItem> PLYWOOD_SHEET = REGISTRY.block(PlywoodSheetBlock::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.OAK_PLANKS)), ForestryBlockItem::new, "plywood");
+	public static final FeatureBlock<PlywoodBlock, BlockItem> PLYWOOD_BLOCK = REGISTRY.block(PlywoodBlock::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.OAK_PLANKS)).ignitedByLava(), ForestryBlockItem::new, "plywood_block");
+	public static final FeatureBlock<CorkBlock, BlockItem> CORK = REGISTRY.block(CorkBlock::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.OAK_PLANKS)).sound(SoundType.CHERRY_WOOD).strength(2.0f, 3.0f).ignitedByLava(), ForestryBlockItem::new, "cork");
 
 	/* Lighting */
-	public static final FeatureBlock<ChainBlock, BlockItem> TIN_CHAIN = REGISTRY.block(ChainBlock::new, () -> Properties.ofFullCopy(Blocks.IRON_CHAIN), ForestryBlockItem::new, "tin_chain");
-	public static final FeatureBlock<LanternBlock, BlockItem> PHOSPHOR_LANTERN = REGISTRY.block(LanternBlock::new, () -> Properties.ofFullCopy(Blocks.SOUL_LANTERN).lightLevel(state -> 13), ForestryBlockItem::new, "phosphor_lantern");
-	public static final FeatureBlock<WaterloggableTorchBlock, ForestryBlockItem<?>> PHOSPHOR_TORCH = REGISTRY.block(WaterloggableTorchBlock::new, () -> Properties.ofFullCopy(Blocks.SOUL_TORCH).lightLevel(state -> 13), null, "phosphor_torch");
-	public static final FeatureBlock<WaterloggableWallTorchBlock, ForestryBlockItem<?>> PHOSPHOR_WALL_TORCH = REGISTRY.block(WaterloggableWallTorchBlock::new, () -> Properties.ofFullCopy(Blocks.SOUL_TORCH).lightLevel(state -> 13), null, "phosphor_wall_torch");
+	public static final FeatureBlock<ChainBlock, BlockItem> TIN_CHAIN = REGISTRY.block(ChainBlock::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.IRON_CHAIN)), ForestryBlockItem::new, "tin_chain");
+	public static final FeatureBlock<LanternBlock, BlockItem> PHOSPHOR_LANTERN = REGISTRY.block(LanternBlock::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.SOUL_LANTERN)).lightLevel(state -> 13), ForestryBlockItem::new, "phosphor_lantern");
+	public static final FeatureBlock<WaterloggableTorchBlock, ForestryBlockItem<?>> PHOSPHOR_TORCH = REGISTRY.block(WaterloggableTorchBlock::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.SOUL_TORCH)).lightLevel(state -> 13), null, "phosphor_torch");
+	public static final FeatureBlock<WaterloggableWallTorchBlock, ForestryBlockItem<?>> PHOSPHOR_WALL_TORCH = REGISTRY.block(WaterloggableWallTorchBlock::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.SOUL_TORCH)).lightLevel(state -> 13), null, "phosphor_wall_torch");
 
-	public static final FeatureBlockGroup<SpecialRendererBlock<NaturalistChestBlockType>, NaturalistChestBlockType> NATURALIST_CHEST = REGISTRY.blockGroup(type -> new SpecialRendererBlock<>(type, Properties.of().sound(SoundType.WOOD)), List.of(NaturalistChestBlockType.values())).item(SpecialRendererBlockItem::new).create();
+	public static final FeatureBlockGroup<SpecialRendererBlock<NaturalistChestBlockType>, NaturalistChestBlockType> NATURALIST_CHEST = REGISTRY.blockGroup(type -> new SpecialRendererBlock<>(type, RegistrationIds.block(Properties.of()).sound(SoundType.WOOD)), List.of(NaturalistChestBlockType.values())).item(SpecialRendererBlockItem::new).create();
 
 	/* Decorative stone and brick block sets */
 
@@ -104,14 +105,14 @@ public class CoreBlocks {
 
 	/* Metal plating */
 	public static final FeatureBlockGroup<Block, MetalPlatingBlockType> METAL_PLATING = REGISTRY.blockGroup((properties, type) -> new Block(properties), List.of(MetalPlatingBlockType.values()))
-		.blockProperties((properties, type) -> Properties.ofFullCopy(Blocks.WAXED_COPPER_BLOCK).mapColor(type.getMapColor()))
+		.blockProperties((properties, type) -> RegistrationIds.block(Properties.ofFullCopy(Blocks.WAXED_COPPER_BLOCK)).mapColor(type.getMapColor()))
 		.item(ForestryBlockItem::new)
 		.identifier("metal_plating")
 		.create();
 
 	/* Candles */
 	public static final FeatureBlockGroup<JumboCandleBlock, JumboCandleBlockType> JUMBO_CANDLES = REGISTRY.blockGroup(JumboCandleBlock::new, List.of(JumboCandleBlockType.values()))
-		.blockProperties((properties, type) -> Properties.ofFullCopy(Blocks.CANDLE)
+		.blockProperties((properties, type) -> RegistrationIds.block(Properties.ofFullCopy(Blocks.CANDLE))
 			.mapColor(type.getMapColor())
 			.lightLevel(state -> candleLight(state.getValue(JumboCandleBlock.LIT), type == JumboCandleBlockType.REFRACTORY)))
 		.item(ForestryBlockItem::new)
@@ -119,14 +120,14 @@ public class CoreBlocks {
 		.create();
 
 	public static final FeatureBlockGroup<BigCandleBlock, BigCandleBlockType> BIG_CANDLES = REGISTRY.blockGroup(BigCandleBlock::new, List.of(BigCandleBlockType.values()))
-		.blockProperties((properties, type) -> Properties.ofFullCopy(Blocks.CANDLE)
+		.blockProperties((properties, type) -> RegistrationIds.block(Properties.ofFullCopy(Blocks.CANDLE))
 			.lightLevel(state -> candleLight(state.getValue(BigCandleBlock.LIT), type == BigCandleBlockType.REFRACTORY)))
 		.item(ForestryBlockItem::new)
 		.identifier("big_candle")
 		.create();
 
-	public static final FeatureBlock<CandleBlock, BlockItem> RAINBOW_CANDLE = REGISTRY.block(CandleBlock::new, () -> Properties.ofFullCopy(Blocks.MAGENTA_CANDLE), ForestryBlockItem::new, "rainbow_candle");
-	public static final FeatureBlock<RefractoryCandleBlock, BlockItem> REFRACTORY_CANDLE = REGISTRY.block(RefractoryCandleBlock::new, () -> Properties.ofFullCopy(Blocks.RED_CANDLE)
+	public static final FeatureBlock<CandleBlock, BlockItem> RAINBOW_CANDLE = REGISTRY.block(CandleBlock::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.MAGENTA_CANDLE)), ForestryBlockItem::new, "rainbow_candle");
+	public static final FeatureBlock<RefractoryCandleBlock, BlockItem> REFRACTORY_CANDLE = REGISTRY.block(RefractoryCandleBlock::new, () -> RegistrationIds.block(Properties.ofFullCopy(Blocks.RED_CANDLE))
 		.lightLevel(state -> state.getValue(CandleBlock.LIT) ? state.getValue(CandleBlock.CANDLES) * 2 : 0), ForestryBlockItem::new, "refractory_candle");
 	// todo the cake variants are still missing
 
@@ -191,6 +192,6 @@ public class CoreBlocks {
 	}
 
 	private static Supplier<Properties> mudBrickProperties(Block copyFrom, MapColor color, SoundType sound) {
-		return () -> Properties.ofFullCopy(copyFrom).mapColor(color).sound(sound);
+		return () -> RegistrationIds.block(Properties.ofFullCopy(copyFrom)).mapColor(color).sound(sound);
 	}
 }

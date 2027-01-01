@@ -1,5 +1,6 @@
 package forestry.core.content.machines.blocks;
 
+import forestry.core.platform.registration.RegistrationIds;
 import forestry.core.platform.block.BaseBlock;
 import forestry.core.platform.block.IMachineProperties;
 import net.minecraft.core.BlockPos;
@@ -33,7 +34,7 @@ public class FactoryBlock extends BaseBlock<FactoryBlockType> {
 	);
 
 	private FactoryBlock(FactoryBlockType type) {
-		super(Properties.of(), type);
+		super(RegistrationIds.block(Properties.of()), type);
 	}
 
 	public static void setMachineType(FactoryBlockType type) {

@@ -1,5 +1,7 @@
 package forestry.apiculture.apiarist;
 
+import forestry.core.platform.registration.RegistrationIds;
+import net.minecraft.world.item.Item;
 import javax.annotation.Nullable;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -22,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class SmokerItem extends ItemForestry {
 	public SmokerItem() {
-		super(new Properties().stacksTo(1));
+		super(RegistrationIds.item(new Item.Properties()).stacksTo(1));
 	}
 
 	@Override

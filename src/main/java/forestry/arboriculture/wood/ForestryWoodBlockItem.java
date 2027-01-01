@@ -1,5 +1,6 @@
 package forestry.arboriculture.wood;
 
+import forestry.core.platform.registration.RegistrationIds;
 import net.minecraft.world.level.block.entity.FuelValues;
 import forestry.core.platform.item.ForestryBlockItem;
 import net.minecraft.world.item.Item;
@@ -13,7 +14,7 @@ public class ForestryWoodBlockItem<B extends Block & IWoodTyped> extends Forestr
 	private final IWoodTyped wood;
 
 	public ForestryWoodBlockItem(B block) {
-		super(block, new Item.Properties());
+		super(block, RegistrationIds.item(new Item.Properties()));
 
 		// Safeguard against Diagonal Fence's registry replacements causing crashes
 		this.wood = block;

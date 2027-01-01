@@ -1,5 +1,6 @@
 package forestry.core.platform.block;
 
+import forestry.core.platform.registration.RegistrationIds;
 import forestry.api.agriculture.HorizontalDirection;
 import forestry.core.engine.circuits.ISocketable;
 import forestry.core.platform.tile.BaseBlockEntity;
@@ -50,7 +51,7 @@ public class BaseBlock<P extends IBlockType> extends ForestryBlock implements En
 	}
 
 	public BaseBlock(Block.Properties properties, P blockType) {
-		super(createProperties(properties));
+		super(RegistrationIds.block(createProperties(properties)));
 
 		if (getStateDefinition().any().hasProperty(FACING)) {
 			registerDefaultState(getStateDefinition().any().setValue(FACING, Direction.NORTH));

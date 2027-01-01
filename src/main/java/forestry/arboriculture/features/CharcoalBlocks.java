@@ -1,5 +1,6 @@
 package forestry.arboriculture.features;
 
+import forestry.core.platform.registration.RegistrationIds;
 import forestry.api.modules.ForestryModuleIds;
 import forestry.arboriculture.charcoal.AshBlock;
 import forestry.arboriculture.charcoal.DecorativeLogPileBlock;
@@ -21,12 +22,12 @@ public class CharcoalBlocks {
 
 	public static final FeatureBlock<Block, ForestryBlockItem<Block>> CHARCOAL = REGISTRY.block(
 		Block::new,
-		() -> BlockBehaviour.Properties.of().strength(5.0f, 10.0f).sound(SoundType.STONE),
+		() -> RegistrationIds.block(BlockBehaviour.Properties.of()).strength(5.0f, 10.0f).sound(SoundType.STONE),
 		ForestryBlockItem::new,
-		Item.Properties::new,
+		() -> RegistrationIds.item(new Item.Properties()),
 		"charcoal_block"
 	);
-	public static final FeatureBlock<LogPileBlock, BlockItem> LOG_PILE = REGISTRY.block(LogPileBlock::new, BlockBehaviour.Properties::of, ForestryBlockItem::new, Item.Properties::new, "log_pile");
-	public static final FeatureBlock<DecorativeLogPileBlock, BlockItem> DECORATIVE_LOG_PILE = REGISTRY.block(DecorativeLogPileBlock::new, BlockBehaviour.Properties::of, ForestryBlockItem::new, Item.Properties::new, "decorative_log_pile");
-	public static final FeatureBlock<AshBlock, BlockItem> ASH = REGISTRY.block(AshBlock::new, BlockBehaviour.Properties::of, ForestryBlockItem::new, Item.Properties::new, "ash_block");
+	public static final FeatureBlock<LogPileBlock, BlockItem> LOG_PILE = REGISTRY.block(LogPileBlock::new, () -> RegistrationIds.block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()), ForestryBlockItem::new, () -> RegistrationIds.item(new Item.Properties()), "log_pile");
+	public static final FeatureBlock<DecorativeLogPileBlock, BlockItem> DECORATIVE_LOG_PILE = REGISTRY.block(DecorativeLogPileBlock::new, () -> RegistrationIds.block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()), ForestryBlockItem::new, () -> RegistrationIds.item(new Item.Properties()), "decorative_log_pile");
+	public static final FeatureBlock<AshBlock, BlockItem> ASH = REGISTRY.block(AshBlock::new, () -> RegistrationIds.block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()), ForestryBlockItem::new, () -> RegistrationIds.item(new Item.Properties()), "ash_block");
 }
