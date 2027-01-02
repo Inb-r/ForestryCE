@@ -1,67 +1,106 @@
 package forestry.core.platform.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import forestry.api.ForestryConstants;
-import forestry.core.platform.config.Constants;
-import forestry.core.platform.tile.TemperatureState;
 import forestry.core.content.energy.blocks.EngineBlock;
 import forestry.core.content.energy.tiles.EngineBlockEntity;
+import forestry.core.platform.tile.TemperatureState;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 
-public class EngineRenderer implements BlockEntityRenderer<EngineBlockEntity> {
-	private static final float[] ANGLE_MAP = new float[6];
+import javax.annotation.Nullable;
 
-	private enum Textures {
-		BASE, PISTON, EXTENSION, TRUNK_HIGHEST, TRUNK_HIGHER, TRUNK_HIGH, TRUNK_MEDIUM, TRUNK_LOW
+public class EngineRenderer implements BlockEntityRenderer<EngineBlockEntity, EngineRenderer.State> {
+	public static class State extends BlockEntityRenderState {
+		Direction facing = Direction.UP;
+		float step;
+		TemperatureState temperature = TemperatureState.COOL;
 	}
 
-	private final Identifier[] textures;
-	private final ModelPart boiler;
-	private final ModelPart trunk;
-	private final ModelPart piston;
-	private final ModelPart extension;
+	/** The parts and textures of one engine type, shared by the block and its item. */
+	public static class Parts {
+		private final ModelPart boiler;
+		private final ModelPart trunk;
+		private final ModelPart piston;
+		private final ModelPart extension;
+		private final String prefix;
 
-	static {
-		ANGLE_MAP[Direction.EAST.ordinal()] = -Mth.HALF_PI;
-		ANGLE_MAP[Direction.NORTH.ordinal()] = -Mth.HALF_PI;
-		ANGLE_MAP[Direction.WEST.ordinal()] = Mth.HALF_PI;
-		ANGLE_MAP[Direction.SOUTH.ordinal()] = Mth.HALF_PI;
-		ANGLE_MAP[Direction.UP.ordinal()] = 0;
-		ANGLE_MAP[Direction.DOWN.ordinal()] = Mth.PI;
+		public Parts(ModelPart root, String prefix) {
+			this.boiler = root.getChild("boiler");
+			this.trunk = root.getChild("trunk");
+			this.piston = root.getChild("piston");
+			this.extension = root.getChild("extension");
+			this.prefix = prefix;
+		}
+
+		private static Identifier texture(String name) {
+			return ForestryConstants.forestry("textures/block/" + name + ".png");
+		}
+
+		public void submit(PoseStack stack, SubmitNodeCollector collector, int light, int overlay, Direction facing, float step,
+						   TemperatureState temperature, @Nullable ModelFeatureRenderer.CrumblingOverlay crumbling) {
+			stack.pushPose();
+			stack.translate(0.5, 0.5, 0.5);
+			switch (facing) {
+				case EAST -> stack.mulPose(Axis.ZP.rotation(-Mth.HALF_PI));
+				case WEST -> stack.mulPose(Axis.ZP.rotation(Mth.HALF_PI));
+				case DOWN -> stack.mulPose(Axis.ZP.rotation(Mth.PI));
+				case NORTH -> stack.mulPose(Axis.XP.rotation(-Mth.HALF_PI));
+				case SOUTH -> stack.mulPose(Axis.XP.rotation(Mth.HALF_PI));
+				default -> {
+				}
+			}
+			stack.translate(-0.5, -0.5, -0.5);
+
+			part(collector, stack, this.boiler, this.prefix + "base", light, overlay, crumbling);
+
+			stack.pushPose();
+			stack.translate(0, step / 16, 0);
+			part(collector, stack, this.piston, this.prefix + "piston", light, overlay, crumbling);
+			stack.popPose();
+
+			String heat = switch (temperature) {
+				case OVERHEATING -> "highest";
+				case RUNNING_HOT -> "higher";
+				case OPERATING_TEMPERATURE -> "high";
+				case WARMED_UP -> "medium";
+				default -> "low";
+			};
+			part(collector, stack, this.trunk, "engine_trunk_" + heat, light, overlay, crumbling);
+
+			if (step > 0) {
+				for (int i = 0; i <= step + 2; i += 2) {
+					part(collector, stack, this.extension, this.prefix + "extension", light, overlay, crumbling);
+					stack.translate(0, 2F / 16F, 0);
+				}
+			}
+			stack.popPose();
+		}
+
+		private static void part(SubmitNodeCollector collector, PoseStack stack, ModelPart part, String texture, int light, int overlay,
+								 @Nullable ModelFeatureRenderer.CrumblingOverlay crumbling) {
+			collector.submitModelPart(part, stack, RenderTypes.entityCutout(texture(texture)), light, overlay, null, -1, crumbling);
+		}
 	}
 
-	public EngineRenderer(BlockEntityRendererProvider.Context ctx, String baseTexture) {
-		ModelPart root = ctx.bakeLayer(ForestryModelLayers.ENGINE_LAYER);
+	private final Parts parts;
 
-		this.boiler = root.getChild("boiler");
-		this.trunk = root.getChild("trunk");
-		this.piston = root.getChild("piston");
-		this.extension = root.getChild("extension");
-
-		this.textures = new Identifier[]{
-			ForestryConstants.forestry(baseTexture + "base.png"),
-			ForestryConstants.forestry(baseTexture + "piston.png"),
-			ForestryConstants.forestry(baseTexture + "extension.png"),
-			ForestryConstants.forestry(Constants.TEXTURE_PATH_BLOCK + "/engine_trunk_highest.png"),
-			ForestryConstants.forestry(Constants.TEXTURE_PATH_BLOCK + "/engine_trunk_higher.png"),
-			ForestryConstants.forestry(Constants.TEXTURE_PATH_BLOCK + "/engine_trunk_high.png"),
-			ForestryConstants.forestry(Constants.TEXTURE_PATH_BLOCK + "/engine_trunk_medium.png"),
-			ForestryConstants.forestry(Constants.TEXTURE_PATH_BLOCK + "/engine_trunk_low.png"),
-		};
+	public EngineRenderer(BlockEntityRendererProvider.Context context, String prefix) {
+		this.parts = new Parts(context.bakeLayer(ForestryModelLayers.ENGINE_LAYER), prefix);
 	}
 
 	public static LayerDefinition createBodyLayer() {
@@ -81,70 +120,26 @@ public class EngineRenderer implements BlockEntityRenderer<EngineBlockEntity> {
 	}
 
 	@Override
-	public void render(EngineBlockEntity engine, float partialTick, PoseStack stack, MultiBufferSource buffers, int light, int overlay) {
-		stack.pushPose();
-
-		// apply direction rotation
-		stack.translate(0.5, 0.5, 0.5);
-		Direction orientation = engine.getBlockState().getValue(EngineBlock.VERTICAL_FACING);
-		switch (orientation) {
-			case EAST, WEST, DOWN -> stack.mulPose(Axis.ZP.rotation(ANGLE_MAP[orientation.ordinal()]));
-			default -> stack.mulPose(Axis.XP.rotation(ANGLE_MAP[orientation.ordinal()]));
-		}
-		stack.translate(-0.5, -0.5, -0.5);
-
-		// render base
-		this.boiler.render(stack, buffers.getBuffer(RenderType.entityCutout(this.textures[Textures.BASE.ordinal()])), light, overlay, 0xFFFFFFFF);
-
-		// render piston with smooth lerp
-		float step = getPistonStep(engine, partialTick);
-		float tfactor = step / 16;
-		stack.translate(0, tfactor, 0);
-		this.piston.render(stack, buffers.getBuffer(RenderType.entityCutout(this.textures[Textures.PISTON.ordinal()])), light, overlay, 0xFFFFFFFF);
-		stack.translate(0, -tfactor, 0);
-
-		// render trunk with color based on heat
-		TemperatureState state = engine.hasLevel() ? engine.getTemperatureState() : TemperatureState.COOL;
-		Identifier texture = switch (state) {
-			case OVERHEATING -> this.textures[Textures.TRUNK_HIGHEST.ordinal()];
-			case RUNNING_HOT -> this.textures[Textures.TRUNK_HIGHER.ordinal()];
-			case OPERATING_TEMPERATURE -> this.textures[Textures.TRUNK_HIGH.ordinal()];
-			case WARMED_UP -> this.textures[Textures.TRUNK_MEDIUM.ordinal()];
-			default -> this.textures[Textures.TRUNK_LOW.ordinal()];
-		};
-		this.trunk.render(stack, buffers.getBuffer(RenderType.entityCutout(texture)), light, overlay, 0xFFFFFFFF);
-
-		// render piston sleeve
-		float chamberf = 2F / 16F;
-		if (step > 0) {
-			VertexConsumer buffer = buffers.getBuffer(RenderType.entityCutout(this.textures[Textures.EXTENSION.ordinal()]));
-
-			for (int i = 0; i <= step + 2; i += 2) {
-				this.extension.render(stack, buffer, light, overlay, 0xFFFFFFFF);
-				stack.translate(0, chamberf, 0);
-			}
-		}
-
-		stack.popPose();
+	public State createRenderState() {
+		return new State();
 	}
 
-	private static float getPistonStep(EngineBlockEntity engine, float partialTick) {
-		float progress;
+	@Override
+	public void extractRenderState(EngineBlockEntity engine, State state, float partialTick, Vec3 camera,
+								   @Nullable ModelFeatureRenderer.CrumblingOverlay breakProgress) {
+		BlockEntityRenderer.super.extractRenderState(engine, state, partialTick, camera, breakProgress);
+		state.facing = engine.getBlockState().getValue(EngineBlock.VERTICAL_FACING);
+		state.temperature = engine.getTemperatureState();
 
-		if (engine.hasLevel()) {
-			progress = engine.progress;
-			if (engine.pistonMoving) {
-				float smoothing = engine.pistonSpeedServer * partialTick;
-				progress = (progress + smoothing);
-			}
-		} else {
-			progress = 0.25f;
+		float progress = engine.progress;
+		if (engine.pistonMoving) {
+			progress += engine.pistonSpeedServer * partialTick;
 		}
+		state.step = progress > 0.5f ? 6f - (progress - 0.5f) * 2f * 6F : progress * 2f * 6f;
+	}
 
-		if (progress > 0.5f) {
-			return 6f - (progress - 0.5f) * 2f * 6F;
-		} else {
-			return progress * 2f * 6f;
-		}
+	@Override
+	public void submit(State state, PoseStack stack, SubmitNodeCollector collector, CameraRenderState camera) {
+		this.parts.submit(stack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.facing, state.step, state.temperature, state.breakProgress);
 	}
 }

@@ -36,6 +36,7 @@ import java.awt.*;
 public class CoreClientHandler implements IClientModuleHandler {
 	@Override
 	public void registerEvents(IEventBus modBus) {
+		CodeModelRegistration.register(modBus);
 		modBus.addListener((RegisterColorHandlersEvent.ItemTintSources event) ->
 			event.register(ForestryConstants.forestry("item_tint"), ForestryTintSource.CODEC));
 		modBus.addListener(CoreClientHandler::registerMenuScreens);

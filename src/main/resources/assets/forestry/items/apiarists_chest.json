@@ -1,6 +1,10 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "forestry:item/apiarists_chest"
+    "type": "minecraft:special",
+    "base": "minecraft:block/block",
+    "model": {
+      "type": "forestry:naturalist_chest",
+      "texture": "apiaristchest"
+    }
   }
 }

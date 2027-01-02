@@ -1,6 +1,10 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "forestry:item/biogas_engine"
+    "type": "minecraft:special",
+    "base": "minecraft:block/block",
+    "model": {
+      "type": "forestry:engine",
+      "texture": "engine_bronze_"
+    }
   }
 }
