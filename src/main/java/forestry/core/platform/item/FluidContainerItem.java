@@ -1,5 +1,8 @@
 package forestry.core.platform.item;
 
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.ResourceHandler;
 import forestry.core.platform.registration.RegistrationIds;
 import forestry.core.platform.fluids.ForestryFluids;
 import forestry.core.platform.util.ModUtil;
@@ -148,13 +151,17 @@ public class FluidContainerItem extends ItemForestry implements ITintedItem {
 		}
 	}
 
+	public ResourceHandler<FluidResource> createResourceHandler(ItemAccess access) {
+		return new ContainerResourceHandler(access, this.type);
+	}
+
 	public IFluidHandlerItem createFluidHandler(ItemStack stack) {
 		return new FluidHandlerItemForestry(stack, this.type);
 	}
 
 	@Override
 	public int getColorFromItemStack(ItemStack stack, int tintIndex) {
-		// TODO port: contents are tinted by the parked fluid container model
+		// the item model tints the contents itself
 		return 0xFFFFFF;
 	}
 }

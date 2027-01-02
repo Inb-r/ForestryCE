@@ -70,4 +70,29 @@ public final class CodeItemModels {
 			return CODEC;
 		}
 	}
+
+	public record Rainmaker() implements NoDataSpecialModelRenderer.Unbaked {
+		public static final MapCodec<Rainmaker> CODEC = MapCodec.unit(new Rainmaker());
+
+		@Override
+		public NoDataSpecialModelRenderer bake(SpecialModelRenderer.BakingContext context) {
+			RainmakerRenderer.Parts parts = new RainmakerRenderer.Parts(context.entityModelSet().bakeLayer(ForestryModelLayers.MILL_LAYER));
+			return new NoDataSpecialModelRenderer() {
+				@Override
+				public void submit(PoseStack stack, SubmitNodeCollector collector, int light, int overlay, boolean foil, int outline) {
+					parts.submit(stack, collector, light, overlay, 0, 0, null);
+				}
+
+				@Override
+				public void getExtents(Consumer<Vector3fc> output) {
+					cube(output);
+				}
+			};
+		}
+
+		@Override
+		public MapCodec<Rainmaker> type() {
+			return CODEC;
+		}
+	}
 }

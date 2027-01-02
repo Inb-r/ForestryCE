@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "neoforge:fluid_container",
+    "textures": {
+      "particle": "forestry:item/liquids/refractory.bottle",
+      "base": "forestry:item/liquids/refractory.bottle",
+      "fluid": "forestry:item/liquids/refractory.contents"
+    },
+    "fluid": "minecraft:empty"
+  }
+}

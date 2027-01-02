@@ -1,0 +1,33 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "forestry:item/filled_crate"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "forestry:item/crate_contents/crated_jungle_log",
+        "tints": [
+          {
+            "type": "forestry:item_tint",
+            "index": 0
+          },
+          {
+            "type": "forestry:item_tint",
+            "index": 1
+          },
+          {
+            "type": "forestry:item_tint",
+            "index": 2
+          },
+          {
+            "type": "forestry:item_tint",
+            "index": 3
+          }
+        ]
+      }
+    ]
+  }
+}

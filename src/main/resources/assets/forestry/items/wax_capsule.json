@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "neoforge:fluid_container",
+    "textures": {
+      "particle": "forestry:item/liquids/capsule.bottle",
+      "base": "forestry:item/liquids/capsule.bottle",
+      "fluid": "forestry:item/liquids/capsule.contents"
+    },
+    "fluid": "minecraft:empty"
+  }
+}

@@ -55,7 +55,11 @@ public class CratedItem extends ItemForestry implements ITintedItem {
 
 	@Override
 	public int getColorFromItemStack(ItemStack stack, int renderPass) {
-		// TODO port: crate tints are part of the parked item models
-		return -1;
+		// crate item models use tint index 0 and up for the layers of the crated item
+		ItemStack inside = this.contained.get();
+		if (inside.is(net.minecraft.world.item.Items.GRASS_BLOCK)) {
+			return 0xFF91BD59;
+		}
+		return inside.getItem() instanceof ITintedItem tinted ? tinted.getColorFromItemStack(inside, renderPass) : -1;
 	}
 }
