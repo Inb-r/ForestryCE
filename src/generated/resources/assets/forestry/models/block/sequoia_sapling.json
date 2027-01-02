@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "forestry:item/sequoia_sapling"
+    "cross": "forestry:block/sapling/sequoia_sapling"
   }
 }
