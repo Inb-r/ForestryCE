@@ -1,0 +1,6 @@
+{
+  "parent": "forestry:block/leaf_fruit_overlay",
+  "textures": {
+    "all": "forestry:block/leaves/fruits.citrus"
+  }
+}

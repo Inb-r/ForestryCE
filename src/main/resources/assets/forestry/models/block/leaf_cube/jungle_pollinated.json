@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "forestry:block/leaves/jungle_pollinated"
+  }
+}

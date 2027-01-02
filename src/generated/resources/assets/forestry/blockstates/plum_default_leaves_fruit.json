@@ -1,7 +1,46 @@
 {
   "variants": {
     "": {
-      "model": "forestry:block/plum_default_leaves"
+      "type": "forestry:leaves",
+      "leaves": [
+        "forestry:block/leaves/acacia",
+        "forestry:block/leaves/acacia_pollinated",
+        "forestry:block/leaves/azalea",
+        "forestry:block/leaves/azalea_pollinated",
+        "forestry:block/leaves/birch",
+        "forestry:block/leaves/birch_pollinated",
+        "forestry:block/leaves/cherry",
+        "forestry:block/leaves/cherry_pollinated",
+        "forestry:block/leaves/dogwood",
+        "forestry:block/leaves/dogwood_pollinated",
+        "forestry:block/leaves/ginkgo",
+        "forestry:block/leaves/ginkgo_pollinated",
+        "forestry:block/leaves/ipe",
+        "forestry:block/leaves/ipe_pollinated",
+        "forestry:block/leaves/jacaranda",
+        "forestry:block/leaves/jacaranda_pollinated",
+        "forestry:block/leaves/jungle",
+        "forestry:block/leaves/jungle_pollinated",
+        "forestry:block/leaves/mangrove",
+        "forestry:block/leaves/mangrove_pollinated",
+        "forestry:block/leaves/maple",
+        "forestry:block/leaves/maple_pollinated",
+        "forestry:block/leaves/oak",
+        "forestry:block/leaves/oak_pollinated",
+        "forestry:block/leaves/palm",
+        "forestry:block/leaves/palm_pollinated",
+        "forestry:block/leaves/spruce",
+        "forestry:block/leaves/spruce_pollinated",
+        "forestry:block/leaves/willow",
+        "forestry:block/leaves/willow_pollinated"
+      ],
+      "fruits": [
+        "forestry:block/leaves/fruits.berries",
+        "forestry:block/leaves/fruits.citrus",
+        "forestry:block/leaves/fruits.nuts",
+        "forestry:block/leaves/fruits.plums",
+        "forestry:block/leaves/fruits.pomes"
+      ]
     }
   }
 }
